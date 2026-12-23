@@ -103,6 +103,7 @@ const $=i=>document.getElementById(i);
 const K='#1f1b3a',art={
  Folder:`<path d="M4 13a3 3 0 0 1 3-3h11l5 6h18a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M4 22h40" stroke="${K}" stroke-width="2"/>`,
  'QR code':`<rect x="1" y="1" width="46" height="46" rx="4" fill="#fff"/><path d="M6.500 6.500h11v11h-11zM30.500 6.500h11v11h-11zM6.500 30.500h11v11h-11z" fill="none" stroke="${K}" stroke-width="3"/><path d="M10 10h4v4h-4zM34 10h4v4h-4zM10 34h4v4h-4zM22 5h4v4h-4zM22 14h4v5h-4zM5 22h5v4H5zM14 22h5v4h-5zM22 22h4v4h-4zM30 22h4v4h-4zM38 22h5v4h-5zM26 26h4v4h-4zM22 30h4v5h-4zM34 26h4v4h-4zM30 30h4v4h-4zM38 30h5v4h-5zM34 34h4v4h-4zM26 35h4v4h-4zM22 39h4v4h-4zM30 39h4v4h-4zM38 38h5v5h-5z" fill="${K}"/>`,
+ Timer:`<path d="M20 3h8v5h-8zM36 9l4 4-3 3-4-4z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="27" r="17" fill="#fff" stroke="${K}" stroke-width="2.5"/><path d="M24 16v11l7 5" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
  Bell:`<path d="M24 4a3 3 0 0 1 3 3v1.500c6 1.300 9.500 6.300 9.500 12V29l4 6.500h-33l4-6.500v-8.500c0-5.700 3.500-10.700 9.500-12V7a3 3 0 0 1 3-3z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M18.500 38.500h11a5.500 5.500 0 0 1-11 0z" fill="#fff" stroke="${K}" stroke-width="2"/>`,
  Helmet:`<path d="M8 31V28a16 16 0 0 1 32 0v3z" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M19.500 11.500a4.500 3 0 0 1 9 0V23h-9z" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="3" y="30" width="42" height="7" rx="3.500" fill="#fff" stroke="${K}" stroke-width="2"/>`,
  'Green tick':`<circle cx="24" cy="24" r="21" fill="#14823a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`};
@@ -127,13 +128,14 @@ const ctl=h=>$('ctl').innerHTML=h;
 
 const idle=()=>{busy=true;$('game').className='q';const it=items[2];say('Pop the new version. Trust your intuition.',it.cue,face(it),it.ask);fly(opts(it),true,()=>1);ctl('<button class="btn" id="play">Play round 1</button>')};
 const show=()=>{const s=steps[at];$('game').className=s.it?'q':'';
-  if(s.go){busy=true;say('Warm-up done: we have your pace','','Now for real','Think of the app you’ve used for years. You’ll see its names and signs. Pop what each one is in the new app. Nobody has told you, so trust your intuition.');$('air').innerHTML='';ctl('<button class="btn" id="go">Start</button>');$('go').focus();t0=performance.now();return}
-  if(s.p)say('Warm-up: let’s find your pace','Pop the balloon for',s.p,`${at+1} of 3`);
+  if(s.hi){busy=true;say('Before you guess','','A quick warm-up','Everyone has their own speed, so first pop three easy balloons. Your speed helps us see which answers you know at once and which make you think. It’s not a race.');$('air').innerHTML=balloon('Timer',cols[1],true,true).replace('class="b"','class="b" aria-hidden="true" style="grid-column:2"');ctl('<button class="btn" id="hi">Start the warm-up</button>');$('hi').focus({preventScroll:true});return}
+  if(s.go){busy=true;say('Warm-up done: we have your speed','','Now for real','Think of the app you’ve used for years. You’ll see its names and signs. Pop what each one is in the new app. Nobody has told you, so trust your intuition.');$('air').innerHTML='';ctl('<button class="btn" id="go">Start</button>');$('go').focus();t0=performance.now();return}
+  if(s.p)say('Warm-up: let’s find your pace','Pop the balloon for',s.p,`${at} of 3`);
   else say('Round 1: trust your intuition',s.it.cue,face(s.it),s.it.ask);
   fly(mix(s.p?warm:opts(s.it)),false,t=>s.p?t==='Helmet':s.it.icons);
   ctl(s.p?'':'<button class="btn alt" id="unsure">Not sure</button>');
   busy=false;requestAnimationFrame(()=>t0=performance.now())};
-const start=()=>{run=[];prac=[];at=0;steps=[...mix(warm).map(p=>({p})),{go:1},...mix(items).map(it=>({it}))];show()};
+const start=()=>{run=[];prac=[];at=0;steps=[{hi:1},...mix(warm).map(p=>({p})),{go:1},...mix(items).map(it=>({it}))];show()};
 const pick=(t,el)=>{if(busy)return;busy=true;const ms=performance.now()-t0,s=steps[at];
   if(s.p)prac.push({ms,ok:t===s.p});else run.push({o:s.it.o,t,ms:Math.round(ms)});
   if(el)el.classList.add('pop');
@@ -165,7 +167,7 @@ const draw=()=>{const you=view==='you'&&res;
 const text=()=>['LMS balloon check, round 1',`Practice pace: ${sec(pace)}`,...(beg?[`Warm-up balloons not asked for: ${beg.miss} of 3`,`Pause before Start: ${sec(beg.wait)}`]:[]),...res.map(r=>`${r.o}: ${r.t||'Not sure'}, ${sec(r.ms)}, ${['Known','Hesitant','Old habit','New'][read(r)]}`)].join('\n');
 
 $('game').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='play')start();else if(b.id==='go'){wait=performance.now()-t0;at++;show()}else if(b.id==='unsure')pick('');else if(b.dataset.t)pick(b.dataset.t,b);
+  if(b.id==='play')start();else if(b.id==='hi'){at++;show()}else if(b.id==='go'){wait=performance.now()-t0;at++;show()}else if(b.id==='unsure')pick('');else if(b.dataset.t)pick(b.dataset.t,b);
   else if(b.id==='copy'){try{await navigator.clipboard.writeText(text());b.textContent='Copied'}catch{b.outerHTML=`<textarea id="out" readonly rows="6" style="width:100%;font-size:16px">${text()}</textarea>`}}});
 addEventListener('keydown',e=>{if(busy||e.repeat)return;const b=document.querySelectorAll('.b')[+e.key-1];if(b)pick(b.dataset.t,b);else if(e.key==='0'&&$('unsure'))pick('')});
 $('vg').onclick=()=>{view='group';save();draw()};$('vy').onclick=()=>{view='you';save();draw()};

@@ -100,7 +100,7 @@ h1:focus{outline:0}.end{text-align:center}#pub{margin-top:10px;font-size:16px}a.
     <p class="sub">An app tells you which courses you need for your job. You’ve used it for years, so you know its names and signs:</p>
     <div id="old"></div>
     <p id="who"><b>Today a new app replaces it.</b> Nobody has told you what changed. Can you guess?</p>
-    <p><button class="btn" id="play">Let’s guess</button></p>
+    <p><button class="btn" id="play">I’m ready</button></p>
   </div>
 </section>
 
@@ -150,6 +150,7 @@ const $=i=>document.getElementById(i);
 const K='#1f1b3a',art={
  Folder:`<path d="M4 13a3 3 0 0 1 3-3h11l5 6h18a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M4 22h40" stroke="${K}" stroke-width="2"/>`,
  'QR code':`<rect x="1" y="1" width="46" height="46" rx="4" fill="#fff"/><path d="M6.500 6.500h11v11h-11zM30.500 6.500h11v11h-11zM6.500 30.500h11v11h-11z" fill="none" stroke="${K}" stroke-width="3"/><path d="M10 10h4v4h-4zM34 10h4v4h-4zM10 34h4v4h-4zM22 5h4v4h-4zM22 14h4v5h-4zM5 22h5v4H5zM14 22h5v4h-5zM22 22h4v4h-4zM30 22h4v4h-4zM38 22h5v4h-5zM26 26h4v4h-4zM22 30h4v5h-4zM34 26h4v4h-4zM30 30h4v4h-4zM38 30h5v4h-5zM34 34h4v4h-4zM26 35h4v4h-4zM22 39h4v4h-4zM30 39h4v4h-4zM38 38h5v5h-5z" fill="${K}"/>`,
+ Timer:`<path d="M20 3h8v5h-8zM36 9l4 4-3 3-4-4z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="27" r="17" fill="#fff" stroke="${K}" stroke-width="2.5"/><path d="M24 16v11l7 5" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
  Bell:`<path d="M24 4a3 3 0 0 1 3 3v1.500c6 1.300 9.500 6.300 9.500 12V29l4 6.500h-33l4-6.500v-8.500c0-5.700 3.500-10.700 9.500-12V7a3 3 0 0 1 3-3z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M18.500 38.500h11a5.500 5.500 0 0 1-11 0z" fill="#fff" stroke="${K}" stroke-width="2"/>`,
  Helmet:`<path d="M8 31V28a16 16 0 0 1 32 0v3z" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M19.500 11.500a4.500 3 0 0 1 9 0V23h-9z" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="3" y="30" width="42" height="7" rx="3.500" fill="#fff" stroke="${K}" stroke-width="2"/>`,
  'Green tick':`<circle cx="24" cy="24" r="21" fill="#14823a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`};
@@ -174,13 +175,14 @@ const ctl=h=>$('ctl').innerHTML=h;
 $('old').innerHTML=[['Curriculum','the courses you have to take'],['Transcript','the courses you have taken'],[ic('Folder'),'where the machine manual is'],[ic('Green tick'),'you finished the course']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
 
 const show=()=>{const s=steps[at];$('s2').className=s.it?'q':'';
-  if(s.go){busy=true;say('Warm-up done: we have your pace','','Now for real','Think of the app you’ve used for years. You’ll see its names and signs. Pop what each one is in the new app. Nobody has told you, so trust your intuition.');$('air').innerHTML='';ctl('<button class="btn" id="go">Go</button>');$('go').focus();t0=performance.now();return}
-  if(s.p)say(`Warm-up, ${at+1} of 3`,'Pop the balloon for',s.p,'');
-  else say(`${at-3} of 4`,s.it.cue,face(s.it),s.it.ask);
+  if(s.hi){busy=true;say('Before you guess','','A quick warm-up','Everyone has their own speed, so first pop three easy balloons. Your speed helps us see which answers you know at once and which make you think. It’s not a race.');$('air').innerHTML=balloon('Timer',cols[1],true,true).replace('class="b"','class="b" aria-hidden="true" style="grid-column:2"');ctl('<button class="btn" id="hi">Start the warm-up</button>');$('hi').focus({preventScroll:true});return}
+  if(s.go){busy=true;say('Warm-up done: we have your speed','','Now for real','Think of the app you’ve used for years. You’ll see its names and signs. Pop what each one is in the new app. Nobody has told you, so trust your intuition.');$('air').innerHTML='';ctl('<button class="btn" id="go">Go</button>');$('go').focus();t0=performance.now();return}
+  if(s.p)say(`Warm-up, ${at} of 3`,'Pop the balloon for',s.p,'');
+  else say(`${at-4} of 4`,s.it.cue,face(s.it),s.it.ask);
   fly(mix(s.p?warm:opts(s.it)),t=>s.p?t==='Helmet':s.it.icons);
   ctl(s.p?'':'<button class="btn alt" id="unsure">Not sure</button>');
   busy=false;requestAnimationFrame(()=>t0=performance.now())};
-const start=()=>{run=[];prac=[];at=0;steps=[...mix(warm).map(p=>({p})),{go:1},...mix(items).map(it=>({it}))];go(2);show()};
+const start=()=>{run=[];prac=[];at=0;steps=[{hi:1},...mix(warm).map(p=>({p})),{go:1},...mix(items).map(it=>({it}))];go(2);show()};
 const pick=(t,el)=>{if(busy)return;busy=true;const ms=performance.now()-t0,s=steps[at];
   if(s.p)prac.push({ms,ok:t===s.p});else run.push({o:s.it.o,t,ms:Math.round(ms)});
   if(el)el.classList.add('pop');
@@ -220,7 +222,7 @@ const paint=all=>{
 const results=async()=>{busy=true;go(4);$('h5').focus({preventScroll:true});$('n').textContent='Loading…';paint(await load())};
 // one entry for each version, newest first: what people said, what changed, and optional before/after screens in the shots folder
 const changes=[
- {v:4,d:'23 December',heard:'One person took the first screen for an advert. Later, they were not sure how to answer.',did:'It now says what it is from the start. A short story explains the old app, for people who have never used a training system. Every question asks about the new app.',shots:'shots4/',first:'start',keys:[['start','Start'],['story','Story'],['tick','Green tick'],['manual','Manual'],['curriculum','Curriculum'],['transcript','Transcript']]},
+ {v:4,d:'23 December',heard:'One person took the first screen for an advert. Later, they were not sure how to answer.',did:'It now says what it is from the start. A short story explains the old app, for people who have never used a training system. The warm-up says why it is there. Every question asks about the new app.',shots:'shots4/',first:'start',keys:[['start','Start'],['story','Story'],['warmup','Warm-up'],['tick','Green tick'],['manual','Manual'],['curriculum','Curriculum'],['transcript','Transcript']]},
  {v:3,d:'23 December',heard:'Person 2 asked for bigger sentences about the old system, because they give the context.',did:'Those sentences are bigger and darker now, so the starting point is clear before the question.',shots:'shots3/',first:'transcript',keys:items.map(it=>[col[it.o],it.o])},
  {v:2,d:'23 December',heard:'Person 1 did not see the question well and answered for the old system. The QR code was hard to recognise.',did:'The question is now the largest text. The old system has its own white card. The icons are bigger and the QR code is drawn again.',shots:'feedback/',first:'manual',keys:items.map(it=>[col[it.o],it.o])}];
 $('log').innerHTML=`<div class="ch next"><h3>Version ${changes[0].v+1}</h3><p>It starts with what you tell me.</p></div>`+changes.map((c,i)=>`<div class="ch" data-i="${i}"><h3>Version ${c.v}<small>${c.d}</small></h3><div class="two"><div><b>What I heard</b><p>${c.heard}</p></div><div><b>What I changed</b><p>${c.did}</p></div></div>${c.shots?`<div class="chips" role="group" aria-label="Question">${c.keys.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div><div class="ba">${['before','after'].map(v=>`<figure><img data-v="${v}" width="600" height="1024" alt=""><figcaption>${v==='before'?'Before':'After'}</figcaption></figure>`).join('')}</div>`:''}</div>`).join('');
@@ -235,7 +237,7 @@ $('again').onclick=()=>{history.pushState('',document.title,location.pathname);c
 addEventListener('hashchange',route);
 $('play').onclick=start;
 $('s2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='go'){wait=performance.now()-t0;at++;show()}else if(b.id==='unsure')pick('');else if(b.dataset.t)pick(b.dataset.t,b)});
+  if(b.id==='hi'){at++;show()}else if(b.id==='go'){wait=performance.now()-t0;at++;show()}else if(b.id==='unsure')pick('');else if(b.dataset.t)pick(b.dataset.t,b)});
 addEventListener('keydown',e=>{if(busy||e.repeat)return;const b=document.querySelectorAll('#air .b')[+e.key-1];if(b)pick(b.dataset.t,b);else if(e.key==='0'&&$('unsure'))pick('')});
 route();
 }
