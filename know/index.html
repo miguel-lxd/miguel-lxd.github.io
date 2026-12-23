@@ -33,13 +33,16 @@ h1{font-size:clamp(1.8rem,6.4vw,2.7rem);line-height:1.06;font-weight:700;text-wr
 #word{font-size:clamp(2.4rem,11vw,3.6rem);font-weight:700;line-height:1.05;min-height:1.25em;display:grid;place-items:center}
 #word svg{height:1.25em;width:1.25em;display:block}
 #ask{max-width:34ch;margin:4px auto 0;min-height:1.45em;font-size:1.1rem}
+.q #was{background:#fff;border-radius:16px;padding:8px 22px;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;justify-content:center}
+.q #cue{margin:0;font-size:16px;color:var(--soft)}.q #word{font-size:1.5rem;min-height:1.6em}.q #word svg{width:1.6em;height:1.6em}
+.q #ask{font-size:clamp(1.9rem,8.4vw,2.9rem);font-weight:700;line-height:1.05;margin-top:14px;text-wrap:balance}
 #air{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.6vw,20px);align-items:center;margin-top:10px;min-height:240px}
 #ctl{min-height:50px}
 .b{background:none;border:0;padding:0;position:relative;display:block;width:100%;max-width:180px;margin:auto;animation:rise .38s cubic-bezier(.2,.9,.3,1.15) both}
 .b:nth-child(2){margin-top:4px;margin-bottom:46px}
 .b svg{display:block;width:100%;overflow:visible}
 .b span{position:absolute;inset:0 7% 34%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:clamp(14px,2vw,19px);line-height:1.12}
-.b span svg{width:58%}
+.b span svg{width:72%}
 .b .burst{opacity:0}.b.pop .skin,.b.pop span{opacity:0}.b.pop .burst{opacity:1;animation:burst .32s ease-out both;transform-origin:60px 66px}
 .b:not(:disabled):hover .skin{transform:scale(1.04);transform-origin:60px 70px}
 .b:disabled{cursor:default}
@@ -69,8 +72,8 @@ textarea{width:100%;border:0;border-radius:14px;padding:12px 14px;background:#ff
 </section>
 
 <section id="s2" hidden>
-  <p id="ttl"></p><p id="cue"></p>
-  <p id="word" aria-live="assertive"></p>
+  <p id="ttl"></p>
+  <div id="was"><p id="cue"></p><p id="word" aria-live="assertive"></p></div>
   <p id="ask"></p>
   <div id="air"></div>
   <div id="ctl"></div>
@@ -97,7 +100,7 @@ textarea{width:100%;border:0;border-radius:14px;padding:12px 14px;background:#ff
 const $=i=>document.getElementById(i);
 const K='#1f1b3a',art={
  Folder:`<path d="M4 13a3 3 0 0 1 3-3h11l5 6h18a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M4 22h40" stroke="${K}" stroke-width="2"/>`,
- 'QR code':`<rect x="3" y="3" width="42" height="42" rx="4" fill="#fff"/><path d="M9.500 9.500h9v9h-9zM29.500 9.500h9v9h-9zM9.500 29.500h9v9h-9z" fill="none" stroke="${K}" stroke-width="3"/><path d="M12.500 12.500h3v3h-3zM32.500 12.500h3v3h-3zM12.500 32.500h3v3h-3zM22.500 8h3v3h-3zM22.500 14h3v6h-3zM8 22.500h3v3H8zM14 22.500h6v3h-6zM22.500 23h4v3h-4zM29 22.500h3v3h-3zM35 22.500h5v3h-5zM26 28h3v4h-3zM32 28h4v3h-4zM22.500 31h3v9h-3zM37 32h3v3h-3zM29 34h5v3h-5zM36 37h4v3h-4z" fill="${K}"/>`,
+ 'QR code':`<rect x="1" y="1" width="46" height="46" rx="4" fill="#fff"/><path d="M6.500 6.500h11v11h-11zM30.500 6.500h11v11h-11zM6.500 30.500h11v11h-11z" fill="none" stroke="${K}" stroke-width="3"/><path d="M10 10h4v4h-4zM34 10h4v4h-4zM10 34h4v4h-4zM22 5h4v4h-4zM22 14h4v5h-4zM5 22h5v4H5zM14 22h5v4h-5zM22 22h4v4h-4zM30 22h4v4h-4zM38 22h5v4h-5zM26 26h4v4h-4zM22 30h4v5h-4zM34 26h4v4h-4zM30 30h4v4h-4zM38 30h5v4h-5zM34 34h4v4h-4zM26 35h4v4h-4zM22 39h4v4h-4zM30 39h4v4h-4zM38 38h5v5h-5z" fill="${K}"/>`,
  Bell:`<path d="M24 4a3 3 0 0 1 3 3v1.500c6 1.300 9.500 6.300 9.500 12V29l4 6.500h-33l4-6.500v-8.500c0-5.700 3.500-10.700 9.500-12V7a3 3 0 0 1 3-3z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M18.500 38.500h11a5.500 5.500 0 0 1-11 0z" fill="#fff" stroke="${K}" stroke-width="2"/>`,
  Helmet:`<path d="M8 31V28a16 16 0 0 1 32 0v3z" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M19.500 11.500a4.500 3 0 0 1 9 0V23h-9z" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="3" y="30" width="42" height="7" rx="3.500" fill="#fff" stroke="${K}" stroke-width="2"/>`,
  'Green tick':`<circle cx="24" cy="24" r="21" fill="#14823a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`};
@@ -121,7 +124,7 @@ const ctl=h=>$('ctl').innerHTML=h;
 
 $('old').innerHTML=[['Curriculum','the courses you have to take'],['Transcript','the courses you have taken'],[ic('Folder'),'where the manual is'],[ic('Green tick'),'course done']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
 
-const show=()=>{const s=steps[at];
+const show=()=>{const s=steps[at];$('s2').className=s.it?'q':'';
   if(s.go){busy=true;say('Warm-up done: we have your pace','','Now for real','Think of the system you’ve used for years: its menus, its screens, its icons. You’ll see some of its terms and icons. Pop the new version of each.');$('air').innerHTML='';ctl('<button class="btn" id="go">Go</button>');$('go').focus();t0=performance.now();return}
   if(s.p)say(`Warm-up, ${at+1} of 3`,'Pop the balloon for',s.p,'');
   else say(`${at-3} of 4`,s.it.cue,face(s.it),s.it.ask);
