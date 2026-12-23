@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pop the new version</title>
+<meta name="description" content="A three-minute activity: you know the old system. What do you recognise in the new one?">
+<meta property="og:title" content="Pop the new version">
+<meta property="og:description" content="Three minutes, no score. You know the old system: what do you recognise in the new one?">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Outfit;src:url(../fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#1f1b3a;--soft:#4c4766;--known:#00796b;--hes:#1f49d6;--habit:#d0202f;--new:#6a6680;--plant:#1f1b3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ffe08a;color:var(--ink);font:17px/1.4 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}button,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+main{min-height:100svh;display:flex;flex-direction:column;overflow:hidden;text-align:center;background:linear-gradient(#ffc93c,#ffe08a)}
+#steps{display:flex;gap:8px;justify-content:center;padding:16px 0 6px}
+#steps svg{width:18px;height:26px;opacity:.25}#steps svg.on{opacity:1}
+section{flex:1;width:100%;max-width:660px;margin:0 auto;padding:8px 18px 20px;display:flex;flex-direction:column}
+section[hidden]{display:none}
+h1{font-size:clamp(1.8rem,6.4vw,2.7rem);line-height:1.06;font-weight:700;text-wrap:balance}
+.btn{display:inline-grid;place-items:center;min-height:50px;padding:8px 28px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.btn.alt{background:#fff;color:var(--ink)}
+.link{background:none;border:0;min-height:44px;padding:4px 10px;text-decoration:underline;color:var(--ink)}
+#old{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+#old div{background:#fff;border-radius:16px;padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:4px}
+#old b{height:44px;display:grid;place-items:center;font-size:clamp(1.2rem,5vw,1.5rem);line-height:1}
+#old svg{width:44px;height:44px}#old span{line-height:1.2;text-wrap:balance}
+#who{font-size:1.15rem;margin-bottom:20px;text-wrap:balance}
+#ttl{font-weight:600}
+#cue{margin-top:14px}
+#word{font-size:clamp(2.4rem,11vw,3.6rem);font-weight:700;line-height:1.05;min-height:1.25em;display:grid;place-items:center}
+#word svg{height:1.25em;width:1.25em;display:block}
+#ask{max-width:34ch;margin:4px auto 0;min-height:1.45em;font-size:1.1rem}
+#air{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.6vw,20px);align-items:center;margin-top:10px;min-height:240px}
+#ctl{min-height:50px}
+.b{background:none;border:0;padding:0;position:relative;display:block;width:100%;max-width:180px;margin:auto;animation:rise .38s cubic-bezier(.2,.9,.3,1.15) both}
+.b:nth-child(2){margin-top:4px;margin-bottom:46px}
+.b svg{display:block;width:100%;overflow:visible}
+.b span{position:absolute;inset:0 7% 34%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:clamp(14px,2vw,19px);line-height:1.12}
+.b span svg{width:58%}
+.b .burst{opacity:0}.b.pop .skin,.b.pop span{opacity:0}.b.pop .burst{opacity:1;animation:burst .32s ease-out both;transform-origin:60px 66px}
+.b:not(:disabled):hover .skin{transform:scale(1.04);transform-origin:60px 70px}
+.b:disabled{cursor:default}
+@keyframes rise{from{transform:translateY(130%)}to{transform:none}}@keyframes burst{from{transform:scale(.5)}to{transform:scale(1.15)}}
+
+#plant{display:block;width:100%;height:max(76px,min(11.5vw,150px));flex:none}
+#back{text-align:left;gap:18px}#back h1{text-align:center}
+fieldset{border:0;padding:0;margin:0}legend,label.q{font-weight:600;padding:0;display:block;margin-bottom:8px;font-size:18px}
+#pics{display:flex;flex-wrap:wrap;gap:10px}
+#pics button{width:64px;height:64px;border-radius:14px;border:3px solid transparent;background:#fff;padding:8px;display:grid;place-items:center}
+#pics button.w{width:auto;padding:8px 18px;font-weight:600}
+#pics button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}#pics svg{width:100%}
+textarea{width:100%;border:0;border-radius:14px;padding:12px 14px;background:#fff;min-height:76px;font-size:17px;display:block;resize:vertical}
+.end{text-align:center}#sent{margin-top:12px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div id="steps" role="img" aria-label="Step 1 of 3"></div>
+
+<section id="s1">
+  <h1>You’ve used the same training system for years</h1>
+  <div id="old"></div>
+  <p id="who">Now your company moves to a new one. What do you already recognise? No score, just your intuition.</p>
+  <p><button class="btn" id="play">Start</button></p>
+</section>
+
+<section id="s2" hidden>
+  <p id="ttl"></p><p id="cue"></p>
+  <p id="word" aria-live="assertive"></p>
+  <p id="ask"></p>
+  <div id="air"></div>
+  <div id="ctl"></div>
+</section>
+
+<section id="s3" hidden>
+  <div id="back" style="display:grid">
+  <h1 id="h4" tabindex="-1">Thank you. How was it for you?</h1>
+  <fieldset><legend>Which icons were hard to recognise?</legend><div id="pics"></div></fieldset>
+  <div><label class="q" for="lost">When did you not know what to do?</label><textarea id="lost" rows="2"></textarea></div>
+  <div><label class="q" for="chg">What would you change?</label><textarea id="chg" rows="2"></textarea></div>
+  <div class="end"><a class="btn" id="wa" target="_blank" rel="noopener">Send it to Miguel on WhatsApp</a><br><button class="link" id="copy">Copy it instead</button>
+  <p id="sent" role="status"></p></div>
+  </div>
+</section>
+<svg id="plant" viewBox="0 0 800 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="var(--plant)"><path d="M0 92V58h90V40l44 18V40l44 18V40l44 18v34z"/><path d="M262 92V14h20v78zM300 92V26h18v66z"/><path d="M330 92V62q45-34 90 0v30z"/><path d="M430 92V50h130v42zM580 92V34h54v58z"/><circle cx="607" cy="34" r="27"/><path d="M650 92V60h40V42l40 18V42l40 18h30v32z"/></g>
+    <g fill="#ffc93c"><path d="M22 70h14v10H22zM50 70h14v10H50zM100 70h14v10h-14zM450 62h16v10h-16zM482 62h16v10h-16zM514 62h16v10h-16zM706 70h14v10h-14zM736 70h14v10h-14z"/></g>
+  </svg>
+
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const K='#1f1b3a',art={
+ Folder:`<path d="M4 13a3 3 0 0 1 3-3h11l5 6h18a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M4 22h40" stroke="${K}" stroke-width="2"/>`,
+ 'QR code':`<rect x="3" y="3" width="42" height="42" rx="4" fill="#fff"/><path d="M9.500 9.500h9v9h-9zM29.500 9.500h9v9h-9zM9.500 29.500h9v9h-9z" fill="none" stroke="${K}" stroke-width="3"/><path d="M12.500 12.500h3v3h-3zM32.500 12.500h3v3h-3zM12.500 32.500h3v3h-3zM22.500 8h3v3h-3zM22.500 14h3v6h-3zM8 22.500h3v3H8zM14 22.500h6v3h-6zM22.500 23h4v3h-4zM29 22.500h3v3h-3zM35 22.500h5v3h-5zM26 28h3v4h-3zM32 28h4v3h-4zM22.500 31h3v9h-3zM37 32h3v3h-3zM29 34h5v3h-5zM36 37h4v3h-4z" fill="${K}"/>`,
+ Bell:`<path d="M24 4a3 3 0 0 1 3 3v1.500c6 1.300 9.500 6.300 9.500 12V29l4 6.500h-33l4-6.500v-8.500c0-5.700 3.500-10.700 9.500-12V7a3 3 0 0 1 3-3z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M18.500 38.500h11a5.500 5.500 0 0 1-11 0z" fill="#fff" stroke="${K}" stroke-width="2"/>`,
+ Helmet:`<path d="M8 31V28a16 16 0 0 1 32 0v3z" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M19.500 11.500a4.500 3 0 0 1 9 0V23h-9z" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="3" y="30" width="42" height="7" rx="3.500" fill="#fff" stroke="${K}" stroke-width="2"/>`,
+ 'Green tick':`<circle cx="24" cy="24" r="21" fill="#14823a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`};
+const ic=(k,hide)=>`<svg viewBox="0 0 48 48" ${hide?'aria-hidden="true"':`role="img" aria-label="${k}"`}>${art[k]}</svg>`;
+const term={cue:'Your old system called it',ask:'What is it called now?',v:'The term changes'};
+const items=[
+ {...term,o:'Curriculum',h:'“Curriculum”',n:'Learning path',w:{'Skills passport':'takes the plan for a record','Practical check':'takes the plan for a test'},s:[7,3,1,1],t:'Skills passport',is:'is now Learning path'},
+ {...term,o:'Transcript',h:'“Transcript”',n:'Skills passport',w:{'Learning path':'takes the record for a plan','Licence renewal':'takes the record for a permit'},s:[3,4,3,2],t:'Learning path',is:'is now Skills passport'},
+ {o:'Manual',top:'Folder',icons:1,h:'the manual',cue:'Your old system kept the manual here',ask:'Where is the manual now?',v:'Same function, another icon',n:'QR code',old:'Folder',w:{Folder:'looks in the old place',Bell:'waits for a message to bring it'},s:[2,3,1,6],t:'Folder',is:`is now behind ${ic('QR code',1)} QR code`},
+ {o:'Green tick',top:'Green tick',h:'the green tick',cue:'Your old system put this next to a course',ask:'What does it mean now?',v:'Same icon, another meaning',n:'Valid until a date',old:'Course done',w:{'Course done':'keeps the old meaning','Approved by your manager':'takes a date for a signature'},s:[1,2,8,1],t:'Course done',is:'now means Valid until a date'}];
+const warm=['Helmet','Gloves','Boots'],cols=['#d0202f','#1f49d6','#00796b'];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const opts=it=>[it.n,...Object.keys(it.w)],face=it=>it.top?ic(it.top):it.o;
+const balloon=(t,c,off,pic)=>`<button class="b" data-t="${t}" ${off?'disabled':''}><svg viewBox="0 0 120 190" aria-hidden="true"><g class="skin"><path d="M60 134q-10 18 2 30t-2 26" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M53 134h14l-7-10z" fill="${c}"/><path d="M60 4c34 0 54 25 54 56 0 34-30 66-54 66S6 94 6 60C6 29 26 4 60 4z" fill="${c}"/><path d="M96 24c12 12 18 24 18 36 0 34-30 66-54 66-10 0-21-6-31-15 44 4 76-40 67-87z" fill="#000" opacity=".16"/><path d="M24 48c3-14 12-24 24-28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/></g><g class="burst" stroke="${c}" stroke-width="8" stroke-linecap="round"><path d="M60 34V8M60 98v26M28 66H4M92 66h24M38 44 20 26M82 44l18-18M38 88l-18 18M82 88l18 18"/></g></svg><span>${pic?ic(t):t}</span></button>`;
+const dot='<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1c7 0 11 5 11 11 0 7-6 13-11 13S1 19 1 12C1 6 5 1 12 1zM9 28h6l-3-4z" fill="currentColor"/><path d="M12 28v6" stroke="currentColor" stroke-width="1.6"/></svg>';
+let steps=[],at=0,t0=0,busy=true,run=[],prac=[],pace=0,wait=0;
+const go=n=>{for(let i=1;i<4;i++)$('s'+i).hidden=i!==n;$('steps').innerHTML=dot.replace('<svg','<svg class="on"').repeat(n)+dot.repeat(3-n);$('steps').setAttribute('aria-label',`Step ${n} of 3`);scrollTo(0,0)};
+const fly=(o,pic)=>{const c=mix(cols);$('air').innerHTML=o.map((t,i)=>balloon(t,c[i],false,pic(t))).join('')};
+const say=(ttl,cue,word,ask)=>{$('ttl').textContent=ttl;$('cue').textContent=cue;$('word').innerHTML=word;$('ask').textContent=ask};
+const ctl=h=>$('ctl').innerHTML=h;
+
+$('old').innerHTML=[['Curriculum','the courses you have to take'],['Transcript','the courses you have taken'],[ic('Folder'),'where the manual is'],[ic('Green tick'),'course done']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+const show=()=>{const s=steps[at];
+  if(s.go){busy=true;say('Warm-up done: we have your pace','','Now for real','Think of the system you’ve used for years: its menus, its screens, its icons. You’ll see some of its terms and icons. Pop the new version of each.');$('air').innerHTML='';ctl('<button class="btn" id="go">Go</button>');$('go').focus();t0=performance.now();return}
+  if(s.p)say(`Warm-up, ${at+1} of 3`,'Pop the balloon for',s.p,'');
+  else say(`${at-3} of 4`,s.it.cue,face(s.it),s.it.ask);
+  fly(mix(s.p?warm:opts(s.it)),t=>s.p?t==='Helmet':s.it.icons);
+  ctl(s.p?'':'<button class="btn alt" id="unsure">Not sure</button>');
+  busy=false;requestAnimationFrame(()=>t0=performance.now())};
+const start=()=>{run=[];prac=[];at=0;steps=[...mix(warm).map(p=>({p})),{go:1},...mix(items).map(it=>({it}))];go(2);show()};
+const pick=(t,el)=>{if(busy)return;busy=true;const ms=performance.now()-t0,s=steps[at];
+  if(s.p)prac.push({ms,ok:t===s.p});else run.push({o:s.it.o,t,ms:Math.round(ms)});
+  if(el)el.classList.add('pop');
+  setTimeout(()=>{at++;at<steps.length?show():done()},el?380:120)};
+// fast = up to twice the person's own pace, at least 1.8 s, as on the trainer's page
+const fast=r=>r.ms<=Math.max(2*pace,1800);
+const sec=ms=>(ms/1000).toFixed(1)+' s';
+const done=()=>{const ok=prac.filter(p=>p.ok),m=(ok.length?ok:prac).map(p=>p.ms).sort((a,b)=>a-b);pace=Math.round(m[m.length>>1]);
+  go(3);$('h4').focus({preventScroll:true});link()};
+
+const pics=['QR code','Folder','Bell','Green tick','Helmet'];
+$('pics').innerHTML=pics.map(k=>`<button type="button" aria-pressed="false" data-k="${k}">${ic(k)}</button>`).join('')+'<button type="button" class="w" aria-pressed="false" data-k="None">None</button>';
+$('pics').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
+  for(const x of $('pics').children)if(on&&(b.dataset.k==='None')!==(x.dataset.k==='None'))x.setAttribute('aria-pressed',false);
+  b.setAttribute('aria-pressed',on);link()};
+const text=()=>['Pop the new version',...items.map(it=>{const r=run.find(x=>x.o===it.o);return `${it.o}: ${r.t||'Not sure'}, ${sec(r.ms)}, ${fast(r)?'fast':'slow'}`}),
+  `Pace ${sec(pace)}, warm-up ${prac.filter(p=>p.ok).length} of 3, pause ${sec(wait)}`,'',
+  `Hard icons: ${[...$('pics').children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.k).join(', ')||'-'}`,
+  `Lost when: ${$('lost').value.trim()||'-'}`,`Would change: ${$('chg').value.trim()||'-'}`].join('\n');
+const link=()=>{$('wa').href='https://wa.me/?text='+encodeURIComponent(text())};
+$('lost').oninput=$('chg').oninput=link;
+$('wa').onclick=()=>{$('sent').textContent='Choose Miguel in WhatsApp and press send. Thank you!'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('sent').textContent='Copied. Paste it in a message to Miguel. Thank you!'}catch{$('sent').textContent='Copying is blocked here. Use the WhatsApp button.'}};
+$('play').onclick=start;
+$('s2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='go'){wait=performance.now()-t0;at++;show()}else if(b.id==='unsure')pick('');else if(b.dataset.t)pick(b.dataset.t,b)});
+addEventListener('keydown',e=>{if(busy||e.repeat)return;const b=document.querySelectorAll('#air .b')[+e.key-1];if(b)pick(b.dataset.t,b);else if(e.key==='0'&&$('unsure'))pick('')});
+go(1);
+}
+</script>
+</body>
+</html>

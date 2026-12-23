@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LMS balloon check</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@font-face{font-family:Outfit;src:url(../../fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
+<style>
+/* Rubber balloons over a polymer plant: marigold sky, ink plant, four strong balloon colours */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17142b);--ink:light-dark(#1f1b3a,#f4f1ff);--soft:light-dark(#57536f,#bdb8d6);--line:light-dark(#dcd9e6,#3a3558);
+--sky:light-dark(#ffc93c,#3b2f6b);--sky2:light-dark(#ffe08a,#6a4a86);--plant:light-dark(#1f1b3a,#0d0b1c);--say:light-dark(#1f1b3a,#fff);
+--known:light-dark(#00796b,#3cc4b1);--hes:light-dark(#1f49d6,#8aa4ff);--habit:light-dark(#d0202f,#ff6b74);--new:light-dark(#77738c,#a7a2c0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{min-height:44px;padding:8px 22px;border-radius:999px;border:0;background:#1f1b3a;color:#fff;font-weight:600}
+.btn.alt{background:#fff;color:#1f1b3a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100vh}
+@media(min-width:861px){#game{position:sticky;top:0;height:100vh}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);min-height:0}}
+#game{position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2));color:var(--say);padding:clamp(18px,3vw,36px) clamp(16px,3vw,36px) 0;display:flex;flex-direction:column;min-height:560px;text-align:center}
+#game h1{font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:600;line-height:1.2}
+#cue{margin-top:clamp(14px,3vh,34px);font-size:1rem}
+#word{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:700;line-height:1.05;min-height:1.25em;display:grid;place-items:center}
+#word svg{height:1.25em;width:1.25em;display:block}
+#ask{max-width:34ch;margin:6px auto 0;min-height:1.45em;font-size:1.05rem}
+#air{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.6vw,20px);align-items:center;max-width:620px;width:100%;margin:10px auto 0;position:relative;z-index:1;min-height:250px}
+.b{background:none;border:0;padding:0;position:relative;display:block;width:100%;max-width:180px;margin:auto;animation:rise .38s cubic-bezier(.2,.9,.3,1.15) both}
+.b:nth-child(2){margin-top:4px;margin-bottom:46px}
+.b svg{display:block;width:100%;overflow:visible}
+.b span{position:absolute;inset:0 7% 34%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:clamp(14px,2vw,19px);line-height:1.12}
+.b span svg{width:58%}
+.b .burst{opacity:0}.b.pop .skin,.b.pop span{opacity:0}.b.pop .burst{opacity:1;animation:burst .32s ease-out both;transform-origin:60px 66px}
+.b:not(:disabled):hover .skin{transform:scale(1.04);transform-origin:60px 70px}
+.b:disabled{cursor:default}
+@keyframes rise{from{transform:translateY(130%)}to{transform:none}}@keyframes burst{from{transform:scale(.5)}to{transform:scale(1.15)}}
+#ctl{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:48px;margin-bottom:18px}
+#plant{display:block;width:calc(100% + 80px);margin:0 -40px;height:92px}
+</style>
+<main>
+<section id="game" aria-label="Balloon activity">
+  <h1 id="ttl">Pop the new version. Trust your intuition.</h1>
+  <p id="cue">Your old system kept the manual here</p>
+  <p id="word" aria-live="assertive"></p>
+  <p id="ask">Where is the manual now?</p>
+  <div id="air"></div>
+  <div id="ctl"></div>
+  <svg id="plant" viewBox="0 0 800 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="var(--plant)"><path d="M0 92V58h90V40l44 18V40l44 18V40l44 18v34z"/><path d="M262 92V14h20v78zM300 92V26h18v66z"/><path d="M330 92V62q45-34 90 0v30z"/><path d="M430 92V50h130v42zM580 92V34h54v58z"/><circle cx="607" cy="34" r="27"/><path d="M650 92V60h40V42l40 18V42l40 18h30v32z"/></g>
+    <g fill="#ffc93c"><path d="M22 70h14v10H22zM50 70h14v10H50zM100 70h14v10h-14zM450 62h16v10h-16zM482 62h16v10h-16zM514 62h16v10h-16zM706 70h14v10h-14zM736 70h14v10h-14z"/></g>
+  </svg>
+</section>
+
+<style>
+#board{padding:clamp(16px,2vw,26px) clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:12px}
+#board .top{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;min-height:44px;padding:4px 16px;font-size:15px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg button:disabled{opacity:.45;cursor:default}
+#find{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.05;font-weight:700}
+#why{color:var(--soft);max-width:56ch}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hd b{display:block;font-size:15px;line-height:1.15}.hd small{font-size:13px;color:var(--soft);line-height:1.2;display:block}
+.hd div{border-bottom:5px solid var(--c);padding-bottom:7px}
+.row{border-top:1px solid var(--line);padding-top:7px}.row:first-child{border:0;padding-top:0}
+.row h3{margin:0;font-size:17px;font-weight:600;line-height:1.2}.row h3 i{font-style:normal;font-weight:400;color:var(--soft)}
+.row h3 svg{width:24px;height:24px;vertical-align:-6px;margin-right:2px}
+.row p{font-size:14px;color:var(--soft);margin-top:1px}
+.cell{min-height:28px;display:flex;flex-wrap:wrap;gap:2px;align-content:center;color:var(--c);padding:3px 0}
+.cell svg{width:15px;height:21px}.you .cell svg{width:20px;height:28px}
+#rows{display:grid;gap:7px}
+#beg{border-top:3px solid var(--ink);padding-top:9px}#beg h3{margin:0;font-size:17px;font-weight:600}
+#beg .two{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:5px}#beg p{font-size:14px;line-height:1.3}#beg .cell{--c:var(--ink)}#beg .cell svg{width:13px;height:18px}#beg .off{opacity:.22}#beg .do{margin-top:4px;font-weight:600}
+#foot{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+</style>
+<section id="board" aria-label="What the trainer sees">
+  <div class="top"><p><b>What the trainer sees</b></p>
+    <div class="seg" role="group" aria-label="Whose answers"><button id="vg">Sample group</button><button id="vy">Your round</button></div></div>
+  <div><h2 id="find"></h2><p id="why" style="margin-top:8px"></p></div>
+  <div class="g4 hd">
+    <div style="--c:var(--known)"><b>Known</b><small>Don’t teach it</small></div>
+    <div style="--c:var(--hes)"><b>Hesitant</b><small>Reinforce it</small></div>
+    <div style="--c:var(--habit)"><b>Old habit</b><small>Start here</small></div>
+    <div style="--c:var(--new)"><b>New</b><small>Explain it</small></div>
+  </div>
+  <div id="rows"></div>
+  <div id="beg"></div>
+  <p id="foot">Each answer is read with its speed, against the person’s own pace. Invented scenario and sample group. Miguel Urdambidelus, round 1 of 3.</p>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+// generic icons, white with ink lines so they read on every balloon colour and on the sky; the tick keeps its green
+const K='#1f1b3a',art={
+ Folder:`<path d="M4 13a3 3 0 0 1 3-3h11l5 6h18a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M4 22h40" stroke="${K}" stroke-width="2"/>`,
+ 'QR code':`<rect x="3" y="3" width="42" height="42" rx="4" fill="#fff"/><path d="M9.500 9.500h9v9h-9zM29.500 9.500h9v9h-9zM9.500 29.500h9v9h-9z" fill="none" stroke="${K}" stroke-width="3"/><path d="M12.500 12.500h3v3h-3zM32.500 12.500h3v3h-3zM12.500 32.500h3v3h-3zM22.500 8h3v3h-3zM22.500 14h3v6h-3zM8 22.500h3v3H8zM14 22.500h6v3h-6zM22.500 23h4v3h-4zM29 22.500h3v3h-3zM35 22.500h5v3h-5zM26 28h3v4h-3zM32 28h4v3h-4zM22.500 31h3v9h-3zM37 32h3v3h-3zM29 34h5v3h-5zM36 37h4v3h-4z" fill="${K}"/>`,
+ Bell:`<path d="M24 4a3 3 0 0 1 3 3v1.500c6 1.300 9.500 6.300 9.500 12V29l4 6.500h-33l4-6.500v-8.500c0-5.700 3.500-10.700 9.500-12V7a3 3 0 0 1 3-3z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M18.500 38.500h11a5.500 5.500 0 0 1-11 0z" fill="#fff" stroke="${K}" stroke-width="2"/>`,
+ Helmet:`<path d="M8 31V28a16 16 0 0 1 32 0v3z" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M19.500 11.500a4.500 3 0 0 1 9 0V23h-9z" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="3" y="30" width="42" height="7" rx="3.500" fill="#fff" stroke="${K}" stroke-width="2"/>`,
+ 'Green tick':`<circle cx="24" cy="24" r="21" fill="#14823a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`};
+const ic=(k,hide)=>`<svg viewBox="0 0 48 48" ${hide?'aria-hidden="true"':`role="img" aria-label="${k}"`}>${art[k]}</svg>`;
+// n = expected · old = the old answer, when it is one of the balloons · w = other balloons and what popping them suggests
+// s = sample group [known, hesitant, habit, new] · t = most popped instead · h = name inside a sentence · v = what changes
+const term={cue:'Your old system called it',ask:'What is it called now?',v:'The term changes'};
+const items=[
+ {...term,o:'Curriculum',h:'“Curriculum”',n:'Learning path',w:{'Skills passport':'takes the plan for a record','Practical check':'takes the plan for a test'},s:[7,3,1,1],t:'Skills passport',is:'is now Learning path'},
+ {...term,o:'Transcript',h:'“Transcript”',n:'Skills passport',w:{'Learning path':'takes the record for a plan','Licence renewal':'takes the record for a permit'},s:[3,4,3,2],t:'Learning path',is:'is now Skills passport'},
+ {o:'Manual',top:'Folder',icons:1,h:'the manual',cue:'Your old system kept the manual here',ask:'Where is the manual now?',v:'Same function, another icon',n:'QR code',old:'Folder',w:{Folder:'looks in the old place',Bell:'waits for a message to bring it'},s:[2,3,1,6],t:'Folder',is:`is now behind ${ic('QR code',1)} QR code`},
+ {o:'Green tick',top:'Green tick',h:'the green tick',cue:'Your old system put this next to a course',ask:'What does it mean now?',v:'Same icon, another meaning',n:'Valid until a date',old:'Course done',w:{'Course done':'keeps the old meaning','Approved by your manager':'takes a date for a signature'},s:[1,2,8,1],t:'Course done',is:'now means Valid until a date'}];
+const warm=['Helmet','Gloves','Boots'],cols=['#d0202f','#1f49d6','#00796b'],qs=['known','hes','habit','new'];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const opts=it=>[it.n,...Object.keys(it.w)],face=it=>it.top?ic(it.top):it.o,cap=t=>t[0].toUpperCase()+t.slice(1);
+let view='group',res=null,pace=0,beg=null,wait=0,steps=[],at=0,t0=0,busy=true,run=[],prac=[];
+
+const balloon=(t,c,off,pic)=>`<button class="b" data-t="${t}" ${off?'disabled':''}><svg viewBox="0 0 120 190" aria-hidden="true"><g class="skin"><path d="M60 134q-10 18 2 30t-2 26" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M53 134h14l-7-10z" fill="${c}"/><path d="M60 4c34 0 54 25 54 56 0 34-30 66-54 66S6 94 6 60C6 29 26 4 60 4z" fill="${c}"/><path d="M96 24c12 12 18 24 18 36 0 34-30 66-54 66-10 0-21-6-31-15 44 4 76-40 67-87z" fill="#000" opacity=".16"/><path d="M24 48c3-14 12-24 24-28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/></g><g class="burst" stroke="${c}" stroke-width="8" stroke-linecap="round"><path d="M60 34V8M60 98v26M28 66H4M92 66h24M38 44 20 26M82 44l18-18M38 88l-18 18M82 88l18 18"/></g></svg><span>${pic?ic(t):t}</span></button>`;
+const fly=(o,off,pic)=>{const c=mix(cols);$('air').innerHTML=o.map((t,i)=>balloon(t,c[i],off,pic(t))).join('')};
+const say=(ttl,cue,word,ask)=>{$('ttl').textContent=ttl;$('cue').textContent=cue;$('word').innerHTML=word;$('ask').textContent=ask};
+const ctl=h=>$('ctl').innerHTML=h;
+
+const idle=()=>{busy=true;const it=items[2];say('Pop the new version. Trust your intuition.',it.cue,face(it),it.ask);fly(opts(it),true,()=>1);ctl('<button class="btn" id="play">Play round 1</button>')};
+const show=()=>{const s=steps[at];
+  if(s.go){busy=true;say('Warm-up done: we have your pace','','Now for real','Think of the system you’ve used for years: its menus, its screens, its icons. You’ll see some of its terms and icons. Pop the new version of each.');$('air').innerHTML='';ctl('<button class="btn" id="go">Start</button>');$('go').focus();t0=performance.now();return}
+  if(s.p)say('Warm-up: let’s find your pace','Pop the balloon for',s.p,`${at+1} of 3`);
+  else say('Round 1: trust your intuition',s.it.cue,face(s.it),s.it.ask);
+  fly(mix(s.p?warm:opts(s.it)),false,t=>s.p?t==='Helmet':s.it.icons);
+  ctl(s.p?'':'<button class="btn alt" id="unsure">Not sure</button>');
+  busy=false;requestAnimationFrame(()=>t0=performance.now())};
+const start=()=>{run=[];prac=[];at=0;steps=[...mix(warm).map(p=>({p})),{go:1},...mix(items).map(it=>({it}))];show()};
+const pick=(t,el)=>{if(busy)return;busy=true;const ms=performance.now()-t0,s=steps[at];
+  if(s.p)prac.push({ms,ok:t===s.p});else run.push({o:s.it.o,t,ms:Math.round(ms)});
+  if(el)el.classList.add('pop');
+  setTimeout(()=>{at++;at<steps.length?show():done()},el?380:120)};
+const done=()=>{const ok=prac.filter(p=>p.ok),m=(ok.length?ok:prac).map(p=>p.ms).sort((a,b)=>a-b);pace=Math.round(m[m.length>>1]);beg={miss:3-ok.length,wait:Math.round(wait)};res=run;view='you';save();draw();over()};
+const over=()=>{busy=true;say('Round 1 done','','Thank you','Your answers are in the panel.');$('air').innerHTML=balloon('Done',cols[0],true);$('air').firstChild.style.gridColumn=2;
+  ctl('<button class="btn" id="copy">Copy my answers</button><button class="btn alt" id="play">Play again</button>')};
+
+const limit=()=>Math.max(2*pace,1800);
+// where the old answer is one of the balloons, only that one counts as an old habit
+const read=r=>{const it=items.find(i=>i.o===r.o),ok=r.t===it.n,fast=r.ms<=limit();return !r.t?3:ok?(fast?0:1):(fast&&(!it.old||r.t===it.old)?2:3)};
+const sec=ms=>(ms/1000).toFixed(1)+' s';
+const dot='<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1c7 0 11 5 11 11 0 7-6 13-11 13S1 19 1 12C1 6 5 1 12 1zM9 28h6l-3-4z" fill="currentColor"/><path d="M12 28v6" stroke="currentColor" stroke-width="1.6"/></svg>';
+const draw=()=>{const you=view==='you'&&res;
+  $('vg').setAttribute('aria-pressed',!you);$('vy').setAttribute('aria-pressed',!!you);$('vy').disabled=!res;
+  $('rows').className=you?'you':'';
+  const data=items.map(it=>{if(!you)return{it,s:it.s,say:`${it.v}. Often popped instead: ${it.t} (${it.w[it.t]})`};
+    const r=res.find(x=>x.o===it.o),q=read(r),s=[0,0,0,0];s[q]=1;
+    return{it,s,say:!r.t?`Not sure, after ${sec(r.ms)}.`:`Popped ${r.t} in ${sec(r.ms)}${r.t===it.n?'.':`, which ${it.w[r.t]}.`}`}});
+  const top=k=>data.reduce((a,b)=>b.s[k]>a.s[k]?b:a),h=top(2),e=top(3),names=k=>data.filter(d=>d.s[k]).map(d=>d.it.h).join(', ');
+  if(!you){$('find').textContent=`Start with ${h.it.h}`;$('why').textContent=`${h.it.v}: ${h.s[2]} of 12 people answer fast, the old way. That is a habit to undo, not a gap to fill. ${cap(e.it.h)} is different: ${e.s[3]} of 12 simply haven’t met its new place yet.`}
+  else if(h.s[2]){$('find').textContent='What your old system taught you';$('why').textContent=`Your intuition points somewhere else for: ${names(2)}. That is habit, not lack of ability.`}
+  else{$('find').textContent=e.s[3]?'No old habits in the way':'You already speak the new system';$('why').textContent=e.s[3]?`Worth a short explanation: ${names(3)}.`:'Nothing here needs teaching. Your session can start further ahead.'}
+  $('rows').innerHTML=data.map(d=>`<div class="row"><h3>${d.it.top?ic(d.it.top,1)+' ':''}${d.it.o} <i>${d.it.is}</i></h3><div class="g4">${d.s.map((n,i)=>`<div class="cell" role="img" aria-label="${['Known','Hesitant','Old habit','New'][i]}: ${n}" style="--c:var(--${qs[i]})">${dot.repeat(n)}</div>`).join('')}</div><p>${d.say}</p></div>`).join('');
+  // signs of self-regulation, kept apart from the terms; 3 s is a provisional limit (about 25 words to read) to check in the pilot
+  const tw=n=>`<div class="cell" role="img" aria-label="${n} of 12">${dot.repeat(n)}<span class="off" style="display:contents">${dot.replace('<svg','<svg class="off"').repeat(12-n)}</span></div>`;
+  const slip=you&&beg&&(beg.miss||beg.wait<3000);
+  $('beg').innerHTML='<h3>How '+(you?'you':'they')+' start</h3>'+(you?(beg?`<div class="two"><p>Warm-up: ${beg.miss?`${beg.miss} of 3 balloons were not the one asked for`:'followed the instruction 3 out of 3 times'}.</p><p>Pause: ${sec(beg.wait)} on the instruction before pressing Start.</p></div><p class="do">${slip?'Show the task first, then explain it.':'Written instructions seem to work here.'}</p>`:'<p>Play again to see it.</p>'):`<div class="two"><div>${tw(3)}<p>3 of 12 popped a balloon they weren’t asked for</p></div><div>${tw(5)}<p>5 of 12 pressed Start in under 3 s</p></div></div><p class="do">Open the session with a demonstration, not a text.</p>`)};
+const text=()=>['LMS balloon check, round 1',`Practice pace: ${sec(pace)}`,...(beg?[`Warm-up balloons not asked for: ${beg.miss} of 3`,`Pause before Start: ${sec(beg.wait)}`]:[]),...res.map(r=>`${r.o}: ${r.t||'Not sure'}, ${sec(r.ms)}, ${['Known','Hesitant','Old habit','New'][read(r)]}`)].join('\n');
+
+$('game').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='play')start();else if(b.id==='go'){wait=performance.now()-t0;at++;show()}else if(b.id==='unsure')pick('');else if(b.dataset.t)pick(b.dataset.t,b);
+  else if(b.id==='copy'){try{await navigator.clipboard.writeText(text());b.textContent='Copied'}catch{b.outerHTML=`<textarea id="out" readonly rows="6" style="width:100%;font-size:16px">${text()}</textarea>`}}});
+addEventListener('keydown',e=>{if(busy||e.repeat)return;const b=document.querySelectorAll('.b')[+e.key-1];if(b)pick(b.dataset.t,b);else if(e.key==='0'&&$('unsure'))pick('')});
+$('vg').onclick=()=>{view='group';save();draw()};$('vy').onclick=()=>{view='you';save();draw()};
+const hot=window.claude?.hot;
+function save(){try{hot?.snapshot(()=>({res,pace,beg,view}))}catch{}}
+// a round saved with the earlier questions no longer matches, so it is left out
+const boot=d=>{if(d?.res&&items.every(i=>d.res.some(r=>r.o===i.o))){res=d.res;pace=d.pace;beg=d.beg||null;view=d.view}draw();res?over():idle()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
