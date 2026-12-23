@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What testers showed me</title>
+<meta name="description" content="Feedback from the people who tried the balloon activity, and what it says about the design.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Outfit;src:url(../../fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#1f1b3a;--soft:#4c4766;--red:#d0202f;--blue:#1f49d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ffc93c;color:var(--ink);font:17px/1.4 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,dl,dd,figure{margin:0}
+main{max-width:1080px;margin:auto;padding:clamp(24px,5vw,56px) 18px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+header{grid-column:1/-1}h1{font-size:clamp(2.1rem,6.5vw,3.4rem);line-height:1.03;font-weight:700;text-wrap:balance}
+header p{margin-top:10px;font-size:1.15rem}
+figure img{display:block;width:100%;height:auto;border-radius:26px;border:7px solid var(--ink)}figcaption{margin-top:8px;font-size:16px;text-align:center}
+section{background:#fff;border-radius:22px;padding:clamp(18px,3vw,30px)}
+h2{font-size:1.35rem;line-height:1.15;text-wrap:balance}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end;margin-top:16px}
+.r b svg{width:24px;height:24px;vertical-align:-6px}.r span{color:var(--soft)}.r .old{color:var(--red);font-weight:600}
+.t{grid-column:1/-1;height:16px;background:#ece9f4;border-radius:8px;position:relative}
+.t i{display:block;height:100%;border-radius:8px;background:var(--blue)}.t::after{content:"";position:absolute;left:24%;top:-4px;bottom:-4px;border-left:3px solid var(--ink)}
+.key{margin-top:14px;font-size:16px;color:var(--soft)}
+.said{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:26px;border-top:3px solid var(--ink);padding-top:16px}
+.said dt{color:var(--soft);font-size:16px}.said dd{font-weight:600;font-size:1.15rem;line-height:1.2;margin-top:2px}.said svg{width:52px;height:52px;border:2px solid #dcd9e6;border-radius:8px;display:block;margin-top:4px}
+footer{grid-column:1/-1;font-size:16px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}figure{max-width:260px;margin:auto}.said{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>The question was hard to see, so they thought of the old system</h1><p>Tester 1. First version, 23 December.</p></header>
+<figure><img src="tester1-screen.png" width="375" height="667" alt="The manual question as the tester saw it: small question text above three balloons with a folder, a bell and a QR code"><figcaption>What they saw</figcaption></figure>
+<section>
+  <h2>Slower than their own pace on all four questions</h2>
+  <div id="rows"></div>
+  <p class="key">The black line marks what is fast for this person: 4.4 s.</p>
+  <dl class="said">
+    <div><dt>Got lost when</dt><dd>The questions were not very clear</dd></div>
+    <div><dt>Would change</dt><dd>The size of the question against the icons</dd></div>
+    <div><dt>When popping the folder</dt><dd>Was thinking of the old system, not the new one</dd></div>
+    <div><dt>Hard to recognise</dt><dd id="qr"></dd></div>
+  </dl>
+</section>
+<footer>Miguel Urdambidelus</footer>
+</main>
+<script>
+{
+const K='#1f1b3a',art={
+ Folder:`<path d="M4 13a3 3 0 0 1 3-3h11l5 6h18a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M4 22h40" stroke="${K}" stroke-width="2"/>`,
+ 'QR code':`<rect x="3" y="3" width="42" height="42" rx="4" fill="#fff"/><path d="M9.500 9.500h9v9h-9zM29.500 9.500h9v9h-9zM9.500 29.500h9v9h-9z" fill="none" stroke="${K}" stroke-width="3"/><path d="M12.500 12.500h3v3h-3zM32.500 12.500h3v3h-3zM12.500 32.500h3v3h-3zM22.500 8h3v3h-3zM22.500 14h3v6h-3zM8 22.500h3v3H8zM14 22.500h6v3h-6zM22.500 23h4v3h-4zM29 22.500h3v3h-3zM35 22.500h5v3h-5zM26 28h3v4h-3zM32 28h4v3h-4zM22.500 31h3v9h-3zM37 32h3v3h-3zM29 34h5v3h-5zM36 37h4v3h-4z" fill="${K}"/>`,
+ Bell:`<path d="M24 4a3 3 0 0 1 3 3v1.500c6 1.300 9.500 6.300 9.500 12V29l4 6.500h-33l4-6.500v-8.500c0-5.700 3.500-10.700 9.500-12V7a3 3 0 0 1 3-3z" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M18.500 38.500h11a5.500 5.500 0 0 1-11 0z" fill="#fff" stroke="${K}" stroke-width="2"/>`,
+ Helmet:`<path d="M8 31V28a16 16 0 0 1 32 0v3z" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M19.500 11.500a4.500 3 0 0 1 9 0V23h-9z" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="3" y="30" width="42" height="7" rx="3.500" fill="#fff" stroke="${K}" stroke-width="2"/>`,
+ 'Green tick':`<circle cx="24" cy="24" r="21" fill="#14823a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`};
+const ic=(k,hide)=>`<svg viewBox="0 0 48 48" ${hide?'aria-hidden="true"':`role="img" aria-label="${k}"`}>${art[k]}</svg>`;
+
+document.getElementById('rows').innerHTML=[['Curriculum','Skills passport',6.3],['Transcript','Learning path',6.3],[ic('Folder',1)+' Manual','Folder, the old answer',5.1,1],[ic('Green tick',1)+' Green tick','Course done, the old answer',18.3,1]]
+ .map(([q,a,s,o])=>`<div class="r"><p><b>${q}</b> <span class="${o?'old':''}">${a}</span></p><b>${s} s</b><div class="t"><i style="width:${s/18.3*100}%"></i></div></div>`).join('');
+document.getElementById('qr').innerHTML='QR code'+ic('QR code',1);
+}
+</script>
+</body>
+</html>
