@@ -106,7 +106,8 @@ h1,h2,h3,p{margin:0}button,input,textarea{font:inherit;color:inherit}button{curs
 <section id="res" hidden><div>
   <h1 tabindex="-1" id="rh">What people answered</h1>
   <p id="rn" role="status"></p><div id="rl" style="display:grid;gap:14px"></div>
-  <h2>What I changed</h2><div class="next"><b>Version 3</b><p>It starts with what you tell me.</p></div>
+  <h2>What I changed</h2><div class="next"><b>Version 4</b><p>It starts with what you tell me.</p></div>
+  <div class="who"><h3>Version 3<small>23 December</small></h3><dl><div><dt>What I heard</dt><dd>I read every task next to the goals of its area. Three tasks said too little to see which goal they serve.</dd></div><div><dt>What I changed</dt><dd>Those tasks now say what they are about: defects, mandatory training, and a session that does not stop the line.</dd></div></dl></div>
   <div class="who"><h3>Version 2<small>23 December</small></h3><dl><div><dt>What I heard</dt><dd>I played it myself and could not see the link between a task and the goals. They sounded like slogans, and nothing said who had set them.</dd></div><div><dt>What I changed</dt><dd>The goals now sound like the ones leadership sets. The page says whose they are, and that they stay the same for every task. The question asks about the task.</dd></div></dl></div>
   <p class="act"><button class="btn" id="rplay">Play</button><button class="link" id="rtr">See what a trainer sees</button></p>
   <p style="font-size:16px">Miguel. The factory is invented; the answers are real.</p>
@@ -119,7 +120,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const OPS=[
  {t:'Open the machine manual from the QR code',o:["Ask a colleague to find the page", "Find my page and close it", "See what else the code opens"],i:`<rect x="3" y="3" width="42" height="42" rx="6" fill="#fff"/><path d="M9 9h11v11H9zM28 9h11v11H28zM9 28h11v11H9z" fill="none" stroke="${K}" stroke-width="3.500"/><path d="M13 13h3v3h-3zM32 13h3v3h-3zM13 32h3v3h-3zM27 27h5v5h-5zM35 27h5v5h-5zM31 32h5v4h-5zM27 36h5v4h-5zM36 36h4v4h-4z" fill="${K}"/>`},
  {t:'Check that my machine licence is still valid',o:["Check it the first time with someone", "Check it when the reminder comes", "See which other licences I could get"],i:`<rect x="3" y="9" width="42" height="30" rx="5" fill="#fff" stroke="${K}" stroke-width="2.500"/><circle cx="15" cy="21" r="5" fill="${K}"/><path d="M7 34c1-6 4-8 8-8s7 2 8 8z" fill="${K}"/><path d="M28 18h12M28 25h12M28 32h7" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`},
- {t:'Take a five-minute module during the shift',o:["Take the first one with a colleague", "Take the one I’m given", "Pick one about a problem I have today"],i:`<rect x="11" y="2" width="26" height="44" rx="5" fill="#fff" stroke="${K}" stroke-width="2.500"/><path d="M19 15l13 8.500L19 32z" fill="${K}"/><path d="M21 40h6" stroke="${K}" stroke-width="2.500" stroke-linecap="round"/>`}];
+ {t:'Take a five-minute module on defects during the shift',o:["Take the first one with a colleague", "Take the one I’m given", "Pick one about a defect I saw today"],i:`<rect x="11" y="2" width="26" height="44" rx="5" fill="#fff" stroke="${K}" stroke-width="2.500"/><path d="M19 15l13 8.500L19 32z" fill="${K}"/><path d="M21 40h6" stroke="${K}" stroke-width="2.500" stroke-linecap="round"/>`}];
 const moves=[
  {k:'s',n:'Starting out',d:'starts with someone'},
  {k:'p',n:'Passive use',d:'does what’s needed'},
@@ -132,9 +133,9 @@ const areas=[
   f:{s:'Scan one code together, at the machine.',p:'Find one thing that saves time on the line.',e:'Let them show it to the next shift.'},
   G:{m:['eepeseepsesp','pppesppsppse','spspsespspse'],c:['453425431423','433523423414','232314233314'],g:['000030100203','113111211311','323032330233'],r:'101121011023',own:'Show me, then let me try'}},
  {n:'Team leaders',you:'I lead a shift',who:'team leaders',hat:'#fff',tasks:[
-   {t:'Check my team’s progress on the dashboard',o:["Go through it with another team leader", "Check who hasn’t finished", "See who could teach the others"],i:card+`<path d="M13 35V26M24 35V14M35 35V21" ${W.replace('3.500','6')}/>`},
+   {t:'Check my team’s mandatory training on the dashboard',o:["Go through it with another team leader", "Check who hasn’t finished", "See who could teach the others"],i:card+`<path d="M13 35V26M24 35V14M35 35V21" ${W.replace('3.500','6')}/>`},
    {t:'Assign a course to close a skills gap',o:["Ask L&D which course fits", "Send the usual course", "Compare two courses and try one"],i:card+`<circle cx="15" cy="19" r="5" fill="${K}"/><path d="M7 35c1-7 4-9 8-9s7 2 8 9z" fill="${K}"/><path d="M34 17v14M27 24h14" ${W}/>`},
-   {t:'Book a training session for my team',o:["Ask how another shift does it", "Take the first free date", "Try two dates and see which one works"],i:card+`<path d="M4 16h40M14 3v8M34 3v8M24 22v8l6 4" ${W}/>`}],
+   {t:'Book a training session without stopping the line',o:["Ask how another shift does it", "Take the first free date", "Try two dates and see which one works"],i:card+`<path d="M4 16h40M14 3v8M34 3v8M24 22v8l6 4" ${W}/>`}],
   goals:[['Build a flexible','workforce'],['Meet','production','targets'],['Ensure','compliance']],roots:[['You don’t need','all the answers'],['Small steps','count'],['You’re not','alone in this']],
   f:{s:'Open the dashboard together, with their own team in it.',p:'Turn one skills gap into one course.',e:'Let them shape the learning plan of the shift.'},G:{"m": ["spespeppspep", "pssssspspepe", "ppeepsepseee"], "c": ["344245432352", "432332424344", "443323542353"], "g": ["020010003031", "213111211110", "232333032013"], "r": "001211010231", "own": "Help me explain why"}},
  {n:'HR and L&D',you:'I plan training for the plant',who:'people in HR and L&D',hat:'',tasks:[
@@ -145,7 +146,7 @@ const areas=[
   f:{s:'Build one short path together.',p:'Automate one thing they still do by hand.',e:'Test the new paths with them first.'},G:{"m": ["epeespeseppe", "esepppspspss", "ppsspppseppp"], "c": ["544513325435", "534342241412", "431244313423"], "g": ["000003110200", "212331110111", "222322022201"], "r": "131002210111", "own": "Let me listen first"}},
  {n:'IT support',you:'I keep the systems running',who:'IT specialists',hat:'',tasks:[
    {t:'Let people sign in with their work account',o:["Set up the first one with the supplier", "Follow the guide and close the ticket", "See what else the work account could open"],i:`<rect x="7" y="21" width="34" height="24" rx="5" fill="#fff" stroke="${K}" stroke-width="2.500"/><path d="M14 21v-7a10 10 0 0 1 20 0v7M24 31v5" ${W}/>`},
-   {t:'Load the employee list from the HR system',o:["Go through the data with HR", "Run the import and fix errors as they come", "Test it with a few people and look for gaps"],i:card+`<path d="M12 21a13 13 0 0 1 23-4M36 27a13 13 0 0 1-23 4M36 10v8h-8M12 38v-8h8" ${W}/>`},
+   {t:'Load the employee list from the HR system',o:["Go through the list with HR", "Run the import and fix errors as they come", "Test it with a few people and look for gaps"],i:card+`<path d="M12 21a13 13 0 0 1 23-4M36 27a13 13 0 0 1-23 4M36 10v8h-8M12 38v-8h8" ${W}/>`},
    {t:'Solve a login problem on the shop floor',o:["Work it out with a colleague", "Reset the password and close the ticket", "Look for why it keeps happening"],i:card+`<path d="M18 18a6 6 0 1 1 8 6c-2 1-2 2-2 4M24 35v.1" ${W}/>`}],
   goals:[['Strengthen','data security'],['Make reporting','more reliable'],['Increase','user adoption']],roots:[['Take the time','you need'],['No question','is too small'],['We’re in this','together']],
   f:{s:'Try one sign-in together, with a test account.',p:'Write down one fix that others can reuse.',e:'Invite them to improve how the systems connect.'},G:{"m": ["pepseseepppp", "ppepeessseee", "ssspeppspspp"], "c": ["434353544243", "323444332554", "122352424243"], "g": ["011020000003", "131210111321", "323221033320"], "r": "022312011211", "own": "Tell me what you see"}}];
@@ -230,7 +231,7 @@ const trainer=()=>{$('back').textContent=grown()?'Back to my tree':'Back to the 
 
 // answers live in Supabase; results.json is the copy shown when it does not answer
 const DB='https://wbppdxvmrsvyetmepnbi.supabase.co/rest/v1/ask_answers',KEY='sb_publishable__xgavMduQdX1p8acf5o5Qg_8PyobapE';
-const row=()=>({version:2,area:S.area,tasks:S.a.map((a,i)=>({t:A().tasks[i].t,c:a.c,m:moves[a.m].k,o:A().tasks[i].o[a.m],g:a.g<3?A().goals[a.g].t:''})),words:words(),own_words:S.r===3,tree:$('tw').value.trim(),right_one:$('ro').value.trim()});
+const row=()=>({version:3,area:S.area,tasks:S.a.map((a,i)=>({t:A().tasks[i].t,c:a.c,m:moves[a.m].k,o:A().tasks[i].o[a.m],g:a.g<3?A().goals[a.g].t:''})),words:words(),own_words:S.r===3,tree:$('tw').value.trim(),right_one:$('ro').value.trim()});
 const load=async()=>{const get=async(u,o)=>{const q=await fetch(u,o);if(!q.ok)throw 0;return q.json()};
   try{return await get(DB+'?select=id,created_at,version,area,tasks,words,own_words,tree,right_one&order=id.asc&limit=1000',{headers:{apikey:KEY}})}catch{}
   try{return await get('results.json',{cache:'no-cache'})}catch{return null}};
