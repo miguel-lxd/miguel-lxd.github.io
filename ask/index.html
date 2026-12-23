@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ask and the tree shall weave it</title>
+<meta name="description" content="A short activity by Miguel. Your factory changes its LMS: how do you see your tasks from where you are?">
+<meta property="og:title" content="Ask and the tree shall weave it">
+<meta property="og:description" content="Three tasks, no score. Grow your tree, say what you think and see what others answered.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://miguel-lxd.github.io/ask/">
+<meta property="og:image" content="https://miguel-lxd.github.io/ask/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Outfit;src:url(../fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#1f1b3a;--soft:#4c4766;--s:#1f49d6;--p:#b35300;--e:#00796b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ffc93c;color:var(--ink);font:18px/1.4 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--s);outline-offset:3px}h1:focus,h2:focus{outline:0}
+.btn{min-height:52px;padding:8px 28px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:600}
+.link{background:none;border:0;min-height:44px;padding:4px 10px;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#play{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100svh}
+#wood{overflow:hidden;background:linear-gradient(#ffc93c,#ffe08a);position:sticky;top:0;height:100svh}
+#tree{display:block;width:100%;height:100%;overflow:visible}
+#tree text{font-family:Outfit,system-ui,sans-serif;font-weight:600;text-anchor:middle}
+.dim{opacity:.38}.part{transition:opacity .3s}
+.thread{stroke-dasharray:1;animation:weave 1.3s ease-in-out backwards}@keyframes weave{from{stroke-dashoffset:1;opacity:0}8%{opacity:1}}
+.drop{animation:drop .45s cubic-bezier(.2,.9,.3,1.2) both}@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+#panel{background:#fff;padding:28px clamp(18px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+#panel h1{font-size:clamp(4rem,11vw,7rem);line-height:.9;font-weight:700}
+#panel h1 span{display:block;font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.1;font-weight:600;margin-top:8px}
+#panel h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.08;font-weight:700;text-wrap:balance}
+.sub{font-size:1.4rem;font-weight:500;line-height:1.2}
+.task{display:flex;gap:14px;align-items:center;background:#ffe08a;border-radius:18px;padding:12px 16px;font-weight:600;font-size:1.2rem;line-height:1.2}
+.task svg{width:54px;height:54px;flex:none}.task small{display:block;font-size:1.2rem;font-weight:500;margin-bottom:3px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:60px;padding:10px 20px;text-align:left;border-radius:16px;border:2.5px solid var(--ink);background:#fff;font-weight:600;font-size:1.12rem;line-height:1.2}
+.opts button:hover{background:#fff4d1}.opts button[aria-pressed=true]{background:var(--ink);color:#fff}
+.opts small{display:block;font-size:16px;font-weight:400}.opts button.out{border-style:dashed;font-weight:500}
+.rings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rings button{border:0;background:none;padding:4px 0;border-radius:14px;font-weight:700;font-size:1.2rem}.rings svg{display:block;width:100%;max-width:92px;margin:auto}
+.rings button:hover{background:#fff4d1}.rings [aria-pressed=true]{background:var(--ink);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:16px;color:var(--soft)}
+.own{display:flex;gap:10px;flex-wrap:wrap}.own label{width:100%;font-weight:600}.own input{flex:1 1 200px;min-height:52px;border:2.5px solid var(--ink);border-radius:14px;padding:6px 14px;background:#fff}
+.sum{display:grid;gap:10px}.sum>div{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:center;border-top:2px solid #ece8f6;padding-top:10px}.sum b{display:block;line-height:1.2}.sum svg{width:54px;height:54px}
+.act{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+@media(max-width:820px){#play{display:block}#wood{position:static;height:30svh;min-height:200px}#wood.start{height:34svh}#wood.tree{height:64svh}#panel{justify-content:flex-start;padding-top:16px;gap:14px;min-height:70svh}#panel h1{font-size:3.6rem}.task{padding:8px 12px}.task svg{width:42px;height:42px}.opts{gap:8px}.opts button{min-height:52px;padding:6px 16px}}
+</style>
+<main id="play">
+  <div id="wood"><svg id="tree" role="img" aria-label="Your tree"></svg></div>
+  <div id="panel" aria-live="polite"></div>
+</main>
+
+<style>
+#trainer{background:#ffe08a;min-height:100svh;padding:34px 16px 50px}#trainer>div{max-width:1120px;margin:0 auto}
+#trainer h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;font-weight:700;max-width:21ch;text-wrap:balance}
+#trainer .sub{margin-top:10px;font-size:1.15rem;font-weight:400}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr));gap:6px;margin-top:24px}
+.grid>*{padding:14px 16px;background:#fff}.grid .hd{color:#fff;background:var(--c);border-radius:18px 18px 0 0}.grid .hd b{display:block;font-size:1.4rem;line-height:1.1}
+.grid .blank{background:none}.grid .ft{background:var(--ink);color:#fff;border-radius:0 0 18px 18px;font-weight:500;line-height:1.3}.grid .ft b{display:block;color:#ffc93c}
+.grid .tk{display:flex;gap:12px;align-items:center;font-weight:600;line-height:1.2;font-size:1.12rem;flex-wrap:wrap}.tk svg{width:46px;height:46px;flex:none}.tk span{flex:1 1 130px}.tk em{flex-basis:100%;font-style:normal;font-weight:500;font-size:16px;color:#c01a28}
+.cell{display:flex;flex-direction:column;justify-content:space-between;gap:8px}.cell p{font-size:16px;line-height:1.2;font-weight:500}.lv{color:var(--c);display:flex;flex-wrap:wrap;gap:4px;align-content:center}.lv svg{width:30px;height:30px;overflow:visible}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 10px}.tabs button{min-height:46px;padding:6px 18px;border-radius:999px;border:2.5px solid var(--ink);background:none;font-weight:600}.tabs [aria-pressed=true]{background:var(--ink);color:#fff}#who{font-size:16px}
+.key{margin-top:14px;font-size:16px}.key>span{display:flex;flex-wrap:wrap;gap:8px 22px}.key b{font-weight:400;white-space:nowrap}.key svg{margin-right:8px;width:24px;height:24px;vertical-align:-6px;overflow:visible}
+.words{margin-top:34px;background:var(--ink);color:#fff;border-radius:22px;padding:22px clamp(16px,3vw,32px)}.words h2{font-size:1.7rem;line-height:1.1;margin-bottom:14px}
+.wd{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 2em;gap:12px;align-items:center;min-height:44px;padding:5px 0;font-weight:500;line-height:1.2}.wd i{display:block;height:20px;border-radius:0 10px 10px 0;background:#ffc93c}.wd b{text-align:right}
+@media(max-width:820px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .blank{display:none}.grid>*{padding:12px 8px}.grid .hd{font-size:16px;line-height:1.2}.grid .hd b{font-size:1.12rem}.grid .tk{grid-column:1/-1;background:none;padding:12px 4px 4px}.grid .ft{font-size:16px;line-height:1.25}.lv svg{width:24px;height:24px}.cell p{font-size:14px}.wd{grid-template-columns:minmax(0,9em) minmax(0,1fr) 1.6em}}
+</style>
+<section id="trainer" hidden><div>
+  <h1 tabindex="-1" id="th">The same person can be passive in one task and an explorer in another</h1>
+  <p class="sub">What the trainer sees, one area at a time.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Area"></div><p id="who"></p>
+  <div class="grid" id="grid"></div>
+  <p class="key" id="key"></p>
+  <div class="words"><h2>Words to open the session with</h2><div id="words"></div></div>
+  <p class="act" style="margin-top:24px"><button class="btn" id="back">Back to my tree</button><button class="link" id="again">Try another area</button></p>
+</div></section>
+
+<style>
+#say,#res{background:#ffe08a;min-height:100svh;padding:34px 16px 50px}#say>div,#res>div{max-width:680px;margin:0 auto;display:grid;gap:22px}
+#say h1,#res h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.05;font-weight:700;text-wrap:balance}#res h2{font-size:1.7rem;line-height:1.1;margin-top:14px}
+#say label{display:block;font-weight:600;font-size:1.25rem;line-height:1.2;margin-bottom:8px}
+#say textarea{display:block;width:100%;border:2.5px solid var(--ink);border-radius:14px;padding:10px 14px;background:#fff;resize:vertical}
+#say .act,#res .act{align-items:center}
+.who{background:#fff;border-radius:18px;padding:18px;display:grid;gap:12px}.who h3{font-size:1.25rem;line-height:1.2}.who h3 small{font-size:1rem;font-weight:400;margin-left:8px}
+.who dl{margin:0;display:grid;gap:8px}.who dt{font-size:16px;color:var(--soft)}.who dd{margin:0;font-weight:600;overflow-wrap:anywhere}.who .sub{font-size:1.2rem;overflow-wrap:anywhere}
+.next{background:var(--ink);color:#fff;border-radius:18px;padding:18px}.next b{color:#ffc93c;font-size:1.25rem}
+#res a{color:inherit}
+</style>
+<section id="say" hidden><div>
+  <h1 tabindex="-1" id="yh">Thank you. What do you think?</h1>
+  <p>Answer one, both or none.</p>
+  <div><label for="tw">What does your tree tell you?</label><textarea id="tw" rows="3" maxlength="400"></textarea></div>
+  <div><label for="ro">Did any answer look like “the right one”?</label><textarea id="ro" rows="3" maxlength="400"></textarea></div>
+  <div><p class="act"><button class="btn" id="send">Send</button><button class="link" id="yback">Back to my tree</button></p>
+  <p id="pub">Your tree and your answers appear on this page, without your name.</p><p id="sent" role="status"></p></div>
+</div></section>
+<section id="res" hidden><div>
+  <h1 tabindex="-1" id="rh">What people answered</h1>
+  <p id="rn" role="status"></p><div id="rl" style="display:grid;gap:14px"></div>
+  <h2>What I changed</h2><div class="next"><b>Version 2</b><p>It starts with what you tell me.</p></div>
+  <p class="act"><button class="btn" id="rplay">Play</button><button class="link" id="rtr">See what a trainer sees</button></p>
+  <p style="font-size:16px">Miguel. The factory is invented; the answers are real.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),K='#1f1b3a';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const OPS=[
+ {t:'Open the machine manual from the QR code',o:["Ask a colleague to find the page", "Find my page and close it", "See what else the code opens"],i:`<rect x="3" y="3" width="42" height="42" rx="6" fill="#fff"/><path d="M9 9h11v11H9zM28 9h11v11H28zM9 28h11v11H9z" fill="none" stroke="${K}" stroke-width="3.500"/><path d="M13 13h3v3h-3zM32 13h3v3h-3zM13 32h3v3h-3zM27 27h5v5h-5zM35 27h5v5h-5zM31 32h5v4h-5zM27 36h5v4h-5zM36 36h4v4h-4z" fill="${K}"/>`},
+ {t:'Check that my machine licence is still valid',o:["Check it the first time with someone", "Check it when the reminder comes", "See which other licences I could get"],i:`<rect x="3" y="9" width="42" height="30" rx="5" fill="#fff" stroke="${K}" stroke-width="2.500"/><circle cx="15" cy="21" r="5" fill="${K}"/><path d="M7 34c1-6 4-8 8-8s7 2 8 8z" fill="${K}"/><path d="M28 18h12M28 25h12M28 32h7" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`},
+ {t:'Take a five-minute module during the shift',o:["Take the first one with a colleague", "Take the one I’m given", "Pick one about a problem I have today"],i:`<rect x="11" y="2" width="26" height="44" rx="5" fill="#fff" stroke="${K}" stroke-width="2.500"/><path d="M19 15l13 8.500L19 32z" fill="${K}"/><path d="M21 40h6" stroke="${K}" stroke-width="2.500" stroke-linecap="round"/>`}];
+const moves=[
+ {k:'s',n:'Starting out',d:'starts with someone'},
+ {k:'p',n:'Passive use',d:'does what’s needed'},
+ {k:'e',n:'Explorer',d:'tries something more'}];
+const W=`stroke="${K}" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" fill="none"`,card=`<rect x="3" y="5" width="42" height="38" rx="5" fill="#fff" stroke="${K}" stroke-width="2.500"/>`;
+// one entry per area: tasks (trunk), goals (branches), words (roots), session ideas and an invented group of 12
+const areas=[
+ {n:'Operations',you:'I run a machine',who:'operators',hat:'#ffc93c',tasks:OPS,
+  goals:[['Less time','off the line'],['Everyone goes','home safe'],['Same quality,','day and night']],roots:[['Learn at your','own pace'],['It’s fine','to ask'],['Mistakes','help us learn']],
+  f:{s:'Scan one code together, at the machine.',p:'Find one thing that saves time on the line.',e:'Let them show it to the next shift.'},
+  G:{m:['eepeseepsesp','pppesppsppse','spspsespspse'],c:['453425431423','433523423414','232314233314'],g:['000030100203','113111211311','323032330233'],r:'101121011023',own:'Show me, then let me try'}},
+ {n:'Team leaders',you:'I lead a shift',who:'team leaders',hat:'#fff',tasks:[
+   {t:'Check my team’s progress on the dashboard',o:["Go through it with another team leader", "Check who hasn’t finished", "See who could teach the others"],i:card+`<path d="M13 35V26M24 35V14M35 35V21" ${W.replace('3.500','6')}/>`},
+   {t:'Assign a course to close a skills gap',o:["Ask L&D which course fits", "Send the usual course", "Compare two courses and try one"],i:card+`<circle cx="15" cy="19" r="5" fill="${K}"/><path d="M7 35c1-7 4-9 8-9s7 2 8 9z" fill="${K}"/><path d="M34 17v14M27 24h14" ${W}/>`},
+   {t:'Book a training session for my team',o:["Ask how another shift does it", "Take the first free date", "Try two dates and see which one works"],i:card+`<path d="M4 16h40M14 3v8M34 3v8M24 22v8l6 4" ${W}/>`}],
+  goals:[['Someone ready','for every job'],['The line','never stops'],['Nobody is','left behind']],roots:[['You don’t need','all the answers'],['Small steps','count'],['You’re not','alone in this']],
+  f:{s:'Open the dashboard together, with their own team in it.',p:'Turn one skills gap into one course.',e:'Let them shape the learning plan of the shift.'},G:{"m": ["spespeppspep", "pssssspspepe", "ppeepsepseee"], "c": ["344245432352", "432332424344", "443323542353"], "g": ["020010003031", "213111211110", "232333032013"], "r": "001211010231", "own": "Help me explain why"}},
+ {n:'HR and L&D',you:'I plan training for the plant',who:'people in HR and L&D',hat:'',tasks:[
+   {t:'Build a learning path for one role',o:["Build the first one with a colleague", "Copy our old course list into it", "Try a draft with two people in that role"],i:card+`<path d="M12 34h10c7 0 3-19 10-19h4" ${W}/><circle cx="12" cy="34" r="4.500" fill="${K}"/><circle cx="36" cy="15" r="4.500" fill="${K}"/>`},
+   {t:'Set up a rule that enrols new starters',o:["Set up the first rule with someone", "Use the standard rule as it is", "Try different rules for different roles"],i:card+`<circle cx="15" cy="19" r="5" fill="${K}"/><path d="M7 35c1-7 4-9 8-9s7 2 8 9z" fill="${K}"/><path d="M27 24h13M34 17l7 7-7 7" ${W}/>`},
+   {t:'Export the compliance report',o:["Ask a colleague to check my first one", "Export it when someone asks", "See what else the data can tell us"],i:`<path d="M9 3h21l9 9v33H9z" fill="#fff" stroke="${K}" stroke-width="2.500" stroke-linejoin="round"/><path d="M16 20h16M16 27h9M20 36l4 4 8-9" ${W}/>`}],
+  goals:[['Skills ready','for next year'],['More time','for people'],['No surprises','in an audit']],roots:[['It doesn’t have','to be perfect'],['You can','change it later'],['Your experience','counts']],
+  f:{s:'Build one short path together.',p:'Automate one thing they still do by hand.',e:'Test the new paths with them first.'},G:{"m": ["epeespeseppe", "esepppspspss", "ppsspppseppp"], "c": ["544513325435", "534342241412", "431244313423"], "g": ["000003110200", "212331110111", "222322022201"], "r": "131002210111", "own": "Let me listen first"}},
+ {n:'IT support',you:'I keep the systems running',who:'IT specialists',hat:'',tasks:[
+   {t:'Let people sign in with their work account',o:["Set up the first one with the supplier", "Follow the guide and close the ticket", "See what else the work account could open"],i:`<rect x="7" y="21" width="34" height="24" rx="5" fill="#fff" stroke="${K}" stroke-width="2.500"/><path d="M14 21v-7a10 10 0 0 1 20 0v7M24 31v5" ${W}/>`},
+   {t:'Load the employee list from the HR system',o:["Go through the data with HR", "Run the import and fix errors as they come", "Test it with a few people and look for gaps"],i:card+`<path d="M12 21a13 13 0 0 1 23-4M36 27a13 13 0 0 1-23 4M36 10v8h-8M12 38v-8h8" ${W}/>`},
+   {t:'Solve a login problem on the shop floor',o:["Work it out with a colleague", "Reset the password and close the ticket", "Look for why it keeps happening"],i:card+`<path d="M18 18a6 6 0 1 1 8 6c-2 1-2 2-2 4M24 35v.1" ${W}/>`}],
+  goals:[['Nobody gets in','who shouldn’t'],['Data that','always matches'],['No downtime','for anyone']],roots:[['Take the time','you need'],['No question','is too small'],['We’re in this','together']],
+  f:{s:'Try one sign-in together, with a test account.',p:'Write down one fix that others can reuse.',e:'Invite them to improve how the systems connect.'},G:{"m": ["pepseseepppp", "ppepeessseee", "ssspeppspspp"], "c": ["434353544243", "323444332554", "122352424243"], "g": ["011020000003", "131210111321", "323221033320"], "r": "022312011211", "own": "Tell me what you see"}}];
+const gx=[[140,235],[360,135],[580,235]],rx=[[128,'M325 610C290 680 190 660 128 722'],[360,'M360 610C352 650 368 690 360 722'],[592,'M395 610C430 680 530 660 592 722']];
+for(const a of areas){a.goals=a.goals.map((l,i)=>({t:l.join(' '),l,x:gx[i][0],y:gx[i][1]}));a.roots=a.roots.map((l,i)=>({t:l.join(' '),l,x:rx[i][0],d:rx[i][1]}))}
+const fresh=()=>({st:0,area:null,a:[{},{},{}],r:null,own:'',typing:false,view:'play'});
+let S=fresh(),last=-1,busy=false,seen=0;
+const A=()=>areas[S.area??0];
+const orders=[0,1,2].map(()=>[0,1,2].sort(()=>Math.random()-.5));
+const Q=[{k:'start'},{k:'area'},...[0,1,2].flatMap(i=>['c','m','g'].map(k=>({k,i}))),{k:'r'},{k:'tree'}];
+const ico=i=>`<svg viewBox="0 0 48 48" aria-hidden="true">${A().tasks[i].i}</svg>`;
+const slice=n=>{let s=`<circle r="${10+n*7}" fill="#fff1cf" stroke="${K}" stroke-width="3"/>`;for(let j=n-1;j>=0;j--)s+=`<circle r="${10+j*7}" fill="none" stroke="#a8641a" stroke-width="2.500"/>`;return s};
+const LEAF='M4 30C2 12 14 2 44 4 46 32 36 46 18 44 13 43 9 41 7 38z';
+const leaf=(i,m,ar=A())=>`<path d="${LEAF}" fill="var(--${m||'e'})" stroke="#fff" stroke-width="2.500"/><g transform="translate(13 12) scale(.5)">${ar.tasks[i].i}</g>`;
+const words=()=>S.r===null?'':S.r<3?A().roots[S.r].t:S.own;
+
+const wrap=(t,n)=>{const o=[''];for(const w of t.split(/\s+/)){if((o.at(-1)+' '+w).trim().length>n)o.push('');o[o.length-1]=(o.at(-1)+' '+w).trim()}return o.slice(0,3)};
+// one thread per task: chosen words > round the other rings > its own ring > its goal, or loose when no goal was seen
+const side={'0,2':-1,'1,2':1,'0,1':1,'2,1':-1,'1,0':-1,'2,0':1};
+const smooth=p=>{let d=`M${p[0]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c,k=.17;d+=`C${b[0]+(c[0]-a[0])*k} ${b[1]+(c[1]-a[1])*k} ${c[0]-(e[0]-b[0])*k} ${c[1]-(e[1]-b[1])*k} ${c}`}return d};
+const threads=()=>{const cnt=[0,0,0,0];let loose='';const out=S.a.map((a,i)=>{const o=(i-1)*8,Y=k=>372+k*78,n=cnt[a.g]++;
+  const p=S.r===0?[[128,718],[236,668+o]]:S.r===1?[[360+o,718],[359+o,668]]:S.r===2?[[592,718],[484,668+o]]:[[505+o/2,574],[452,622+o]];
+  p.push([[304,412,320][i],598]);
+  for(let k=2;k>=0;k--)p.push(k===i?[360,Y(k)]:[360+47*side[i+','+k],Y(k)]);
+  if(a.g===3){p.length=p.length-i;p.push([[296,Y(i)+34],[292,Y(i)+30],[300,Y(i)+22]][i],[[278,496],[282,540],[270,592]][i],[228+n*5,532+n*27]);const [u,v]=p.at(-1);loose+=`<path d="M${u} ${v}l-12 -7M${u} ${v}l-14 1M${u} ${v}l-11 8" stroke="var(--${moves[a.m].k})" stroke-width="3" stroke-linecap="round"/>`}
+  else{const g=A().goals[a.g];p.push(a.g===1?[360+o,300]:[a.g?464:256,337+o],[g.x-48+n*48,g.y+44])}
+  const d=smooth(p),t=`class="thread" pathLength="1" d="${d}" style="animation-delay:${.25+i*.7}s"`;
+  return `<path ${t} stroke="#fff" stroke-width="10"/><path ${t} stroke="var(--${moves[a.m].k})" stroke-width="5.500"/>`}).join('');
+  return `<g fill="none" stroke-linecap="round">${out}${loose}</g>`};
+const draw=()=>{
+  const {tasks,goals,roots,hat}=A(),non=S.area===null,q=Q[S.st],all=['start','area','tree'].includes(q.k),small=matchMedia('(max-width:820px)').matches;
+  const on=k=>all||q.k===k||k==='c'&&q.k==='m'?'part':'part dim';
+  const box=!small||all&&q.k!=='area'?'0 0 720 830':q.k==='c'||q.k==='m'?'170 318 380 262':q.k==='g'||q.k==='area'?'0 -4 720 400':'0 420 720 410';
+  $('tree').setAttribute('viewBox',box);$('wood').className=all?q.k:'';
+  const cnt=[0,0,0,0];let leaves='';
+  S.a.forEach((a,i)=>{if(a.g==null)return;const n=cnt[a.g]++,g=goals[a.g],x=g?g.x-72+n*48:40+n*56,y=g?g.y+18:568;
+    leaves+=`<g transform="translate(${x} ${y})"><g class="${last===i?'drop':''}">${leaf(i,moves[a.m].k)}</g></g>`});
+  let discs='';tasks.forEach((_,i)=>{const a=S.a[i],y=372+i*78,cur=q.i===i;
+    discs+=`<g transform="translate(360 ${y})">`+(a.c?`<circle r="${17+a.c*4}" fill="#ffe3a0" stroke="${K}" stroke-width="2.500"/>`+Array.from({length:a.c-1},(_,j)=>`<circle r="${21+j*4}" fill="none" stroke="#a8641a" stroke-width="1.800"/>`).join('')+`<circle r="17" fill="#fff"/>`:`<circle r="33" fill="none" stroke="${K}" stroke-width="${cur?4:2}" stroke-dasharray="4 7" stroke-linecap="round" opacity="${cur?1:.5}"/>`)+`${non?'':`<g transform="translate(-12 -12) scale(.5)" opacity="${a.c||cur?1:.45}">${tasks[i].i}</g>`}</g>`});
+  const bub=S.r===3&&S.own?wrap(S.own,20):null;
+  $('tree').innerHTML=`
+  <g fill="${K}" opacity=".16"><path d="M-700 620V520h160l50 24v-24l50 24v-24l50 24V430h30v114h90v-40h150v116zM540 620V500l50 24v-24l50 24v-24l50 24V420h26v104h90V480h200v140zM900 620v-60h500v60z"/></g>
+  <g class="${on('g')}"><g fill="none" stroke="#fff1cf" stroke-linecap="round" stroke-width="30"><path d="M335 400C300 330 220 340 150 290M385 400C420 330 500 340 570 290M360 400V190"/></g>
+  ${goals.map((g,i)=>`<g fill="#00796b"><circle cx="${g.x}" cy="${g.y}" r="118"/><circle cx="${g.x-62}" cy="${g.y+34}" r="70"/><circle cx="${g.x+62}" cy="${g.y+34}" r="70"/></g>`).join('')}
+  ${(non?[{l:['The goals','of my area'],x:360,y:135}]:goals).map(g=>g.l.map((t,j)=>`<text x="${g.x}" y="${g.y-42+j*32}" font-size="29" fill="#fff">${t}</text>`).join('')).join('')}</g>
+  <rect x="-2000" y="620" width="5000" height="1500" fill="${K}"/><rect x="-2000" y="614" width="5000" height="10" fill="#00796b"/>
+  <g class="${on('r')}">${roots.map((r,i)=>`<path d="${r.d}" fill="none" stroke="${S.r===i?'#ffc93c':'#fff1cf'}" stroke-width="${S.r===i?34:22}" stroke-linecap="round"/>${(non?i===1?['Words that','help me']:[]:r.l).map((t,j)=>`<text x="${r.x}" y="${770+j*31}" font-size="28" fill="${S.r===i?'#ffc93c':'#fff'}">${t}</text>`).join('')}`).join('')}</g>
+  <path d="M302 345C314 440 312 540 286 600 278 620 262 640 240 656 300 646 330 650 360 668 390 650 420 646 480 656 458 640 442 620 434 600 408 540 406 440 418 345z" fill="#fff1cf"/>
+  ${q.k==='tree'?threads():''}<g class="${on('c')}">${discs}</g><text x="360" y="614" font-size="36" fill="${K}" stroke="#fff1cf" stroke-width="9" stroke-linejoin="round" style="font-weight:700;paint-order:stroke">Me</text>
+  <g transform="translate(500 520)"><path d="M-4 100l4-50h36l4 50h-16l-6-30-6 30z" fill="${K}"/><path d="M-4 64c0-22 8-32 22-32s22 10 22 32z" fill="#1f49d6"/><circle cx="18" cy="16" r="16" fill="#e9a77d"/>${non||hat?`<path d="M-2 12a20 20 0 0 1 40 0h5v5H-7v-5z" fill="${non?'#ffc93c':hat}" stroke="${K}" stroke-width="2"/>`:`<path d="M0 16C-2-2 8-6 18-6S38-2 36 16C32 8 26 6 18 6S4 8 0 16z" fill="${K}"/>`}<path d="M13 23q5 4 10 0" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.800" fill="${K}"/><circle cx="24" cy="19" r="1.800" fill="${K}"/></g>
+  <path d="M300 500C270 496 240 500 205 492" stroke="#fff1cf" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <g transform="translate(262 398) scale(-.95 .95)"><path d="M58 92C104 96 116 40 84 18 62 4 44 26 60 38 78 50 66 72 48 80z" fill="#d0202f"/><path d="M66 28c16 0 22 26 4 46" fill="none" stroke="#ff8a80" stroke-width="5" stroke-linecap="round"/><ellipse cx="42" cy="72" rx="21" ry="25" fill="#d0202f"/><ellipse cx="34" cy="75" rx="11" ry="17" fill="#ffd9d2"/><path d="M22 28l3-20 11 14zM38 24l9-17 4 20z" fill="#d0202f"/><circle cx="34" cy="38" r="17" fill="#d0202f"/><circle cx="18" cy="42" r="3" fill="${K}"/><circle cx="29" cy="35" r="3" fill="${K}"/><path d="M30 62C18 60 12 54 8 48M26 96h28" fill="none" stroke="#a8131f" stroke-width="8" stroke-linecap="round"/></g>
+  ${leaves}${cnt[3]?`<text x="${Math.max(84,12+cnt[3]*28)}" y="556" font-size="25" fill="${K}">No link yet</text>`:''}
+  ${bub?`<g transform="translate(-8 -16)"><path d="M452 ${496-bub.length*32}h250a14 14 0 0 1 14 14v${bub.length*32-10}a14 14 0 0 1-14 14H540l-18 16-4-16h-66a14 14 0 0 1-14-14v-${bub.length*32-10}a14 14 0 0 1 14-14z" fill="#fff" stroke="${K}" stroke-width="2.500"/>${bub.map((t,j)=>`<text x="577" y="${526-bub.length*32+j*31}" font-size="26" fill="${K}">${esc(t)}</text>`).join('')}</g>`:''}`;
+};
+
+const btn=(v,t,p,c='')=>`<button data-v="${v}" class="${c}" aria-pressed="${!!p}">${t}</button>`;
+const line=(i,m,ar,t,c,o,g)=>`<div><svg viewBox="0 0 48 48" aria-hidden="true">${leaf(i,m,ar)}</svg><p><b>${esc(t)}</b>Comfort ${c} of 5. ${esc(o)}. ${g?'Goal: '+esc(g):'Loose thread: no link to a goal yet'}.</p></div>`;
+const panel=()=>{const {goals,roots}=A(),q=Q[S.st],a=S.a[q.i];let h='';
+  const head=q.i!=null?`<div class="task">${ico(q.i)}<div><small>In the new LMS, task ${q.i+1} of 3</small>${A().tasks[q.i].t}</div></div>`:'';
+  const back='<p><button class="link" id="prev">Back</button></p>';
+  if(q.k==='start')h=`<div><h1>Ask <span>and the tree shall weave it</span></h1></div><p class="sub">A short activity by Miguel</p><p>You work at a factory that uses an LMS: the app where you take your courses and check your licences. Today a new LMS replaces it, and your tasks move with it. How do you see them from where you are?</p><p>No score. The trainer sees the group, not your name.</p><p class="act"><button class="btn" id="next">Start</button><a class="link" style="display:inline-grid;place-items:center;color:inherit" href="#results">See what people answered</a></p>`;
+  if(q.k==='area')h=`<h2 tabindex="-1">Where do you work?</h2><div class="opts">${areas.map((x,i)=>btn(i,esc(x.n)+`<small>${x.you}</small>`,S.area===i)).join('')}</div>`+back;
+  if(q.k==='c')h=head+`<h2 tabindex="-1">How comfortable do you expect to feel doing this in the new LMS?</h2><div><div class="rings">${[1,2,3,4,5].map(n=>btn(n,`<svg viewBox="-48 -48 96 96" aria-hidden="true">${slice(n)}</svg>${n}`,a.c===n)).join('')}</div><p class="ends"><span>Not at all</span><span>Very</span></p></div>`+back;
+  if(q.k==='m')h=head+`<h2 tabindex="-1">What would you do first in the new LMS?</h2><div class="opts">${orders[q.i].map(i=>btn(i,esc(A().tasks[q.i].o[i]),a.m===i)).join('')}</div>`+back;
+  if(q.k==='g')h=head+`<h2 tabindex="-1">Which goal does it help most?</h2><div class="opts">${goals.map((g,i)=>btn(i,g.t,a.g===i)).join('')}${btn(3,'I don’t see the link',a.g===3,'out')}</div>`+back;
+  if(q.k==='r')h=`<h2 tabindex="-1">Which words would make you want to start with the new LMS?</h2><div class="opts">${roots.map((r,i)=>btn(i,r.t,S.r===i)).join('')}${btn(3,'I’d say it my way',S.r===3||S.typing,'out')}</div>${S.typing?`<form class="own"><label for="own">Your words</label><input id="own" maxlength="55" autocomplete="off" value="${esc(S.own)}"><button class="btn">Done</button></form>`:''}`+back;
+  if(q.k==='tree')h=`<h2 tabindex="-1">${(n=>n===3?'Every task is woven to a goal':n?`${['','One task is','Two tasks are'][n]} woven to a goal`:'All three threads are loose')(S.a.filter(a=>a.g<3).length)}</h2><div class="sum">${S.a.map((a,i)=>line(i,moves[a.m].k,A(),A().tasks[i].t,a.c,A().tasks[i].o[a.m],a.g<3?goals[a.g].t:'')).join('')}</div><p class="sub">“${esc(words())}”</p><p class="act"><button class="btn" id="tell">Say what you think</button><button class="link" id="see">See what the trainer sees</button><button class="link" id="prev">Back</button></p>`;
+  $('panel').innerHTML=h};
+
+const mini=(f,you)=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${LEAF}" fill="${f?'currentColor':'#fff'}" stroke="currentColor" stroke-width="4"/>${you?`<circle cx="24" cy="24" r="27" fill="none" stroke="${K}" stroke-width="5"/>`:''}</svg>`;
+const trainer=()=>{$('back').textContent=grown()?'Back to my tree':'Back to the start';const me=grown()&&seen===S.area,N=me?13:12,{tasks,roots,G,f,who}=areas[seen];
+  $('tabs').innerHTML=areas.map((x,i)=>btn(i,esc(x.n),i===seen)).join('');$('who').textContent=`12 invented ${who}${me?', and you':''}`;
+  $('grid').innerHTML='<div class="blank"></div>'+moves.map(m=>`<div class="hd" style="--c:var(--${m.k})"><b>${m.n}</b>${m.d}</div>`).join('')+
+   tasks.map((t,i)=>{const no=[...G.g[i]].filter(x=>x==='3').length+(me&&S.a[i].g===3);
+    return `<div class="tk"><svg viewBox="0 0 48 48" aria-hidden="true">${tasks[i].i}</svg><span>${t.t}</span>${no>4?`<em>${no} of ${N} don’t see which goal it helps. Explain that first.</em>`:''}</div>`+moves.map((m,j)=>{const p=[...G.m[i]].map((x,n)=>[x,+G.c[i][n]]).filter(x=>x[0]===m.k),y=me&&S.a[i].m===j;
+     return `<div class="cell" style="--c:var(--${m.k})"><p>${esc(t.o[j])}</p><div class="lv" role="img" aria-label="${p.length+y} of ${N}${y?', you included':''}">${p.map(x=>mini(x[1]>2)).join('')}${y?mini(S.a[i].c>2,1):''}</div></div>`}).join('')}).join('')+
+   '<div class="blank"></div>'+moves.map(m=>`<div class="ft"><b>In the session</b>${f[m.k]}</div>`).join('');
+  $('key').innerHTML=`<span style="color:var(--ink)"><b>${mini(1)}comfort 3 to 5</b><b>${mini(0)}comfort 1 or 2</b>${me?`<b>${mini(1,1)}you</b>`:''}</span>`;
+  const c=[0,1,2,3].map(k=>[...G.r].filter(x=>+x===k).length+(me&&S.r===k));
+  $('words').innerHTML=[...roots.map((r,k)=>[r.t,c[k]]),['In their own words: “'+G.own+'”'+(me&&S.r===3?' “'+S.own+'”':''),c[3]]].sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<div class="wd"><span>${esc(t)}</span><i style="width:${n/N*100}%"></i><b>${n}</b></div>`).join('')};
+
+// answers live in Supabase; results.json is the copy shown when it does not answer
+const DB='https://wbppdxvmrsvyetmepnbi.supabase.co/rest/v1/ask_answers',KEY='sb_publishable__xgavMduQdX1p8acf5o5Qg_8PyobapE';
+const row=()=>({version:1,area:S.area,tasks:S.a.map((a,i)=>({t:A().tasks[i].t,c:a.c,m:moves[a.m].k,o:A().tasks[i].o[a.m],g:a.g<3?A().goals[a.g].t:''})),words:words(),own_words:S.r===3,tree:$('tw').value.trim(),right_one:$('ro').value.trim()});
+const load=async()=>{const get=async(u,o)=>{const q=await fetch(u,o);if(!q.ok)throw 0;return q.json()};
+  try{return await get(DB+'?select=id,created_at,version,area,tasks,words,own_words,tree,right_one&order=id.asc&limit=1000',{headers:{apikey:KEY}})}catch{}
+  try{return await get('results.json',{cache:'no-cache'})}catch{return null}};
+const person=(x,n)=>{try{const ar=areas[x.area];return `<div class="who"><h3>Person ${n}<small>${esc(ar.n)}</small></h3><div class="sum">${x.tasks.map((t,i)=>line(i,'spe'.includes(t.m)&&t.m?t.m[0]:'s',ar,t.t,+t.c||0,t.o,t.g)).join('')}</div>${x.words?`<p class="sub">“${esc(x.words)}”</p>`:''}${x.tree||x.right_one?`<dl>${[['What the tree tells them',x.tree],['Did an answer look like “the right one”?',x.right_one]].filter(p=>p[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}</div>`}catch{return ''}};
+const results=async()=>{$('rn').textContent='Loading…';const all=await load();
+  $('rn').textContent=!all?'The answers could not be loaded. Reload the page to try again.':all.length?`${all.length===1?'One person':all.length+' people'} so far.`:'Nobody has answered yet. You can be the first.';
+  $('rl').innerHTML=(all||[]).map((x,i)=>person(x,i+1)).reverse().join('')};
+const heads={trainer:'th',say:'yh',res:'rh'};
+const show=foc=>{const v=S.view;for(const k of ['play','trainer','say','res'])$(k).hidden=k!==v;if(v==='trainer')trainer();else if(v==='res')results();else if(v==='play'){panel();draw()}
+  if(foc){(heads[v]?$(heads[v]):$('panel').querySelector('h2'))?.focus({preventScroll:true});scrollTo(0,0)}};
+const home=()=>{if(location.hash)history.pushState('',document.title,location.pathname)};
+const step=d=>{S.st+=d;S.typing=false;last=-1;show(1)};
+const later=()=>{busy=true;panel();draw();setTimeout(()=>{busy=false;step(1)},matchMedia('(prefers-reduced-motion:reduce)').matches?350:700)};
+$('panel').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;
+  if(b.id==='next')return step(1);if(b.id==='prev')return step(-1);if(b.id==='tell'){S.view='say';return show(1)}if(b.id==='see'){S.view='trainer';seen=S.area;return show(1)}
+  if(b.dataset.v==null)return;const v=+b.dataset.v,q=Q[S.st];
+  if(q.k==='area'){if(S.area!==v)S={...fresh(),st:S.st,area:v}}
+  else if(q.k==='r'){if(v===3){S.typing=true;show();$('own').focus();return}S.r=v;S.typing=false}else{S.a[q.i][q.k]=v;if(q.k==='g')last=q.i}
+  later()};
+$('panel').onsubmit=e=>{e.preventDefault();const t=$('own').value.trim();if(!t){$('own').focus();return}S.own=t;S.r=3;later()};
+const grown=()=>Q[S.st].k==='tree';
+$('back').onclick=()=>{home();if(!grown())S=fresh();S.view='play';show(1)};$('again').onclick=()=>{home();S=fresh();S.st=1;last=-1;show(1)};
+$('yback').onclick=()=>{S.view='play';show(1)};
+$('rplay').onclick=()=>{home();S=fresh();last=-1;show(1)};
+$('rtr').onclick=()=>{home();S.view='trainer';seen=S.area??0;show(1)};
+$('send').onclick=async()=>{const b=$('send');b.disabled=true;$('sent').textContent='Sending…';
+  try{const q=await fetch(DB,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row())});if(!q.ok)throw 0;
+    $('sent').textContent='';$('tw').value=$('ro').value='';location.hash='results'}
+  catch{$('sent').textContent='It was not saved. Check your connection and press Send again.'}
+  b.disabled=false};
+const route=foc=>{if(location.hash==='#results')S.view='res';else if(S.view==='res')S.view='play';show(foc)};
+addEventListener('hashchange',()=>route(1));addEventListener('popstate',()=>route(1));
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;seen=+b.dataset.v;trainer();$('tabs').children[seen].focus()};
+matchMedia('(max-width:820px)').addEventListener('change',()=>S.view==='play'&&draw());
+route();
+}
+</script>
+</body>
+</html>
