@@ -65,11 +65,14 @@ h1:focus{outline:0}.end{text-align:center}#pub{margin-top:10px;font-size:16px}a.
 .key{margin-top:12px}.key svg{vertical-align:-8px;margin-left:10px}.key svg:first-child{margin-left:0}
 #says{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:14px}
 .say{background:#fff;border-radius:18px;padding:14px 18px}.say b{display:block}.say dl{margin:6px 0 0}.say dt{color:var(--soft);font-size:16px}.say dd{margin:0 0 8px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
-#chg2{background:var(--ink);color:#fff;border-radius:22px;padding:22px 20px;margin-top:34px}#chg2 h2{margin:0 0 8px;color:#ffc93c}#chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-#chips button{border:2px solid #fff;background:none;color:#fff;border-radius:999px;min-height:44px;padding:4px 16px;font-weight:600}#chips [aria-pressed=true]{background:#ffc93c;border-color:#ffc93c;color:var(--ink)}
-#ba{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px;justify-content:center}figure{margin:0;text-align:center}figure img{display:block;width:100%;height:auto;border-radius:20px}figcaption{margin-top:6px;font-weight:600}
+#log{display:grid;gap:14px;margin-top:14px}
+.ch{background:var(--ink);color:#fff;border-radius:22px;padding:20px}.ch h3{margin:0;font-size:1.35rem;color:#ffc93c}.ch h3 small{font-size:16px;font-weight:400;color:#fff;margin-left:8px}
+.ch .two{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:10px}.ch .two b{display:block;font-weight:400;font-size:16px;color:#d5d0ea}.ch .two p{font-size:1.12rem;line-height:1.3;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px}.chips button{border:2px solid #fff;background:none;color:#fff;border-radius:999px;min-height:44px;padding:4px 16px;font-weight:600}.chips [aria-pressed=true]{background:#ffc93c;border-color:#ffc93c;color:var(--ink)}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px;justify-content:center}figure{margin:0;text-align:center}figure img{display:block;width:100%;height:auto;border-radius:20px}figcaption{margin-top:6px;font-weight:600}
+.ch.next{background:none;color:var(--ink);border:3px dashed var(--ink)}.ch.next h3{color:var(--ink)}.ch.next p{font-size:1.12rem;margin-top:4px}
 #s4 .end{margin-top:22px}#foot{margin-top:20px;font-size:16px;text-align:center}
-@media(max-width:700px){#qs{grid-template-columns:minmax(0,1fr)}}#sent{margin-top:12px;font-weight:600}
+@media(max-width:700px){.ch .two{grid-template-columns:minmax(0,1fr)}#qs{grid-template-columns:minmax(0,1fr)}}#sent{margin-top:12px;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -112,12 +115,8 @@ h1:focus{outline:0}.end{text-align:center}#pub{margin-top:10px;font-size:16px}a.
   <p class="key"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#bl"/></svg> fast for that person <svg class="slow" viewBox="0 0 24 34" aria-hidden="true"><use href="#bl"/></svg> slow for that person</p>
   <h2>What they said</h2>
   <div id="says"></div>
-  <div id="chg2">
-    <h2>What I changed</h2>
-    <p>The first person did not see the question and thought of the old system. Now the question is the largest text, the old system has its own card and the icons are bigger.</p>
-    <div id="chips" role="group" aria-label="Question"></div>
-    <div id="ba"><figure><img id="bf" width="600" height="1024" alt=""><figcaption>Before</figcaption></figure><figure><img id="af" width="600" height="1024" alt=""><figcaption>After</figcaption></figure></div>
-  </div>
+  <h2>What I changed</h2>
+  <div id="log"></div>
   <p class="end"><button class="btn" id="again">Play</button></p>
   <p class="end"><a class="link" href="trainer/">How a trainer reads a whole group</a></p>
   <p id="foot">Miguel Urdambidelus. The company and its systems are invented; the answers are real.</p>
@@ -203,9 +202,13 @@ const paint=all=>{
       return `<div class="op" style="--c:var(--${k})"><span>${it.icons&&t?ic(t,1).replace('<svg','<svg class="i"')+' ':''}${t||'Not sure'} ${t===it.n?'<em>new</em>':t&&t===it.old?'<em>old</em>':''}</span><div role="img" aria-label="${p.length} of ${all.length}">${p.map(x=>one(x[c+'_ms']>Math.max(2*x.pace_ms,1800))).join('')}</div></div>`}).join('')}</div>`}).join('');
   $('says').innerHTML=all.map((x,i)=>({x,i})).filter(({x})=>x.lost||x.change||x.hard_icons&&x.hard_icons!=='None').reverse().map(({x,i})=>`<div class="say"><b>Person ${i+1}${x.version===1?', first version':''}</b><dl>${[['Got lost when',x.lost],['Would change',x.change],['Hard to recognise',x.hard_icons==='None'?'':x.hard_icons]].filter(p=>p[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`).join('')||'<p>No comments yet.</p>'};
 const results=async()=>{busy=true;go(4);$('h5').focus({preventScroll:true});$('n').textContent='Loading…';paint(await load())};
-let cq='manual';const cmp=()=>{for(const b of $('chips').children)b.setAttribute('aria-pressed',b.dataset.k===cq);for(const [i,v] of [['bf','before'],['af','after']]){$(i).src=`feedback/${v}-${cq}.webp`;$(i).alt=`The ${cq} question ${v} the change`}};
-$('chips').innerHTML=items.map(it=>`<button data-k="${col[it.o]}">${it.o}</button>`).join('');
-$('chips').onclick=e=>{const b=e.target.closest('button');if(b){cq=b.dataset.k;cmp()}};cmp();
+// one entry for each version, newest first: what people said, what changed, and optional before/after screens in the shots folder
+const changes=[
+ {v:2,d:'23 December',heard:'Person 1 did not see the question well and answered for the old system. The QR code was hard to recognise.',did:'The question is now the largest text. The old system has its own white card. The icons are bigger and the QR code is drawn again.',shots:'feedback/',first:'manual',keys:items.map(it=>[col[it.o],it.o])}];
+$('log').innerHTML=`<div class="ch next"><h3>Version ${changes[0].v+1}</h3><p>It starts with what you tell me.</p></div>`+changes.map((c,i)=>`<div class="ch" data-i="${i}"><h3>Version ${c.v}<small>${c.d}</small></h3><div class="two"><div><b>What I heard</b><p>${c.heard}</p></div><div><b>What I changed</b><p>${c.did}</p></div></div>${c.shots?`<div class="chips" role="group" aria-label="Question">${c.keys.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div><div class="ba">${['before','after'].map(v=>`<figure><img data-v="${v}" width="600" height="1024" alt=""><figcaption>${v==='before'?'Before':'After'}</figcaption></figure>`).join('')}</div>`:''}</div>`).join('');
+const cmp=(box,k)=>{const c=changes[box.dataset.i];for(const b of box.querySelectorAll('.chips button'))b.setAttribute('aria-pressed',b.dataset.k===k);for(const m of box.querySelectorAll('[data-v]')){m.src=`${c.shots}${m.dataset.v}-${k}.webp`;m.alt=`The ${k} question ${m.dataset.v} the change`}};
+for(const box of document.querySelectorAll('.ch[data-i]'))if(changes[box.dataset.i].shots)cmp(box,changes[box.dataset.i].first);
+$('log').onclick=e=>{const b=e.target.closest('.chips button');if(b)cmp(b.closest('.ch'),b.dataset.k)};
 const route=()=>{if(location.hash==='#results')results();else{busy=true;go(1)}};
 $('again').onclick=()=>{history.pushState('',document.title,location.pathname);start()};
 addEventListener('hashchange',route);
