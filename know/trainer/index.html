@@ -31,7 +31,7 @@ main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height
 #word svg{height:1.25em;width:1.25em;display:block}
 #ask{max-width:34ch;margin:6px auto 0;min-height:1.45em;font-size:1.05rem}
 .q #was{background:#fff;color:#1f1b3a;border-radius:16px;padding:8px 22px;margin:14px auto 0;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;justify-content:center}
-.q #cue{margin:0;color:#4c4766}.q #word{font-size:1.5rem;min-height:1.6em}.q #word svg{width:1.6em;height:1.6em}
+.q #cue{margin:0;font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.2;font-weight:500}.q #word{font-size:1.8rem;min-height:1.35em}.q #word svg{width:1.7em;height:1.7em}
 .q #ask{font-size:clamp(1.8rem,3.6vw,2.7rem);max-width:none;font-weight:700;line-height:1.05;margin-top:14px;text-wrap:balance}
 #air{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.6vw,20px);align-items:center;max-width:620px;width:100%;margin:10px auto 0;position:relative;z-index:1;min-height:250px}
 .b{background:none;border:0;padding:0;position:relative;display:block;width:100%;max-width:180px;margin:auto;animation:rise .38s cubic-bezier(.2,.9,.3,1.15) both}

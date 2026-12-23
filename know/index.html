@@ -40,7 +40,7 @@ h1{font-size:clamp(1.8rem,6.4vw,2.7rem);line-height:1.06;font-weight:700;text-wr
 #word svg{height:1.25em;width:1.25em;display:block}
 #ask{max-width:34ch;margin:4px auto 0;min-height:1.45em;font-size:1.1rem}
 .q #was{background:#fff;border-radius:16px;padding:8px 22px;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;justify-content:center}
-.q #cue{margin:0;font-size:16px;color:var(--soft)}.q #word{font-size:1.5rem;min-height:1.6em}.q #word svg{width:1.6em;height:1.6em}
+.q #cue{margin:0;font-size:clamp(1.25rem,5.4vw,1.5rem);line-height:1.2;font-weight:500;text-wrap:balance}.q #word{font-size:clamp(1.6rem,7vw,2rem);min-height:1.35em}.q #word svg{width:1.7em;height:1.7em}
 .q #ask{font-size:clamp(1.9rem,8.4vw,2.9rem);font-weight:700;line-height:1.05;margin-top:14px;text-wrap:balance}
 #air{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.6vw,20px);align-items:center;margin-top:10px;min-height:240px}
 #ctl{min-height:50px}
@@ -186,7 +186,7 @@ $('pics').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b
   b.setAttribute('aria-pressed',on)};
 const DB='https://wbppdxvmrsvyetmepnbi.supabase.co/rest/v1/answers',KEY='sb_publishable__xgavMduQdX1p8acf5o5Qg_8PyobapE';
 const col={Curriculum:'curriculum',Transcript:'transcript',Manual:'manual','Green tick':'tick'};
-const row=()=>{const d={version:2,pace_ms:pace,warmup:prac.filter(p=>p.ok).length,pause_ms:Math.round(wait),lost:$('lost').value.trim(),change:$('chg').value.trim(),
+const row=()=>{const d={version:3,pace_ms:pace,warmup:prac.filter(p=>p.ok).length,pause_ms:Math.round(wait),lost:$('lost').value.trim(),change:$('chg').value.trim(),
   hard_icons:[...$('pics').children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.k).join(', ')};
   for(const x of run){d[col[x.o]]=x.t;d[col[x.o]+'_ms']=Math.min(x.ms,36e5)}d.pace_ms=Math.min(pace,36e5);d.pause_ms=Math.min(d.pause_ms,36e5);return d};
 $('send').onclick=async()=>{const b=$('send');b.disabled=true;$('sent').textContent='Sending…';
@@ -210,6 +210,7 @@ const paint=all=>{
 const results=async()=>{busy=true;go(4);$('h5').focus({preventScroll:true});$('n').textContent='Loading…';paint(await load())};
 // one entry for each version, newest first: what people said, what changed, and optional before/after screens in the shots folder
 const changes=[
+ {v:3,d:'23 December',heard:'Person 2 asked for bigger sentences about the old system, because they give the context.',did:'Those sentences are bigger and darker now, so the starting point is clear before the question.',shots:'shots3/',first:'transcript',keys:items.map(it=>[col[it.o],it.o])},
  {v:2,d:'23 December',heard:'Person 1 did not see the question well and answered for the old system. The QR code was hard to recognise.',did:'The question is now the largest text. The old system has its own white card. The icons are bigger and the QR code is drawn again.',shots:'feedback/',first:'manual',keys:items.map(it=>[col[it.o],it.o])}];
 $('log').innerHTML=`<div class="ch next"><h3>Version ${changes[0].v+1}</h3><p>It starts with what you tell me.</p></div>`+changes.map((c,i)=>`<div class="ch" data-i="${i}"><h3>Version ${c.v}<small>${c.d}</small></h3><div class="two"><div><b>What I heard</b><p>${c.heard}</p></div><div><b>What I changed</b><p>${c.did}</p></div></div>${c.shots?`<div class="chips" role="group" aria-label="Question">${c.keys.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div><div class="ba">${['before','after'].map(v=>`<figure><img data-v="${v}" width="600" height="1024" alt=""><figcaption>${v==='before'?'Before':'After'}</figcaption></figure>`).join('')}</div>`:''}</div>`).join('');
 const cmp=(box,k)=>{const c=changes[box.dataset.i];for(const b of box.querySelectorAll('.chips button'))b.setAttribute('aria-pressed',b.dataset.k===k);for(const m of box.querySelectorAll('[data-v]')){m.src=`${c.shots}${m.dataset.v}-${k}.webp`;m.alt=`The ${k} question ${m.dataset.v} the change`}};
