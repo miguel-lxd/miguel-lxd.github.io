@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pop the balloons</title>
-<meta name="description" content="A three-minute activity by Miguel. Your old app is gone: can you guess your way around the new one?">
+<meta name="description" content="A three-minute activity by Miguel. Your old LMS is gone: can you guess your way around the new one?">
 <meta property="og:title" content="Pop the balloons">
 <meta property="og:description" content="Three minutes, no score. Play, say what you think and see what others answered.">
 <meta property="og:type" content="website">
@@ -97,9 +97,9 @@ h1:focus{outline:0}.end{text-align:center}#pub{margin-top:10px;font-size:16px}a.
   </div>
   <div id="story" hidden>
     <h1 id="h1b" tabindex="-1">Imagine you work in a factory</h1>
-    <p class="sub">An app tells you which courses you need for your job. You’ve used it for years, so you know its names and signs:</p>
+    <p class="sub">Your company uses an LMS: the app that tells you which courses you need for your job. You’ve used it for years, so you know its names and signs:</p>
     <div id="old"></div>
-    <p id="who"><b>Today a new app replaces it.</b> Nobody has told you what changed. Can you guess?</p>
+    <p id="who"><b>Today a new LMS replaces it.</b> Nobody has told you what changed. Can you guess?</p>
     <p><button class="btn" id="play">I’m ready</button></p>
   </div>
 </section>
@@ -155,12 +155,12 @@ const K='#1f1b3a',art={
  Helmet:`<path d="M8 31V28a16 16 0 0 1 32 0v3z" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M19.500 11.500a4.500 3 0 0 1 9 0V23h-9z" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="3" y="30" width="42" height="7" rx="3.500" fill="#fff" stroke="${K}" stroke-width="2"/>`,
  'Green tick':`<circle cx="24" cy="24" r="21" fill="#14823a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`};
 const ic=(k,hide)=>`<svg viewBox="0 0 48 48" ${hide?'aria-hidden="true"':`role="img" aria-label="${k}"`}>${art[k]}</svg>`;
-const term={ask:'What are they called in the new app?',v:'The term changes'};
+const term={ask:'What are they called in the new LMS?',v:'The term changes'};
 const items=[
- {...term,cue:'In your old app, the courses you have to take were called',o:'Curriculum',h:'“Curriculum”',n:'Learning path',w:{'Skills passport':'takes the plan for a record','Practical check':'takes the plan for a test'},s:[7,3,1,1],t:'Skills passport',is:'is now Learning path'},
- {...term,cue:'In your old app, the courses you have taken were called',o:'Transcript',h:'“Transcript”',n:'Skills passport',w:{'Learning path':'takes the record for a plan','Licence renewal':'takes the record for a permit'},s:[3,4,3,2],t:'Learning path',is:'is now Skills passport'},
- {o:'Manual',top:'Folder',icons:1,h:'the manual',cue:'In your old app, the machine manual was here',ask:'Where is it in the new app?',v:'Same function, another icon',n:'QR code',old:'Folder',w:{Folder:'looks in the old place',Bell:'waits for a message to bring it'},s:[2,3,1,6],t:'Folder',is:`is now behind ${ic('QR code',1)} QR code`},
- {o:'Green tick',top:'Green tick',h:'the green tick',cue:'In your old app, this meant you had finished a course',ask:'What does it mean in the new app?',v:'Same icon, another meaning',n:'Valid until a date',old:'Course done',w:{'Course done':'keeps the old meaning','Approved by your manager':'takes a date for a signature'},s:[1,2,8,1],t:'Course done',is:'now means Valid until a date'}];
+ {...term,cue:'In your old LMS, the courses you have to take were called',o:'Curriculum',h:'“Curriculum”',n:'Learning path',w:{'Skills passport':'takes the plan for a record','Practical check':'takes the plan for a test'},s:[7,3,1,1],t:'Skills passport',is:'is now Learning path'},
+ {...term,cue:'In your old LMS, the courses you have taken were called',o:'Transcript',h:'“Transcript”',n:'Skills passport',w:{'Learning path':'takes the record for a plan','Licence renewal':'takes the record for a permit'},s:[3,4,3,2],t:'Learning path',is:'is now Skills passport'},
+ {o:'Manual',top:'Folder',icons:1,h:'the manual',cue:'In your old LMS, the machine manual was here',ask:'Where is it in the new LMS?',v:'Same function, another icon',n:'QR code',old:'Folder',w:{Folder:'looks in the old place',Bell:'waits for a message to bring it'},s:[2,3,1,6],t:'Folder',is:`is now behind ${ic('QR code',1)} QR code`},
+ {o:'Green tick',top:'Green tick',h:'the green tick',cue:'In your old LMS, this meant you had finished a course',ask:'What does it mean in the new LMS?',v:'Same icon, another meaning',n:'Valid until a date',old:'Course done',w:{'Course done':'keeps the old meaning','Approved by your manager':'takes a date for a signature'},s:[1,2,8,1],t:'Course done',is:'now means Valid until a date'}];
 const warm=['Helmet','Gloves','Boots'],cols=['#d0202f','#1f49d6','#00796b'];
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const opts=it=>[it.n,...Object.keys(it.w)],face=it=>it.top?ic(it.top):it.o;
@@ -176,7 +176,7 @@ $('old').innerHTML=[['Curriculum','the courses you have to take'],['Transcript',
 
 const show=()=>{const s=steps[at];$('s2').className=s.it?'q':'';
   if(s.hi){busy=true;say('Before you guess','','A quick warm-up','Everyone has their own speed, so first pop three easy balloons. Your speed helps us see which answers you know at once and which make you think. It’s not a race.');$('air').innerHTML=balloon('Timer',cols[1],true,true).replace('class="b"','class="b" aria-hidden="true" style="grid-column:2"');ctl('<button class="btn" id="hi">Start the warm-up</button>');$('hi').focus({preventScroll:true});return}
-  if(s.go){busy=true;say('Warm-up done: we have your speed','','Now for real','Think of the app you’ve used for years. You’ll see its names and signs. Pop what each one is in the new app. Nobody has told you, so trust your intuition.');$('air').innerHTML='';ctl('<button class="btn" id="go">Go</button>');$('go').focus();t0=performance.now();return}
+  if(s.go){busy=true;say('Warm-up done: we have your speed','','Now for real','Think of the LMS you’ve used for years. You’ll see its names and signs. Pop what each one is in the new LMS. Nobody has told you, so trust your intuition.');$('air').innerHTML='';ctl('<button class="btn" id="go">Go</button>');$('go').focus();t0=performance.now();return}
   if(s.p)say(`Warm-up, ${at} of 3`,'Pop the balloon for',s.p,'');
   else say(`${at-4} of 4`,s.it.cue,face(s.it),s.it.ask);
   fly(mix(s.p?warm:opts(s.it)),t=>s.p?t==='Helmet':s.it.icons);
@@ -198,7 +198,7 @@ $('pics').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b
   b.setAttribute('aria-pressed',on)};
 const DB='https://wbppdxvmrsvyetmepnbi.supabase.co/rest/v1/answers',KEY='sb_publishable__xgavMduQdX1p8acf5o5Qg_8PyobapE';
 const col={Curriculum:'curriculum',Transcript:'transcript',Manual:'manual','Green tick':'tick'};
-const row=()=>{const d={version:4,pace_ms:pace,warmup:prac.filter(p=>p.ok).length,pause_ms:Math.round(wait),lost:$('lost').value.trim(),change:$('chg').value.trim(),
+const row=()=>{const d={version:5,pace_ms:pace,warmup:prac.filter(p=>p.ok).length,pause_ms:Math.round(wait),lost:$('lost').value.trim(),change:$('chg').value.trim(),
   hard_icons:[...$('pics').children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.k).join(', ')};
   for(const x of run){d[col[x.o]]=x.t;d[col[x.o]+'_ms']=Math.min(x.ms,36e5)}d.pace_ms=Math.min(pace,36e5);d.pause_ms=Math.min(d.pause_ms,36e5);return d};
 $('send').onclick=async()=>{const b=$('send');b.disabled=true;$('sent').textContent='Sending…';
@@ -222,6 +222,7 @@ const paint=all=>{
 const results=async()=>{busy=true;go(4);$('h5').focus({preventScroll:true});$('n').textContent='Loading…';paint(await load())};
 // one entry for each version, newest first: what people said, what changed, and optional before/after screens in the shots folder
 const changes=[
+ {v:5,d:'23 December',heard:'I read it again myself, and “app” sounded vague. It could be any app.',did:'It now says LMS, the name for this kind of app. The story explains the word once, and every question uses it.'},
  {v:4,d:'23 December',heard:'One person took the first screen for an advert. Later, they were not sure how to answer.',did:'It now says what it is from the start. A short story explains the old app, for people who have never used a training system. The warm-up says why it is there. Every question asks about the new app.',shots:'shots4/',first:'start',keys:[['start','Start'],['story','Story'],['warmup','Warm-up'],['tick','Green tick'],['manual','Manual'],['curriculum','Curriculum'],['transcript','Transcript']]},
  {v:3,d:'23 December',heard:'Person 2 asked for bigger sentences about the old system, because they give the context.',did:'Those sentences are bigger and darker now, so the starting point is clear before the question.',shots:'shots3/',first:'transcript',keys:items.map(it=>[col[it.o],it.o])},
  {v:2,d:'23 December',heard:'Person 1 did not see the question well and answered for the old system. The QR code was hard to recognise.',did:'The question is now the largest text. The old system has its own white card. The icons are bigger and the QR code is drawn again.',shots:'feedback/',first:'manual',keys:items.map(it=>[col[it.o],it.o])}];

@@ -49,8 +49,8 @@ main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height
 <main>
 <section id="game" aria-label="Balloon activity">
   <h1 id="ttl">Pop the new version. Trust your intuition.</h1>
-  <div id="was"><p id="cue">In your old app, the machine manual was here</p><p id="word" aria-live="assertive"></p></div>
-  <p id="ask">Where is it in the new app?</p>
+  <div id="was"><p id="cue">In your old LMS, the machine manual was here</p><p id="word" aria-live="assertive"></p></div>
+  <p id="ask">Where is it in the new LMS?</p>
   <div id="air"></div>
   <div id="ctl"></div>
   <svg id="plant" viewBox="0 0 800 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -110,12 +110,12 @@ const K='#1f1b3a',art={
 const ic=(k,hide)=>`<svg viewBox="0 0 48 48" ${hide?'aria-hidden="true"':`role="img" aria-label="${k}"`}>${art[k]}</svg>`;
 // n = expected · old = the old answer, when it is one of the balloons · w = other balloons and what popping them suggests
 // s = sample group [known, hesitant, habit, new] · t = most popped instead · h = name inside a sentence · v = what changes
-const term={ask:'What are they called in the new app?',v:'The term changes'};
+const term={ask:'What are they called in the new LMS?',v:'The term changes'};
 const items=[
- {...term,cue:'In your old app, the courses you have to take were called',o:'Curriculum',h:'“Curriculum”',n:'Learning path',w:{'Skills passport':'takes the plan for a record','Practical check':'takes the plan for a test'},s:[7,3,1,1],t:'Skills passport',is:'is now Learning path'},
- {...term,cue:'In your old app, the courses you have taken were called',o:'Transcript',h:'“Transcript”',n:'Skills passport',w:{'Learning path':'takes the record for a plan','Licence renewal':'takes the record for a permit'},s:[3,4,3,2],t:'Learning path',is:'is now Skills passport'},
- {o:'Manual',top:'Folder',icons:1,h:'the manual',cue:'In your old app, the machine manual was here',ask:'Where is it in the new app?',v:'Same function, another icon',n:'QR code',old:'Folder',w:{Folder:'looks in the old place',Bell:'waits for a message to bring it'},s:[2,3,1,6],t:'Folder',is:`is now behind ${ic('QR code',1)} QR code`},
- {o:'Green tick',top:'Green tick',h:'the green tick',cue:'In your old app, this meant you had finished a course',ask:'What does it mean in the new app?',v:'Same icon, another meaning',n:'Valid until a date',old:'Course done',w:{'Course done':'keeps the old meaning','Approved by your manager':'takes a date for a signature'},s:[1,2,8,1],t:'Course done',is:'now means Valid until a date'}];
+ {...term,cue:'In your old LMS, the courses you have to take were called',o:'Curriculum',h:'“Curriculum”',n:'Learning path',w:{'Skills passport':'takes the plan for a record','Practical check':'takes the plan for a test'},s:[7,3,1,1],t:'Skills passport',is:'is now Learning path'},
+ {...term,cue:'In your old LMS, the courses you have taken were called',o:'Transcript',h:'“Transcript”',n:'Skills passport',w:{'Learning path':'takes the record for a plan','Licence renewal':'takes the record for a permit'},s:[3,4,3,2],t:'Learning path',is:'is now Skills passport'},
+ {o:'Manual',top:'Folder',icons:1,h:'the manual',cue:'In your old LMS, the machine manual was here',ask:'Where is it in the new LMS?',v:'Same function, another icon',n:'QR code',old:'Folder',w:{Folder:'looks in the old place',Bell:'waits for a message to bring it'},s:[2,3,1,6],t:'Folder',is:`is now behind ${ic('QR code',1)} QR code`},
+ {o:'Green tick',top:'Green tick',h:'the green tick',cue:'In your old LMS, this meant you had finished a course',ask:'What does it mean in the new LMS?',v:'Same icon, another meaning',n:'Valid until a date',old:'Course done',w:{'Course done':'keeps the old meaning','Approved by your manager':'takes a date for a signature'},s:[1,2,8,1],t:'Course done',is:'now means Valid until a date'}];
 const warm=['Helmet','Gloves','Boots'],cols=['#d0202f','#1f49d6','#00796b'],qs=['known','hes','habit','new'];
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const opts=it=>[it.n,...Object.keys(it.w)],face=it=>it.top?ic(it.top):it.o,cap=t=>t[0].toUpperCase()+t.slice(1);
@@ -129,7 +129,7 @@ const ctl=h=>$('ctl').innerHTML=h;
 const idle=()=>{busy=true;$('game').className='q';const it=items[2];say('Pop the new version. Trust your intuition.',it.cue,face(it),it.ask);fly(opts(it),true,()=>1);ctl('<button class="btn" id="play">Play round 1</button>')};
 const show=()=>{const s=steps[at];$('game').className=s.it?'q':'';
   if(s.hi){busy=true;say('Before you guess','','A quick warm-up','Everyone has their own speed, so first pop three easy balloons. Your speed helps us see which answers you know at once and which make you think. It’s not a race.');$('air').innerHTML=balloon('Timer',cols[1],true,true).replace('class="b"','class="b" aria-hidden="true" style="grid-column:2"');ctl('<button class="btn" id="hi">Start the warm-up</button>');$('hi').focus({preventScroll:true});return}
-  if(s.go){busy=true;say('Warm-up done: we have your speed','','Now for real','Think of the app you’ve used for years. You’ll see its names and signs. Pop what each one is in the new app. Nobody has told you, so trust your intuition.');$('air').innerHTML='';ctl('<button class="btn" id="go">Start</button>');$('go').focus();t0=performance.now();return}
+  if(s.go){busy=true;say('Warm-up done: we have your speed','','Now for real','Think of the LMS you’ve used for years. You’ll see its names and signs. Pop what each one is in the new LMS. Nobody has told you, so trust your intuition.');$('air').innerHTML='';ctl('<button class="btn" id="go">Start</button>');$('go').focus();t0=performance.now();return}
   if(s.p)say('Warm-up: let’s find your pace','Pop the balloon for',s.p,`${at} of 3`);
   else say('Round 1: trust your intuition',s.it.cue,face(s.it),s.it.ask);
   fly(mix(s.p?warm:opts(s.it)),false,t=>s.p?t==='Helmet':s.it.icons);
@@ -157,8 +157,8 @@ const draw=()=>{const you=view==='you'&&res;
     return{it,s,say:!r.t?`Not sure, after ${sec(r.ms)}.`:`Popped ${r.t} in ${sec(r.ms)}${r.t===it.n?'.':`, which ${it.w[r.t]}.`}`}});
   const top=k=>data.reduce((a,b)=>b.s[k]>a.s[k]?b:a),h=top(2),e=top(3),names=k=>data.filter(d=>d.s[k]).map(d=>d.it.h).join(', ');
   if(!you){$('find').textContent=`Start with ${h.it.h}`;$('why').textContent=`${h.it.v}: ${h.s[2]} of 12 people answer fast, the old way. That is a habit to undo, not a gap to fill. ${cap(e.it.h)} is different: ${e.s[3]} of 12 simply haven’t met its new place yet.`}
-  else if(h.s[2]){$('find').textContent='What your old system taught you';$('why').textContent=`Your intuition points somewhere else for: ${names(2)}. That is habit, not lack of ability.`}
-  else{$('find').textContent=e.s[3]?'No old habits in the way':'You already speak the new system';$('why').textContent=e.s[3]?`Worth a short explanation: ${names(3)}.`:'Nothing here needs teaching. Your session can start further ahead.'}
+  else if(h.s[2]){$('find').textContent='What your old LMS taught you';$('why').textContent=`Your intuition points somewhere else for: ${names(2)}. That is habit, not lack of ability.`}
+  else{$('find').textContent=e.s[3]?'No old habits in the way':'You already speak the new LMS';$('why').textContent=e.s[3]?`Worth a short explanation: ${names(3)}.`:'Nothing here needs teaching. Your session can start further ahead.'}
   $('rows').innerHTML=data.map(d=>`<div class="row"><h3>${d.it.top?ic(d.it.top,1)+' ':''}${d.it.o} <i>${d.it.is}</i></h3><div class="g4">${d.s.map((n,i)=>`<div class="cell" role="img" aria-label="${['Known','Hesitant','Old habit','New'][i]}: ${n}" style="--c:var(--${qs[i]})">${dot.repeat(n)}</div>`).join('')}</div><p>${d.say}</p></div>`).join('');
   // signs of self-regulation, kept apart from the terms; 3 s is a provisional limit (about 25 words to read) to check in the pilot
   const tw=n=>`<div class="cell" role="img" aria-label="${n} of 12">${dot.repeat(n)}<span class="off" style="display:contents">${dot.replace('<svg','<svg class="off"').repeat(12-n)}</span></div>`;
