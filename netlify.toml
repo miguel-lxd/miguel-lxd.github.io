@@ -1,0 +1,5 @@
+# The website itself is on GitHub Pages. Netlify only keeps the answers people send.
+[build]
+  publish = "netlify/public"
+  functions = "netlify/functions"
+  ignore = 'test -n "$CACHED_COMMIT_REF" && test "$CACHED_COMMIT_REF" != "$COMMIT_REF" && git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- netlify netlify.toml package.json'
