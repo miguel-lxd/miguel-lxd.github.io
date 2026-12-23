@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pop the new version</title>
-<meta name="description" content="A three-minute activity: you know the old system. What do you recognise in the new one?">
-<meta property="og:title" content="Pop the new version">
+<title>Pop the balloons</title>
+<meta name="description" content="A three-minute activity by Miguel. Your old app is gone: can you guess your way around the new one?">
+<meta property="og:title" content="Pop the balloons">
 <meta property="og:description" content="Three minutes, no score. Play, say what you think and see what others answered.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://miguel-lxd.github.io/know/">
@@ -33,6 +33,7 @@ h1{font-size:clamp(1.8rem,6.4vw,2.7rem);line-height:1.06;font-weight:700;text-wr
 #old div{background:#fff;border-radius:16px;padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:4px}
 #old b{height:44px;display:grid;place-items:center;font-size:clamp(1.2rem,5vw,1.5rem);line-height:1}
 #old svg{width:44px;height:44px}#old span{line-height:1.2;text-wrap:balance}
+.sub{font-size:1.15rem;margin-top:10px;text-wrap:balance}#cover{flex:1;display:flex;flex-direction:column}#cover[hidden]{display:none}#hello{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.6vw,20px);align-items:center;min-height:270px;margin:8px 0}#hello .b span{font-size:clamp(20px,6vw,30px)}
 #who{font-size:1.15rem;margin-bottom:20px;text-wrap:balance}
 #ttl{font-weight:600}
 #cue{margin-top:14px}
@@ -87,11 +88,20 @@ h1:focus{outline:0}.end{text-align:center}#pub{margin-top:10px;font-size:16px}a.
 <div id="steps" role="img" aria-label="Step 1 of 4"></div>
 
 <section id="s1">
-  <h1>You’ve used the same training system for years</h1>
-  <div id="old"></div>
-  <p id="who">Now your company moves to a new one. What do you already recognise? No score, just your intuition.</p>
-  <p><button class="btn" id="play">Start</button></p>
-  <p><a class="link" href="#results">See what people answered</a></p>
+  <div id="cover">
+    <h1>Pop the balloons</h1>
+    <p class="sub">A 3-minute activity by Miguel. No score.</p>
+    <div id="hello"></div>
+    <p><button class="btn" id="open">Start</button></p>
+    <p><a class="link" href="#results">See what people answered</a></p>
+  </div>
+  <div id="story" hidden>
+    <h1 id="h1b" tabindex="-1">Imagine you work in a factory</h1>
+    <p class="sub">An app tells you which courses you need for your job. You’ve used it for years, so you know its names and signs:</p>
+    <div id="old"></div>
+    <p id="who"><b>Today a new app replaces it.</b> Nobody has told you what changed. Can you guess?</p>
+    <p><button class="btn" id="play">Let’s guess</button></p>
+  </div>
 </section>
 
 <section id="s2" hidden>
@@ -144,12 +154,12 @@ const K='#1f1b3a',art={
  Helmet:`<path d="M8 31V28a16 16 0 0 1 32 0v3z" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M19.500 11.500a4.500 3 0 0 1 9 0V23h-9z" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="3" y="30" width="42" height="7" rx="3.500" fill="#fff" stroke="${K}" stroke-width="2"/>`,
  'Green tick':`<circle cx="24" cy="24" r="21" fill="#14823a"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`};
 const ic=(k,hide)=>`<svg viewBox="0 0 48 48" ${hide?'aria-hidden="true"':`role="img" aria-label="${k}"`}>${art[k]}</svg>`;
-const term={cue:'Your old system called it',ask:'What is it called now?',v:'The term changes'};
+const term={ask:'What are they called in the new app?',v:'The term changes'};
 const items=[
- {...term,o:'Curriculum',h:'“Curriculum”',n:'Learning path',w:{'Skills passport':'takes the plan for a record','Practical check':'takes the plan for a test'},s:[7,3,1,1],t:'Skills passport',is:'is now Learning path'},
- {...term,o:'Transcript',h:'“Transcript”',n:'Skills passport',w:{'Learning path':'takes the record for a plan','Licence renewal':'takes the record for a permit'},s:[3,4,3,2],t:'Learning path',is:'is now Skills passport'},
- {o:'Manual',top:'Folder',icons:1,h:'the manual',cue:'Your old system kept the manual here',ask:'Where is the manual now?',v:'Same function, another icon',n:'QR code',old:'Folder',w:{Folder:'looks in the old place',Bell:'waits for a message to bring it'},s:[2,3,1,6],t:'Folder',is:`is now behind ${ic('QR code',1)} QR code`},
- {o:'Green tick',top:'Green tick',h:'the green tick',cue:'Your old system put this next to a course',ask:'What does it mean now?',v:'Same icon, another meaning',n:'Valid until a date',old:'Course done',w:{'Course done':'keeps the old meaning','Approved by your manager':'takes a date for a signature'},s:[1,2,8,1],t:'Course done',is:'now means Valid until a date'}];
+ {...term,cue:'In your old app, the courses you have to take were called',o:'Curriculum',h:'“Curriculum”',n:'Learning path',w:{'Skills passport':'takes the plan for a record','Practical check':'takes the plan for a test'},s:[7,3,1,1],t:'Skills passport',is:'is now Learning path'},
+ {...term,cue:'In your old app, the courses you have taken were called',o:'Transcript',h:'“Transcript”',n:'Skills passport',w:{'Learning path':'takes the record for a plan','Licence renewal':'takes the record for a permit'},s:[3,4,3,2],t:'Learning path',is:'is now Skills passport'},
+ {o:'Manual',top:'Folder',icons:1,h:'the manual',cue:'In your old app, the machine manual was here',ask:'Where is it in the new app?',v:'Same function, another icon',n:'QR code',old:'Folder',w:{Folder:'looks in the old place',Bell:'waits for a message to bring it'},s:[2,3,1,6],t:'Folder',is:`is now behind ${ic('QR code',1)} QR code`},
+ {o:'Green tick',top:'Green tick',h:'the green tick',cue:'In your old app, this meant you had finished a course',ask:'What does it mean in the new app?',v:'Same icon, another meaning',n:'Valid until a date',old:'Course done',w:{'Course done':'keeps the old meaning','Approved by your manager':'takes a date for a signature'},s:[1,2,8,1],t:'Course done',is:'now means Valid until a date'}];
 const warm=['Helmet','Gloves','Boots'],cols=['#d0202f','#1f49d6','#00796b'];
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const opts=it=>[it.n,...Object.keys(it.w)],face=it=>it.top?ic(it.top):it.o;
@@ -161,10 +171,10 @@ const fly=(o,pic)=>{const c=mix(cols);$('air').innerHTML=o.map((t,i)=>balloon(t,
 const say=(ttl,cue,word,ask)=>{$('ttl').textContent=ttl;$('cue').textContent=cue;$('word').innerHTML=word;$('ask').textContent=ask};
 const ctl=h=>$('ctl').innerHTML=h;
 
-$('old').innerHTML=[['Curriculum','the courses you have to take'],['Transcript','the courses you have taken'],[ic('Folder'),'where the manual is'],[ic('Green tick'),'course done']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+$('old').innerHTML=[['Curriculum','the courses you have to take'],['Transcript','the courses you have taken'],[ic('Folder'),'where the machine manual is'],[ic('Green tick'),'you finished the course']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
 
 const show=()=>{const s=steps[at];$('s2').className=s.it?'q':'';
-  if(s.go){busy=true;say('Warm-up done: we have your pace','','Now for real','Think of the system you’ve used for years: its menus, its screens, its icons. You’ll see some of its terms and icons. Pop the new version of each.');$('air').innerHTML='';ctl('<button class="btn" id="go">Go</button>');$('go').focus();t0=performance.now();return}
+  if(s.go){busy=true;say('Warm-up done: we have your pace','','Now for real','Think of the app you’ve used for years. You’ll see its names and signs. Pop what each one is in the new app. Nobody has told you, so trust your intuition.');$('air').innerHTML='';ctl('<button class="btn" id="go">Go</button>');$('go').focus();t0=performance.now();return}
   if(s.p)say(`Warm-up, ${at+1} of 3`,'Pop the balloon for',s.p,'');
   else say(`${at-3} of 4`,s.it.cue,face(s.it),s.it.ask);
   fly(mix(s.p?warm:opts(s.it)),t=>s.p?t==='Helmet':s.it.icons);
@@ -186,7 +196,7 @@ $('pics').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b
   b.setAttribute('aria-pressed',on)};
 const DB='https://wbppdxvmrsvyetmepnbi.supabase.co/rest/v1/answers',KEY='sb_publishable__xgavMduQdX1p8acf5o5Qg_8PyobapE';
 const col={Curriculum:'curriculum',Transcript:'transcript',Manual:'manual','Green tick':'tick'};
-const row=()=>{const d={version:3,pace_ms:pace,warmup:prac.filter(p=>p.ok).length,pause_ms:Math.round(wait),lost:$('lost').value.trim(),change:$('chg').value.trim(),
+const row=()=>{const d={version:4,pace_ms:pace,warmup:prac.filter(p=>p.ok).length,pause_ms:Math.round(wait),lost:$('lost').value.trim(),change:$('chg').value.trim(),
   hard_icons:[...$('pics').children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.k).join(', ')};
   for(const x of run){d[col[x.o]]=x.t;d[col[x.o]+'_ms']=Math.min(x.ms,36e5)}d.pace_ms=Math.min(pace,36e5);d.pause_ms=Math.min(d.pause_ms,36e5);return d};
 $('send').onclick=async()=>{const b=$('send');b.disabled=true;$('sent').textContent='Sending…';
@@ -210,14 +220,18 @@ const paint=all=>{
 const results=async()=>{busy=true;go(4);$('h5').focus({preventScroll:true});$('n').textContent='Loading…';paint(await load())};
 // one entry for each version, newest first: what people said, what changed, and optional before/after screens in the shots folder
 const changes=[
+ {v:4,d:'23 December',heard:'One person took the first screen for an advert. Later, they were not sure how to answer.',did:'It now says what it is from the start. A short story explains the old app, for people who have never used a training system. Every question asks about the new app.',shots:'shots4/',first:'start',keys:[['start','Start'],['story','Story'],['tick','Green tick'],['manual','Manual'],['curriculum','Curriculum'],['transcript','Transcript']]},
  {v:3,d:'23 December',heard:'Person 2 asked for bigger sentences about the old system, because they give the context.',did:'Those sentences are bigger and darker now, so the starting point is clear before the question.',shots:'shots3/',first:'transcript',keys:items.map(it=>[col[it.o],it.o])},
  {v:2,d:'23 December',heard:'Person 1 did not see the question well and answered for the old system. The QR code was hard to recognise.',did:'The question is now the largest text. The old system has its own white card. The icons are bigger and the QR code is drawn again.',shots:'feedback/',first:'manual',keys:items.map(it=>[col[it.o],it.o])}];
 $('log').innerHTML=`<div class="ch next"><h3>Version ${changes[0].v+1}</h3><p>It starts with what you tell me.</p></div>`+changes.map((c,i)=>`<div class="ch" data-i="${i}"><h3>Version ${c.v}<small>${c.d}</small></h3><div class="two"><div><b>What I heard</b><p>${c.heard}</p></div><div><b>What I changed</b><p>${c.did}</p></div></div>${c.shots?`<div class="chips" role="group" aria-label="Question">${c.keys.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div><div class="ba">${['before','after'].map(v=>`<figure><img data-v="${v}" width="600" height="1024" alt=""><figcaption>${v==='before'?'Before':'After'}</figcaption></figure>`).join('')}</div>`:''}</div>`).join('');
-const cmp=(box,k)=>{const c=changes[box.dataset.i];for(const b of box.querySelectorAll('.chips button'))b.setAttribute('aria-pressed',b.dataset.k===k);for(const m of box.querySelectorAll('[data-v]')){m.src=`${c.shots}${m.dataset.v}-${k}.webp`;m.alt=`The ${k} question ${m.dataset.v} the change`}};
+const cmp=(box,k)=>{const c=changes[box.dataset.i];for(const b of box.querySelectorAll('.chips button'))b.setAttribute('aria-pressed',b.dataset.k===k);for(const m of box.querySelectorAll('[data-v]')){m.src=`${c.shots}${m.dataset.v}-${k}.webp`;m.alt=`The ${k} screen ${m.dataset.v} the change`}};
 for(const box of document.querySelectorAll('.ch[data-i]'))if(changes[box.dataset.i].shots)cmp(box,changes[box.dataset.i].first);
 $('log').onclick=e=>{const b=e.target.closest('.chips button');if(b)cmp(b.closest('.ch'),b.dataset.k)};
-const route=()=>{if(location.hash==='#results')results();else{busy=true;go(1)}};
-$('again').onclick=()=>{history.pushState('',document.title,location.pathname);start()};
+const cover=()=>{go(1);$('cover').hidden=false;$('story').hidden=true;$('hello').innerHTML=['Pop','one','to start'].map((t,i)=>balloon(t,cols[i])).join('')};
+const story=()=>{$('cover').hidden=true;$('story').hidden=false;scrollTo(0,0);$('h1b').focus({preventScroll:true})};
+$('open').onclick=story;$('hello').onclick=e=>{const b=e.target.closest('.b');if(b){b.classList.add('pop');setTimeout(story,380)}};
+const route=()=>{if(location.hash==='#results')results();else{busy=true;cover()}};
+$('again').onclick=()=>{history.pushState('',document.title,location.pathname);cover()};
 addEventListener('hashchange',route);
 $('play').onclick=start;
 $('s2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
