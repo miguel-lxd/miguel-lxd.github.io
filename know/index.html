@@ -5,7 +5,7 @@
 <title>Pop the new version</title>
 <meta name="description" content="A three-minute activity: you know the old system. What do you recognise in the new one?">
 <meta property="og:title" content="Pop the new version">
-<meta property="og:description" content="Three minutes, no score. You know the old system: what do you recognise in the new one?">
+<meta property="og:description" content="Three minutes, no score. Play, say what you think and see what others answered.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face{font-family:Outfit;src:url(../fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -56,19 +56,33 @@ fieldset{border:0;padding:0;margin:0}legend,label.q{font-weight:600;padding:0;di
 #pics button.w{width:auto;padding:8px 18px;font-weight:600}
 #pics button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}#pics svg{width:100%}
 textarea{width:100%;border:0;border-radius:14px;padding:12px 14px;background:#fff;min-height:76px;font-size:17px;display:block;resize:vertical}
-.end{text-align:center}#sent{margin-top:12px;font-weight:600}
+h1:focus{outline:0}.end{text-align:center}#pub{margin-top:10px;font-size:16px}a.link{display:inline-grid;place-items:center}
+#s4{max-width:980px;text-align:left}#s4 h1{margin-top:10px}#s4 h2{font-size:1.6rem;line-height:1.1;margin-top:34px}#n{font-size:1.15rem;margin-top:8px}
+#qs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.qz{background:#fff;border-radius:18px;padding:16px 18px}.qz h3{margin:0 0 8px;font-size:1.2rem;line-height:1.2}.qz h3 small{display:block;font-size:16px;font-weight:400;color:var(--soft)}.qz h3 svg,.op svg.i{width:26px;height:26px;vertical-align:-7px}
+.op{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:8px;align-items:center;min-height:38px;border-top:1px solid #e6e2f0;color:var(--c)}.op span{color:var(--ink);line-height:1.15}.op em{font-style:normal;font-size:16px;color:var(--c);font-weight:600}
+.op div{display:flex;flex-wrap:wrap;gap:3px;padding:4px 0}.op div svg,.key svg{width:18px;height:26px;fill:currentColor;stroke:currentColor;stroke-width:2.5}svg.slow{fill:#fff!important}
+.key{margin-top:12px}.key svg{vertical-align:-8px;margin-left:10px}.key svg:first-child{margin-left:0}
+#says{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:14px}
+.say{background:#fff;border-radius:18px;padding:14px 18px}.say b{display:block}.say dl{margin:6px 0 0}.say dt{color:var(--soft);font-size:16px}.say dd{margin:0 0 8px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+#chg2{background:var(--ink);color:#fff;border-radius:22px;padding:22px 20px;margin-top:34px}#chg2 h2{margin:0 0 8px;color:#ffc93c}#chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#chips button{border:2px solid #fff;background:none;color:#fff;border-radius:999px;min-height:44px;padding:4px 16px;font-weight:600}#chips [aria-pressed=true]{background:#ffc93c;border-color:#ffc93c;color:var(--ink)}
+#ba{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px;justify-content:center}figure{margin:0;text-align:center}figure img{display:block;width:100%;height:auto;border-radius:20px}figcaption{margin-top:6px;font-weight:600}
+#s4 .end{margin-top:22px}#foot{margin-top:20px;font-size:16px;text-align:center}
+@media(max-width:700px){#qs{grid-template-columns:minmax(0,1fr)}}#sent{margin-top:12px;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<div id="steps" role="img" aria-label="Step 1 of 3"></div>
+<div id="steps" role="img" aria-label="Step 1 of 4"></div>
 
 <section id="s1">
   <h1>You’ve used the same training system for years</h1>
   <div id="old"></div>
   <p id="who">Now your company moves to a new one. What do you already recognise? No score, just your intuition.</p>
   <p><button class="btn" id="play">Start</button></p>
+  <p><a class="link" href="#results">See what people answered</a></p>
 </section>
 
 <section id="s2" hidden>
@@ -85,10 +99,30 @@ textarea{width:100%;border:0;border-radius:14px;padding:12px 14px;background:#ff
   <fieldset><legend>Which icons were hard to recognise?</legend><div id="pics"></div></fieldset>
   <div><label class="q" for="lost">When did you not know what to do?</label><textarea id="lost" rows="2"></textarea></div>
   <div><label class="q" for="chg">What would you change?</label><textarea id="chg" rows="2"></textarea></div>
-  <div class="end"><a class="btn" id="wa" target="_blank" rel="noopener">Send it to Miguel on WhatsApp</a><br><button class="link" id="copy">Copy it instead</button>
+  <div class="end"><button class="btn" id="send">Send</button>
+  <p id="pub">Your answers appear on this page, without your name.</p>
   <p id="sent" role="status"></p></div>
   </div>
 </section>
+
+<section id="s4" hidden>
+  <h1 id="h5" tabindex="-1">What people answered</h1>
+  <p id="n"></p>
+  <div id="qs"></div>
+  <p class="key"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#bl"/></svg> fast for that person <svg class="slow" viewBox="0 0 24 34" aria-hidden="true"><use href="#bl"/></svg> slow for that person</p>
+  <h2>What they said</h2>
+  <div id="says"></div>
+  <div id="chg2">
+    <h2>What I changed</h2>
+    <p>The first person did not see the question and thought of the old system. Now the question is the largest text, the old system has its own card and the icons are bigger.</p>
+    <div id="chips" role="group" aria-label="Question"></div>
+    <div id="ba"><figure><img id="bf" width="600" height="1024" alt=""><figcaption>Before</figcaption></figure><figure><img id="af" width="600" height="1024" alt=""><figcaption>After</figcaption></figure></div>
+  </div>
+  <p class="end"><button class="btn" id="again">Play</button></p>
+  <p class="end"><a class="link" href="trainer/">How a trainer reads a whole group</a></p>
+  <p id="foot">Miguel Urdambidelus. The company and its systems are invented; the answers are real.</p>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bl" viewBox="0 0 24 34"><path d="M12 1.500c6.500 0 10.500 4.800 10.500 10.500 0 6.500-5.700 12-10.500 12S1.500 18.500 1.500 12C1.500 6.300 5.500 1.500 12 1.500z"/><path d="M12 24v9" fill="none"/></symbol></svg>
 <svg id="plant" viewBox="0 0 800 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <g fill="var(--plant)"><path d="M0 92V58h90V40l44 18V40l44 18V40l44 18v34z"/><path d="M262 92V14h20v78zM300 92V26h18v66z"/><path d="M330 92V62q45-34 90 0v30z"/><path d="M430 92V50h130v42zM580 92V34h54v58z"/><circle cx="607" cy="34" r="27"/><path d="M650 92V60h40V42l40 18V42l40 18h30v32z"/></g>
     <g fill="#ffc93c"><path d="M22 70h14v10H22zM50 70h14v10H50zM100 70h14v10h-14zM450 62h16v10h-16zM482 62h16v10h-16zM514 62h16v10h-16zM706 70h14v10h-14zM736 70h14v10h-14z"/></g>
@@ -117,7 +151,7 @@ const opts=it=>[it.n,...Object.keys(it.w)],face=it=>it.top?ic(it.top):it.o;
 const balloon=(t,c,off,pic)=>`<button class="b" data-t="${t}" ${off?'disabled':''}><svg viewBox="0 0 120 190" aria-hidden="true"><g class="skin"><path d="M60 134q-10 18 2 30t-2 26" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M53 134h14l-7-10z" fill="${c}"/><path d="M60 4c34 0 54 25 54 56 0 34-30 66-54 66S6 94 6 60C6 29 26 4 60 4z" fill="${c}"/><path d="M96 24c12 12 18 24 18 36 0 34-30 66-54 66-10 0-21-6-31-15 44 4 76-40 67-87z" fill="#000" opacity=".16"/><path d="M24 48c3-14 12-24 24-28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/></g><g class="burst" stroke="${c}" stroke-width="8" stroke-linecap="round"><path d="M60 34V8M60 98v26M28 66H4M92 66h24M38 44 20 26M82 44l18-18M38 88l-18 18M82 88l18 18"/></g></svg><span>${pic?ic(t):t}</span></button>`;
 const dot='<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1c7 0 11 5 11 11 0 7-6 13-11 13S1 19 1 12C1 6 5 1 12 1zM9 28h6l-3-4z" fill="currentColor"/><path d="M12 28v6" stroke="currentColor" stroke-width="1.6"/></svg>';
 let steps=[],at=0,t0=0,busy=true,run=[],prac=[],pace=0,wait=0;
-const go=n=>{for(let i=1;i<4;i++)$('s'+i).hidden=i!==n;$('steps').innerHTML=dot.replace('<svg','<svg class="on"').repeat(n)+dot.repeat(3-n);$('steps').setAttribute('aria-label',`Step ${n} of 3`);scrollTo(0,0)};
+const go=n=>{for(let i=1;i<5;i++)$('s'+i).hidden=i!==n;$('steps').innerHTML=dot.replace('<svg','<svg class="on"').repeat(n)+dot.repeat(4-n);$('steps').setAttribute('aria-label',`Step ${n} of 4`);scrollTo(0,0)};
 const fly=(o,pic)=>{const c=mix(cols);$('air').innerHTML=o.map((t,i)=>balloon(t,c[i],false,pic(t))).join('')};
 const say=(ttl,cue,word,ask)=>{$('ttl').textContent=ttl;$('cue').textContent=cue;$('word').innerHTML=word;$('ask').textContent=ask};
 const ctl=h=>$('ctl').innerHTML=h;
@@ -136,30 +170,50 @@ const pick=(t,el)=>{if(busy)return;busy=true;const ms=performance.now()-t0,s=ste
   if(s.p)prac.push({ms,ok:t===s.p});else run.push({o:s.it.o,t,ms:Math.round(ms)});
   if(el)el.classList.add('pop');
   setTimeout(()=>{at++;at<steps.length?show():done()},el?380:120)};
-// fast = up to twice the person's own pace, at least 1.8 s, as on the trainer's page
-const fast=r=>r.ms<=Math.max(2*pace,1800);
 const sec=ms=>(ms/1000).toFixed(1)+' s';
 const done=()=>{const ok=prac.filter(p=>p.ok),m=(ok.length?ok:prac).map(p=>p.ms).sort((a,b)=>a-b);pace=Math.round(m[m.length>>1]);
-  go(3);$('h4').focus({preventScroll:true});link()};
+  go(3);$('h4').focus({preventScroll:true})};
 
 const pics=['QR code','Folder','Bell','Green tick','Helmet'];
 $('pics').innerHTML=pics.map(k=>`<button type="button" aria-pressed="false" data-k="${k}">${ic(k)}</button>`).join('')+'<button type="button" class="w" aria-pressed="false" data-k="None">None</button>';
 $('pics').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
   for(const x of $('pics').children)if(on&&(b.dataset.k==='None')!==(x.dataset.k==='None'))x.setAttribute('aria-pressed',false);
-  b.setAttribute('aria-pressed',on);link()};
-const text=()=>['Pop the new version',...items.map(it=>{const r=run.find(x=>x.o===it.o);return `${it.o}: ${r.t||'Not sure'}, ${sec(r.ms)}, ${fast(r)?'fast':'slow'}`}),
-  `Pace ${sec(pace)}, warm-up ${prac.filter(p=>p.ok).length} of 3, pause ${sec(wait)}`,'',
-  `Hard icons: ${[...$('pics').children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.k).join(', ')||'-'}`,
-  `Lost when: ${$('lost').value.trim()||'-'}`,`Would change: ${$('chg').value.trim()||'-'}`].join('\n');
-const link=()=>{$('wa').href='https://wa.me/?text='+encodeURIComponent(text())};
-$('lost').oninput=$('chg').oninput=link;
-$('wa').onclick=()=>{$('sent').textContent='Choose Miguel in WhatsApp and press send. Thank you!'};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('sent').textContent='Copied. Paste it in a message to Miguel. Thank you!'}catch{$('sent').textContent='Copying is blocked here. Use the WhatsApp button.'}};
+  b.setAttribute('aria-pressed',on)};
+const DB='https://wbppdxvmrsvyetmepnbi.supabase.co/rest/v1/answers',KEY='sb_publishable__xgavMduQdX1p8acf5o5Qg_8PyobapE';
+const col={Curriculum:'curriculum',Transcript:'transcript',Manual:'manual','Green tick':'tick'};
+const row=()=>{const d={version:2,pace_ms:pace,warmup:prac.filter(p=>p.ok).length,pause_ms:Math.round(wait),lost:$('lost').value.trim(),change:$('chg').value.trim(),
+  hard_icons:[...$('pics').children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.k).join(', ')};
+  for(const x of run){d[col[x.o]]=x.t;d[col[x.o]+'_ms']=Math.min(x.ms,36e5)}d.pace_ms=Math.min(pace,36e5);d.pause_ms=Math.min(d.pause_ms,36e5);return d};
+$('send').onclick=async()=>{const b=$('send');b.disabled=true;$('sent').textContent='Sending…';
+  try{const q=await fetch(DB,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row())});if(!q.ok)throw 0;
+    $('sent').textContent='';$('lost').value=$('chg').value='';for(const x of $('pics').children)x.setAttribute('aria-pressed',false);location.hash='results'}
+  catch{$('sent').textContent='It was not saved. Check your connection and press Send again.'}
+  b.disabled=false};
+
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const load=async()=>{const get=async(u,o)=>{const q=await fetch(u,o);if(!q.ok)throw 0;return q.json()};
+  try{return await get(DB+'?select=*&order=id.asc&limit=1000'.replace('*','id,created_at,version,curriculum,curriculum_ms,transcript,transcript_ms,manual,manual_ms,tick,tick_ms,pace_ms,hard_icons,lost,change'),{headers:{apikey:KEY}})}catch{}
+  try{return await get('results.json',{cache:'no-cache'})}catch{return null}};
+const one=slow=>`<svg viewBox="0 0 24 34" class="${slow?'slow':''}" aria-hidden="true"><use href="#bl"/></svg>`;
+const paint=all=>{
+  if(!all){$('n').textContent='The answers could not be loaded. Reload the page to try again.';return}
+  $('n').textContent=all.length===1?'One person so far. One balloon is one person.':`${all.length} people so far. One balloon is one person.`;
+  $('qs').innerHTML=items.map(it=>{const c=col[it.o],list=[...opts(it),''];
+    return `<div class="qz"><h3>${it.top?ic(it.top,1)+' ':''}${it.o}<small>${it.ask}</small></h3>${list.map(t=>{const p=all.filter(x=>x[c]===t),k=t===it.n?'known':t&&t===it.old?'habit':'new';
+      return `<div class="op" style="--c:var(--${k})"><span>${it.icons&&t?ic(t,1).replace('<svg','<svg class="i"')+' ':''}${t||'Not sure'} ${t===it.n?'<em>new</em>':t&&t===it.old?'<em>old</em>':''}</span><div role="img" aria-label="${p.length} of ${all.length}">${p.map(x=>one(x[c+'_ms']>Math.max(2*x.pace_ms,1800))).join('')}</div></div>`}).join('')}</div>`}).join('');
+  $('says').innerHTML=all.map((x,i)=>({x,i})).filter(({x})=>x.lost||x.change||x.hard_icons&&x.hard_icons!=='None').reverse().map(({x,i})=>`<div class="say"><b>Person ${i+1}${x.version===1?', first version':''}</b><dl>${[['Got lost when',x.lost],['Would change',x.change],['Hard to recognise',x.hard_icons==='None'?'':x.hard_icons]].filter(p=>p[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`).join('')||'<p>No comments yet.</p>'};
+const results=async()=>{busy=true;go(4);$('h5').focus({preventScroll:true});$('n').textContent='Loading…';paint(await load())};
+let cq='manual';const cmp=()=>{for(const b of $('chips').children)b.setAttribute('aria-pressed',b.dataset.k===cq);for(const [i,v] of [['bf','before'],['af','after']]){$(i).src=`feedback/${v}-${cq}.webp`;$(i).alt=`The ${cq} question ${v} the change`}};
+$('chips').innerHTML=items.map(it=>`<button data-k="${col[it.o]}">${it.o}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){cq=b.dataset.k;cmp()}};cmp();
+const route=()=>{if(location.hash==='#results')results();else{busy=true;go(1)}};
+$('again').onclick=()=>{history.pushState('',document.title,location.pathname);start()};
+addEventListener('hashchange',route);
 $('play').onclick=start;
 $('s2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='go'){wait=performance.now()-t0;at++;show()}else if(b.id==='unsure')pick('');else if(b.dataset.t)pick(b.dataset.t,b)});
 addEventListener('keydown',e=>{if(busy||e.repeat)return;const b=document.querySelectorAll('#air .b')[+e.key-1];if(b)pick(b.dataset.t,b);else if(e.key==='0'&&$('unsure'))pick('')});
-go(1);
+route();
 }
 </script>
 </body>
