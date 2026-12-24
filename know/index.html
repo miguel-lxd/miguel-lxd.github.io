@@ -214,7 +214,8 @@ const load=async()=>{const get=async(u,o)=>{const q=await fetch(u,o);if(!q.ok)th
 const one=slow=>`<svg viewBox="0 0 24 34" class="${slow?'slow':''}" aria-hidden="true"><use href="#bl"/></svg>`;
 const paint=all=>{
   if(!all){$('n').textContent='The answers could not be loaded. Reload the page to try again.';return}
-  $('n').textContent=all.length===1?'One person so far. One balloon is one person.':`${all.length} people so far. One balloon is one person.`;
+  const last=new Date(Math.max(...all.map(x=>new Date(x.created_at)))).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Stockholm'});
+  $('n').textContent=(all.length===1?'One person so far.':`${all.length} people so far.`)+` One balloon is one person. Last answer: ${last}.`;
   $('qs').innerHTML=items.map(it=>{const c=col[it.o],list=[...opts(it),''];
     return `<div class="qz"><h3>${it.top?ic(it.top,1)+' ':''}${it.o}<small>${it.ask}</small></h3>${list.map(t=>{const p=all.filter(x=>x[c]===t),k=t===it.n?'known':t&&t===it.old?'habit':'new';
       return `<div class="op" style="--c:var(--${k})"><span>${it.icons&&t?ic(t,1).replace('<svg','<svg class="i"')+' ':''}${t||'Not sure'} ${t===it.n?'<em>new</em>':t&&t===it.old?'<em>old</em>':''}</span><div role="img" aria-label="${p.length} of ${all.length}">${p.map(x=>one(x[c+'_ms']>Math.max(2*x.pace_ms,1800))).join('')}</div></div>`}).join('')}</div>`}).join('');
