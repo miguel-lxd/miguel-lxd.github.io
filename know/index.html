@@ -97,7 +97,7 @@ h1:focus{outline:0}.end{text-align:center}#pub{margin-top:10px;font-size:16px}a.
   </div>
   <div id="story" hidden>
     <h1 id="h1b" tabindex="-1">Imagine you work in a factory</h1>
-    <p class="sub">Your company uses an LMS: the app that tells you which courses you need for your job. You’ve used it for years, so you know its names and signs:</p>
+    <p class="sub">Your company uses an old LMS. It tells you which courses you need for your job. You’ve used it for years, so you know its names and signs:</p>
     <div id="old"></div>
     <p id="who"><b>Today a new LMS replaces it.</b> Nobody has told you what changed. Can you guess?</p>
     <p><button class="btn" id="play">I’m ready</button></p>
@@ -224,7 +224,7 @@ const results=async()=>{busy=true;go(4);$('h5').focus({preventScroll:true});$('n
 // one entry for each version, newest first: what people said, what changed, and optional before/after screens in the shots folder
 const changes=[
  {v:5,d:'23 December',heard:'I read it again myself, and “app” sounded vague. It could be any app.',did:'It now says LMS, the name for this kind of app. The story explains the word once, and every question uses it.'},
- {v:4,d:'23 December',heard:'One person took the first screen for an advert. Later, they were not sure how to answer.',did:'It now says what it is from the start. A short story explains the old app, for people who have never used a training system. The warm-up says why it is there. Every question asks about the new app.',shots:'shots4/',first:'start',keys:[['start','Start'],['story','Story'],['warmup','Warm-up'],['tick','Green tick'],['manual','Manual'],['curriculum','Curriculum'],['transcript','Transcript']]},
+ {v:4,d:'23 December',heard:'One person took the first screen for an advert. Later, they were not sure how to answer.',did:'It now says what it is from the start. A short story explains the old LMS, for people who have never used a training system. The warm-up says why it is there. Every question asks about the new LMS.',shots:'shots4/',first:'start',keys:[['start','Start'],['story','Story'],['warmup','Warm-up'],['tick','Green tick'],['manual','Manual'],['curriculum','Curriculum'],['transcript','Transcript']]},
  {v:3,d:'23 December',heard:'Person 2 asked for bigger sentences about the old system, because they give the context.',did:'Those sentences are bigger and darker now, so the starting point is clear before the question.',shots:'shots3/',first:'transcript',keys:items.map(it=>[col[it.o],it.o])},
  {v:2,d:'23 December',heard:'Person 1 did not see the question well and answered for the old system. The QR code was hard to recognise.',did:'The question is now the largest text. The old system has its own white card. The icons are bigger and the QR code is drawn again.',shots:'feedback/',first:'manual',keys:items.map(it=>[col[it.o],it.o])}];
 $('log').innerHTML=`<div class="ch next"><h3>Version ${changes[0].v+1}</h3><p>It starts with what you tell me.</p></div>`+changes.map((c,i)=>`<div class="ch" data-i="${i}"><h3>Version ${c.v}<small>${c.d}</small></h3><div class="two"><div><b>What I heard</b><p>${c.heard}</p></div><div><b>What I changed</b><p>${c.did}</p></div></div>${c.shots?`<div class="chips" role="group" aria-label="Question">${c.keys.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div><div class="ba">${['before','after'].map(v=>`<figure><img data-v="${v}" width="600" height="1024" alt=""><figcaption>${v==='before'?'Before':'After'}</figcaption></figure>`).join('')}</div>`:''}</div>`).join('');
