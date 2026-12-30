@@ -49,8 +49,8 @@ main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height
 <main>
 <section id="game" aria-label="Balloon activity">
   <h1 id="ttl">Pop the new version. Trust your intuition.</h1>
-  <div id="was"><p id="cue">In your old LMS, the machine manual was here</p><p id="word" aria-live="assertive"></p></div>
-  <p id="ask">Where is it in the new LMS?</p>
+  <div id="was"><p id="cue">In your old LMS, the manuals were here</p><p id="word" aria-live="assertive"></p></div>
+  <p id="ask">Where are they in the new LMS?</p>
   <div id="air"></div>
   <div id="ctl"></div>
   <svg id="plant" viewBox="0 0 800 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -114,7 +114,7 @@ const term={ask:'What are they called in the new LMS?',v:'The term changes'};
 const items=[
  {...term,cue:'In your old LMS, the courses you have to take were called',o:'Curriculum',h:'“Curriculum”',n:'Learning path',w:{'Skills passport':'takes the plan for a record','Practical check':'takes the plan for a test'},s:[7,3,1,1],t:'Skills passport',is:'is now Learning path'},
  {...term,cue:'In your old LMS, the courses you have taken were called',o:'Transcript',h:'“Transcript”',n:'Skills passport',w:{'Learning path':'takes the record for a plan','Licence renewal':'takes the record for a permit'},s:[3,4,3,2],t:'Learning path',is:'is now Skills passport'},
- {o:'Manual',top:'Folder',icons:1,h:'the manual',cue:'In your old LMS, the machine manual was here',ask:'Where is it in the new LMS?',v:'Same function, another icon',n:'QR code',old:'Folder',w:{Folder:'looks in the old place',Bell:'waits for a message to bring it'},s:[2,3,1,6],t:'Folder',is:`is now behind ${ic('QR code',1)} QR code`},
+ {o:'Manual',top:'Folder',icons:1,h:'the manual',cue:'In your old LMS, the manuals were here',ask:'Where are they in the new LMS?',v:'Same function, another icon',n:'QR code',old:'Folder',w:{Folder:'looks in the old place',Bell:'waits for a message to bring it'},s:[2,3,1,6],t:'Folder',is:`is now behind ${ic('QR code',1)} QR code`},
  {o:'Green tick',top:'Green tick',h:'the green tick',cue:'In your old LMS, this meant you had finished a course',ask:'What does it mean in the new LMS?',v:'Same icon, another meaning',n:'Valid until a date',old:'Course done',w:{'Course done':'keeps the old meaning','Approved by your manager':'takes a date for a signature'},s:[1,2,8,1],t:'Course done',is:'now means Valid until a date'}];
 const warm=['Helmet','Gloves','Boots'],cols=['#d0202f','#1f49d6','#00796b'],qs=['known','hes','habit','new'];
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};

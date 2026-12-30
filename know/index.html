@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pop the balloons</title>
-<meta name="description" content="A three-minute activity by Miguel. Your old LMS is gone: can you guess your way around the new one?">
-<meta property="og:title" content="Pop the balloons">
-<meta property="og:description" content="Three minutes, no score. Play, say what you think and see what others answered.">
+<title>A new LMS is coming: what do you need from it?</title>
+<meta name="description" content="Three short activities by Miguel for the four areas of a company that changes its LMS. The first one: can you guess what has changed?">
+<meta property="og:title" content="A new LMS is coming: what do you need from it?">
+<meta property="og:description" content="Three short activities, no score. The first one: pop the balloons and guess what has changed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://miguel-lxd.github.io/know/">
 <meta property="og:image" content="https://miguel-lxd.github.io/know/card.png">
@@ -33,7 +33,15 @@ h1{font-size:clamp(1.8rem,6.4vw,2.7rem);line-height:1.06;font-weight:700;text-wr
 #old div{background:#fff;border-radius:16px;padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:4px}
 #old b{height:44px;display:grid;place-items:center;font-size:clamp(1.2rem,5vw,1.5rem);line-height:1}
 #old svg{width:44px;height:44px}#old span{line-height:1.2;text-wrap:balance}
-.sub{font-size:1.15rem;margin-top:10px;text-wrap:balance}#cover{flex:1;display:flex;flex-direction:column}#cover[hidden]{display:none}#hello{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.6vw,20px);align-items:center;min-height:270px;margin:8px 0}#hello .b span{font-size:clamp(20px,6vw,30px)}
+.sub{font-size:1.15rem;margin-top:10px;text-wrap:balance}#cover{flex:1;display:flex;flex-direction:column}#cover[hidden]{display:none}#hello{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.6vw,20px);align-items:center;min-height:200px;margin:6px 0 0}#hello .b{max-width:128px}#hello .b span{font-size:clamp(20px,6vw,28px)}#hello .b:nth-child(2){margin-bottom:26px}
+#cover .sub{font-size:1.08rem}#cover h1{text-wrap:balance}#caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.6vw,20px);font-weight:600;line-height:1.15;margin-bottom:16px}.small{font-size:16px;margin-top:4px}
+.pill{align-self:center;justify-self:center;display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:4px 18px;font-weight:600;margin:4px auto 12px}
+#s5{justify-content:center;gap:14px;padding-bottom:40px}#s5 .pill{margin-bottom:0}#nextb{width:150px;margin:0 auto}#nextb .b span{font-size:30px}
+.big{position:relative;overflow:hidden;display:inline-grid;place-items:center;min-height:84px;padding:14px 52px;border-radius:999px;background:#d0202f;color:#fff!important;font-weight:700;font-size:1.8rem;line-height:1.1;text-decoration:none;box-shadow:0 0 0 0 #d0202f88;animation:call 1.5s ease-in-out infinite}
+.big::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff9 50%,transparent 65%);transform:translateX(-100%);animation:shine 3s 1s infinite}
+@keyframes call{0%,100%{transform:none;box-shadow:0 0 0 0 #d0202f88}50%{transform:scale(1.05);box-shadow:0 0 0 18px #d0202f00}}@keyframes shine{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
+details{margin-top:18px}details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
 #who{font-size:1.15rem;margin-bottom:20px;text-wrap:balance}
 #ttl{font-weight:600}
 #cue{margin-top:14px}
@@ -78,7 +86,7 @@ h1:focus{outline:0}.end{text-align:center}#pub{margin-top:10px;font-size:16px}a.
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px}.chips button{border:2px solid #fff;background:none;color:#fff;border-radius:999px;min-height:44px;padding:4px 16px;font-weight:600}.chips [aria-pressed=true]{background:#ffc93c;border-color:#ffc93c;color:var(--ink)}
 .ba{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px;justify-content:center}figure{margin:0;text-align:center}figure img{display:block;width:100%;height:auto;border-radius:20px}figcaption{margin-top:6px;font-weight:600}
 .ch.next{background:none;color:var(--ink);border:3px dashed var(--ink)}.ch.next h3{color:var(--ink)}.ch.next p{font-size:1.12rem;margin-top:4px}
-#s4 .end{margin-top:22px}#onward{background:#fff;border-radius:18px;padding:16px 20px;margin:14px 0;display:grid;gap:12px}#onward[hidden]{display:none}#foot{margin-top:20px;font-size:16px;text-align:center}
+#s4 .end{margin-top:22px}#foot{margin-top:20px;font-size:16px;text-align:center}
 @media(max-width:700px){.ch .two{grid-template-columns:minmax(0,1fr)}#qs{grid-template-columns:minmax(0,1fr)}}#sent{margin-top:12px;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -89,17 +97,20 @@ h1:focus{outline:0}.end{text-align:center}#pub{margin-top:10px;font-size:16px}a.
 
 <section id="s1">
   <div id="cover">
-    <h1>Pop the balloons</h1>
-    <p class="sub">A 3-minute activity by Miguel. No score.</p>
+    <h1>A new LMS is coming. What do you need from it?</h1>
+    <p class="sub">You work for a company that designs and makes electric bikes. Some of you build them, some lead the teams, some plan the training, some keep the systems running. You all use the LMS, the place for your courses, certificates and manuals.</p>
+    <p class="sub"><b>Before anyone plans your training, we want to know where you start from.</b> Three short activities, so that the training fits you and not the other way round.</p>
     <div id="hello"></div>
-    <p><button class="btn" id="open">Start</button></p>
-    <p><a class="link" href="#results">See what people answered</a></p>
+    <div id="caps"><p>What has changed?</p><p>What matters where you work?</p><p>What should your AI be like?</p></div>
+    <p><button class="btn" id="open">Start with Know</button></p>
+    <p class="small">No score, no names. By Miguel. <a class="link" href="#results">See what people answered</a></p>
   </div>
   <div id="story" hidden>
-    <h1 id="h1b" tabindex="-1">Imagine you work in a factory</h1>
-    <p class="sub">Your company uses an old LMS. It tells you which courses you need for your job. You’ve used it for years, so you know its names and signs:</p>
+    <p class="pill">Activity 1 of 3: Know</p>
+    <h1 id="h1b" tabindex="-1">Pop the balloons</h1>
+    <p class="sub">You’ve used the old LMS for years, so you know its names and signs:</p>
     <div id="old"></div>
-    <p id="who"><b>Today a new LMS replaces it.</b> Nobody has told you what changed. Can you guess?</p>
+    <p id="who"><b>Today a new LMS replaces it.</b> Nobody has told you what changed. Can you guess? Your guesses show us which names and signs need explaining.</p>
     <p><button class="btn" id="play">I’m ready</button></p>
   </div>
 </section>
@@ -118,25 +129,32 @@ h1:focus{outline:0}.end{text-align:center}#pub{margin-top:10px;font-size:16px}a.
   <fieldset><legend>Which icons were hard to recognise?</legend><div id="pics"></div></fieldset>
   <div><label class="q" for="lost">When did you not know what to do?</label><textarea id="lost" rows="2"></textarea></div>
   <div><label class="q" for="chg">What would you change?</label><textarea id="chg" rows="2"></textarea></div>
-  <div class="end"><button class="btn" id="send">Send</button>
-  <p id="pub">Your answers appear on this page, without your name.</p>
+  <div class="end"><button class="btn" id="send">Save my answers</button>
+  <p id="pub">Your answers appear on the results page, without your name.</p>
   <p id="sent" role="status"></p></div>
   </div>
 </section>
 
 <section id="s4" hidden>
   <h1 id="h5" tabindex="-1">What people answered</h1>
-  <div id="onward" hidden><p><b>Your answers are saved.</b> This was the first of three short activities.</p><p><a class="btn" href="../ask/">Next: Ask</a></p></div>
   <p id="n"></p>
   <div id="qs"></div>
   <p class="key"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#bl"/></svg> fast for that person <svg class="slow" viewBox="0 0 24 34" aria-hidden="true"><use href="#bl"/></svg> slow for that person</p>
   <h2>What they said</h2>
   <div id="says"></div>
-  <h2>What I changed</h2>
-  <div id="log"></div>
-  <p class="end"><a class="btn" href="../ask/">Next: Ask</a> <button class="link" id="again">Play Know</button></p>
+  <details><summary>How this activity has changed, version by version</summary><div id="log"></div></details>
+  <p class="end" style="padding:22px 0"><a class="big" href="../ask/">Next: Ask</a></p>
+  <p class="end"><button class="link" id="again">Play Know again</button></p>
   <p class="end"><a class="link" href="trainer/">How a trainer reads a whole group</a></p>
   <p id="foot">Miguel. The company and its systems are invented; the answers are real.</p>
+</section>
+<section id="s5" hidden>
+  <p class="pill">1 of 3 done</p>
+  <h1 id="h6" tabindex="-1">Saved. Thank you!</h1>
+  <p class="sub">You have seen what has changed. Now, what matters where you work?</p>
+  <div id="nextb"></div>
+  <p><a class="big" href="../ask/">Next: Ask</a></p>
+  <p style="margin-top:26px"><a class="link" href="#results">See what people answered</a></p>
 </section>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bl" viewBox="0 0 24 34"><path d="M12 1.500c6.500 0 10.500 4.800 10.500 10.500 0 6.500-5.700 12-10.500 12S1.500 18.500 1.500 12C1.500 6.300 5.500 1.500 12 1.500z"/><path d="M12 24v9" fill="none"/></symbol></svg>
 <svg id="plant" viewBox="0 0 800 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -160,7 +178,7 @@ const term={ask:'What are they called in the new LMS?',v:'The term changes'};
 const items=[
  {...term,cue:'In your old LMS, the courses you have to take were called',o:'Curriculum',h:'“Curriculum”',n:'Learning path',w:{'Skills passport':'takes the plan for a record','Practical check':'takes the plan for a test'},s:[7,3,1,1],t:'Skills passport',is:'is now Learning path'},
  {...term,cue:'In your old LMS, the courses you have taken were called',o:'Transcript',h:'“Transcript”',n:'Skills passport',w:{'Learning path':'takes the record for a plan','Licence renewal':'takes the record for a permit'},s:[3,4,3,2],t:'Learning path',is:'is now Skills passport'},
- {o:'Manual',top:'Folder',icons:1,h:'the manual',cue:'In your old LMS, the machine manual was here',ask:'Where is it in the new LMS?',v:'Same function, another icon',n:'QR code',old:'Folder',w:{Folder:'looks in the old place',Bell:'waits for a message to bring it'},s:[2,3,1,6],t:'Folder',is:`is now behind ${ic('QR code',1)} QR code`},
+ {o:'Manual',top:'Folder',icons:1,h:'the manual',cue:'In your old LMS, the manuals were here',ask:'Where are they in the new LMS?',v:'Same function, another icon',n:'QR code',old:'Folder',w:{Folder:'looks in the old place',Bell:'waits for a message to bring it'},s:[2,3,1,6],t:'Folder',is:`is now behind ${ic('QR code',1)} QR code`},
  {o:'Green tick',top:'Green tick',h:'the green tick',cue:'In your old LMS, this meant you had finished a course',ask:'What does it mean in the new LMS?',v:'Same icon, another meaning',n:'Valid until a date',old:'Course done',w:{'Course done':'keeps the old meaning','Approved by your manager':'takes a date for a signature'},s:[1,2,8,1],t:'Course done',is:'now means Valid until a date'}];
 const warm=['Helmet','Gloves','Boots'],cols=['#d0202f','#1f49d6','#00796b'];
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -168,12 +186,12 @@ const opts=it=>[it.n,...Object.keys(it.w)],face=it=>it.top?ic(it.top):it.o;
 const balloon=(t,c,off,pic)=>`<button class="b" data-t="${t}" ${off?'disabled':''}><svg viewBox="0 0 120 190" aria-hidden="true"><g class="skin"><path d="M60 134q-10 18 2 30t-2 26" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M53 134h14l-7-10z" fill="${c}"/><path d="M60 4c34 0 54 25 54 56 0 34-30 66-54 66S6 94 6 60C6 29 26 4 60 4z" fill="${c}"/><path d="M96 24c12 12 18 24 18 36 0 34-30 66-54 66-10 0-21-6-31-15 44 4 76-40 67-87z" fill="#000" opacity=".16"/><path d="M24 48c3-14 12-24 24-28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/></g><g class="burst" stroke="${c}" stroke-width="8" stroke-linecap="round"><path d="M60 34V8M60 98v26M28 66H4M92 66h24M38 44 20 26M82 44l18-18M38 88l-18 18M82 88l18 18"/></g></svg><span>${pic?ic(t):t}</span></button>`;
 const dot='<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1c7 0 11 5 11 11 0 7-6 13-11 13S1 19 1 12C1 6 5 1 12 1zM9 28h6l-3-4z" fill="currentColor"/><path d="M12 28v6" stroke="currentColor" stroke-width="1.6"/></svg>';
 let steps=[],at=0,t0=0,busy=true,run=[],prac=[],pace=0,wait=0;
-const go=n=>{for(let i=1;i<5;i++)$('s'+i).hidden=i!==n;$('steps').innerHTML=dot.replace('<svg','<svg class="on"').repeat(n)+dot.repeat(4-n);$('steps').setAttribute('aria-label',`Step ${n} of 4`);scrollTo(0,0)};
+const go=n=>{for(let i=1;i<6;i++)$('s'+i).hidden=i!==n;n=Math.min(n,4);$('steps').innerHTML=dot.replace('<svg','<svg class="on"').repeat(n)+dot.repeat(4-n);$('steps').setAttribute('aria-label',`Step ${n} of 4`);scrollTo(0,0)};
 const fly=(o,pic)=>{const c=mix(cols);$('air').innerHTML=o.map((t,i)=>balloon(t,c[i],false,pic(t))).join('')};
 const say=(ttl,cue,word,ask)=>{$('ttl').textContent=ttl;$('cue').textContent=cue;$('word').innerHTML=word;$('ask').textContent=ask};
 const ctl=h=>$('ctl').innerHTML=h;
 
-$('old').innerHTML=[['Curriculum','the courses you have to take'],['Transcript','the courses you have taken'],[ic('Folder'),'where the machine manual is'],[ic('Green tick'),'you finished the course']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+$('old').innerHTML=[['Curriculum','the courses you have to take'],['Transcript','the courses you have taken'],[ic('Folder'),'where the manuals are'],[ic('Green tick'),'you finished the course']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
 
 const show=()=>{const s=steps[at];$('s2').className=s.it?'q':'';
   if(s.hi){busy=true;say('Before you guess','','A quick warm-up','Everyone has their own speed, so first pop three easy balloons. Your speed helps us see which answers you know at once and which make you think. It’s not a race.');$('air').innerHTML=balloon('Timer',cols[1],true,true).replace('class="b"','class="b" aria-hidden="true" style="grid-column:2"');ctl('<button class="btn" id="hi">Start the warm-up</button>');$('hi').focus({preventScroll:true});return}
@@ -199,13 +217,13 @@ $('pics').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b
   b.setAttribute('aria-pressed',on)};
 const DB='https://wbppdxvmrsvyetmepnbi.supabase.co/rest/v1/answers',KEY='sb_publishable__xgavMduQdX1p8acf5o5Qg_8PyobapE';
 const col={Curriculum:'curriculum',Transcript:'transcript',Manual:'manual','Green tick':'tick'};
-const row=()=>{const d={version:5,pace_ms:pace,warmup:prac.filter(p=>p.ok).length,pause_ms:Math.round(wait),lost:$('lost').value.trim(),change:$('chg').value.trim(),
+const row=()=>{const d={version:6,pace_ms:pace,warmup:prac.filter(p=>p.ok).length,pause_ms:Math.round(wait),lost:$('lost').value.trim(),change:$('chg').value.trim(),
   hard_icons:[...$('pics').children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.k).join(', ')};
   for(const x of run){d[col[x.o]]=x.t;d[col[x.o]+'_ms']=Math.min(x.ms,36e5)}d.pace_ms=Math.min(pace,36e5);d.pause_ms=Math.min(d.pause_ms,36e5);return d};
 $('send').onclick=async()=>{const b=$('send');b.disabled=true;$('sent').textContent='Sending…';
   try{const q=await fetch(DB,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row())});if(!q.ok)throw 0;
-    $('sent').textContent='';$('lost').value=$('chg').value='';for(const x of $('pics').children)x.setAttribute('aria-pressed',false);$('onward').hidden=false;location.hash='results'}
-  catch{$('sent').textContent='It was not saved. Check your connection and press Send again.'}
+    $('sent').textContent='';$('lost').value=$('chg').value='';for(const x of $('pics').children)x.setAttribute('aria-pressed',false);go(5);$('h6').focus({preventScroll:true})}
+  catch{$('sent').textContent='It was not saved. Check your connection and press the button again.'}
   b.disabled=false};
 
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -224,6 +242,7 @@ const paint=all=>{
 const results=async()=>{busy=true;go(4);$('h5').focus({preventScroll:true});$('n').textContent='Loading…';paint(await load())};
 // one entry for each version, newest first: what people said, what changed, and optional before/after screens in the shots folder
 const changes=[
+ {v:6,d:'30 December',heard:'I played the three activities in a row. The first screen did not say why or what for. “Imagine you work in a factory” left out people in IT or HR. At the end, with so much on the page, I did not know what to press.',did:'It now starts with a company where four areas fit, and says what the three activities are for. After you save, one screen shows one thing: what comes next.'},
  {v:5,d:'23 December',heard:'I read it again myself, and “app” sounded vague. It could be any app.',did:'It now says LMS, the name for this kind of app. The story explains the word once, and every question uses it.'},
  {v:4,d:'23 December',heard:'One person took the first screen for an advert. Later, they were not sure how to answer.',did:'It now says what it is from the start. A short story explains the old LMS, for people who have never used a training system. The warm-up says why it is there. Every question asks about the new LMS.',shots:'shots4/',first:'start',keys:[['start','Start'],['story','Story'],['warmup','Warm-up'],['tick','Green tick'],['manual','Manual'],['curriculum','Curriculum'],['transcript','Transcript']]},
  {v:3,d:'23 December',heard:'Person 2 asked for bigger sentences about the old system, because they give the context.',did:'Those sentences are bigger and darker now, so the starting point is clear before the question.',shots:'shots3/',first:'transcript',keys:items.map(it=>[col[it.o],it.o])},
@@ -232,9 +251,10 @@ $('log').innerHTML=`<div class="ch next"><h3>Version ${changes[0].v+1}</h3><p>It
 const cmp=(box,k)=>{const c=changes[box.dataset.i];for(const b of box.querySelectorAll('.chips button'))b.setAttribute('aria-pressed',b.dataset.k===k);for(const m of box.querySelectorAll('[data-v]')){m.src=`${c.shots}${m.dataset.v}-${k}.webp`;m.alt=`The ${k} screen ${m.dataset.v} the change`}};
 for(const box of document.querySelectorAll('.ch[data-i]'))if(changes[box.dataset.i].shots)cmp(box,changes[box.dataset.i].first);
 $('log').onclick=e=>{const b=e.target.closest('.chips button');if(b)cmp(b.closest('.ch'),b.dataset.k)};
-const cover=()=>{go(1);$('cover').hidden=false;$('story').hidden=true;$('hello').innerHTML=['Pop','one','to start'].map((t,i)=>balloon(t,cols[i])).join('')};
+const cover=()=>{go(1);$('cover').hidden=false;$('story').hidden=true;$('hello').innerHTML=['Know','Ask','Do'].map((t,i)=>balloon(t,cols[i])).join('')};
 const story=()=>{$('cover').hidden=true;$('story').hidden=false;scrollTo(0,0);$('h1b').focus({preventScroll:true})};
 $('open').onclick=story;$('hello').onclick=e=>{const b=e.target.closest('.b');if(b){b.classList.add('pop');setTimeout(story,380)}};
+$('nextb').innerHTML=balloon('Ask',cols[1]);$('nextb').onclick=()=>{$('nextb').firstChild.classList.add('pop');setTimeout(()=>location.href='../ask/',380)};
 const route=()=>{if(location.hash==='#results')results();else{busy=true;cover()}};
 $('again').onclick=()=>{history.pushState('',document.title,location.pathname);cover()};
 addEventListener('hashchange',route);

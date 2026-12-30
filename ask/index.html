@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ask and the tree shall weave it</title>
-<meta name="description" content="A short activity by Miguel. Your factory changes its LMS: how do you see your tasks from where you are?">
+<meta name="description" content="A short activity by Miguel. Your company changes its LMS: do your tasks connect with its goals?">
 <meta property="og:title" content="Ask and the tree shall weave it">
 <meta property="og:description" content="Three tasks, no score. Grow your tree, say what you think and see what others answered.">
 <meta property="og:type" content="website">
@@ -21,7 +21,12 @@ body{margin:0;background:#ffc93c;color:var(--ink);font:18px/1.4 Outfit,system-ui
 h1,h2,h3,p{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--s);outline-offset:3px}h1:focus,h2:focus{outline:0}
 .btn{min-height:52px;padding:8px 28px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:600}
-#res a.btn{display:inline-grid;place-items:center;text-decoration:none;color:#fff}
+.big{position:relative;overflow:hidden;display:inline-grid;place-items:center;min-height:84px;padding:14px 52px;border-radius:999px;background:#d0202f;color:#fff!important;font-weight:700;font-size:1.8rem;line-height:1.1;text-decoration:none;box-shadow:0 0 0 0 #d0202f88;animation:call 1.5s ease-in-out infinite}
+.big::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff9 50%,transparent 65%);transform:translateX(-100%);animation:shine 3s 1s infinite}
+@keyframes call{0%,100%{transform:none;box-shadow:0 0 0 0 #d0202f88}50%{transform:scale(1.05);box-shadow:0 0 0 18px #d0202f00}}@keyframes shine{0%{transform:translateX(-100%)}40%,100%{transform:translateX(100%)}}
+details{margin-top:18px}details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.voices{list-style:none;margin:0;padding:0;display:grid;gap:8px}.voices li{border-left:6px solid #ffc93c;padding:2px 0 2px 14px}.vers{display:grid;gap:14px;margin-top:10px}
+#after{background:#ffe08a;min-height:100svh;display:grid;place-items:center;padding:30px 18px;text-align:center}#after>div{max-width:620px;display:grid;gap:16px;justify-items:center}#after h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.05;font-weight:700;text-wrap:balance}.pill{background:var(--ink);color:#fff;border-radius:999px;padding:4px 18px;font-weight:600}
 .link{background:none;border:0;min-height:44px;padding:4px 10px;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -105,23 +110,32 @@ h1,h2,h3,p{margin:0}button,input,textarea{font:inherit;color:inherit}button{curs
 #res a{color:inherit}
 </style>
 <section id="say" hidden><div>
-  <h1 tabindex="-1" id="yh">Thank you. What do you think?</h1>
-  <p>Answer one, both or none.</p>
-  <div><label for="tw">What does your tree tell you?</label><textarea id="tw" rows="3" maxlength="400"></textarea></div>
-  <div><label for="ro">Did any answer look like “the right one”?</label><textarea id="ro" rows="3" maxlength="400"></textarea></div>
-  <div><p class="act"><button class="btn" id="send">Send</button><button class="link" id="yback">Back to my tree</button></p>
-  <p id="pub">Your tree and your answers appear on this page, without your name.</p><p id="sent" role="status"></p></div>
+  <h1 tabindex="-1" id="yh">Before we save your tree</h1>
+  <p>Two questions about it, if you have a minute. You can leave them empty.</p>
+  <div><label for="tw">What does your tree tell you about you and the new LMS?</label><textarea id="tw" rows="3" maxlength="400"></textarea></div>
+  <div><label for="ro">Did any answer look like “the right one”? It helps Miguel to improve the activity.</label><textarea id="ro" rows="3" maxlength="400"></textarea></div>
+  <div><p class="act"><button class="btn" id="send">Save my tree</button><button class="link" id="yback">Back to my tree</button></p>
+  <p id="pub">Your tree and your answers appear on the results page, without your name.</p><p id="sent" role="status"></p></div>
+</div></section>
+<section id="after" hidden><div>
+  <p class="pill">2 of 3 done</p>
+  <h1 tabindex="-1" id="nh">Your tree is saved. Thank you!</h1>
+  <p class="sub">Now it’s your turn to decide: what should the AI of the new LMS be like?</p>
+  <p style="padding:22px 0"><a class="big" href="../do/short/">Next: Do</a></p>
+  <p><a class="link" style="color:inherit" href="#results">See what people answered</a></p>
 </div></section>
 <section id="res" hidden><div>
   <h1 tabindex="-1" id="rh">What people answered</h1>
-  <div id="onward" class="who" style="margin-top:14px" hidden><p><b>Your tree is saved.</b> This was the second of three short activities. In the last one, you run a machine.</p><p style="margin-top:12px"><a class="btn" href="../do/short/">Next: Do</a></p></div>
   <p id="rn" role="status"></p><div id="rl" style="display:grid;gap:14px"></div>
-  <h2>What I changed</h2><div class="next"><b>Version 5</b><p>It starts with what you tell me.</p></div>
+  <details><summary>How this activity has changed, version by version</summary><div class="vers"><div class="next"><b>Version 6</b><p>It starts with what you tell me.</p></div>
+  <div class="who"><h3>Version 5<small>30 December</small></h3><dl><div><dt>What I heard</dt><dd>I played it again and my own first screen was confusing: it spoke only to people who run a machine, and it did not explain the tree. The last button, “Say what you think”, did not say about what.</dd></div><div><dt>What I changed</dt><dd>The first screen now speaks to the four areas and says who is who: Leadership in the crown, you in the trunk, People & Culture in the roots. The last button says what it does, and then one screen shows what comes next.</dd></div></dl></div>
   <div class="who"><h3>Version 4<small>25 December</small></h3><dl><div><dt>What I heard</dt><dd>With three thick threads on the tree it was hard to follow one of them from start to end. And the tree did not look like an ash.</dd></div><div><dt>What I changed</dt><dd>You now follow one thread at a time. The tree is an ash by the sea, an AI-generated illustration. The trainer starts with a table: what people feel comfortable with, where they see a goal, and what to do about it.</dd></div></dl></div>
   <div class="who"><h3>Version 3<small>23 December</small></h3><dl><div><dt>What I heard</dt><dd>I read every task next to the goals of its area. Three tasks said too little to see which goal they serve.</dd></div><div><dt>What I changed</dt><dd>Those tasks now say what they are about: defects, mandatory training, and a session that does not stop the line.</dd></div></dl></div>
   <div class="who"><h3>Version 2<small>23 December</small></h3><dl><div><dt>What I heard</dt><dd>I played it myself and could not see the link between a task and the goals. They sounded like slogans, and nothing said who had set them.</dd></div><div><dt>What I changed</dt><dd>The goals now sound like the ones leadership sets. The page says whose they are, and that they stay the same for every task. The question asks about the task.</dd></div></dl></div>
-  <p class="act"><a class="btn" href="../do/short/">Next: Do</a><button class="link" id="rplay">Play Ask</button><button class="link" id="rtr">See what a trainer sees</button></p>
-  <p style="font-size:16px">Miguel. The factory is invented; the answers are real.</p>
+  </div></details>
+  <p style="padding:22px 0;text-align:center"><a class="big" href="../do/short/">Next: Do</a></p>
+  <p class="act"><button class="link" id="rplay">Play Ask again</button><button class="link" id="rtr">See what a trainer sees</button></p>
+  <p style="font-size:16px">Miguel. The company is invented; the answers are real.</p>
 </div></section>
 
 <script>
@@ -217,12 +231,12 @@ const draw=()=>{
       if(S.a[i].g===3){const e=loose[i].at(-1);lab+=plate(i===1?1400:e[0],[790,1192,1782][i],['No link yet'],58,TC[i])}})}
   const hit=k=>end?[0,1,2].filter(i=>lit(i)&&S.a[i].g===k):q.k==='g'&&S.a[q.i].g===k?[q.i]:[];
   $('tree').innerHTML=`<defs><style>.ring:hover circle:first-child{fill:#ffe9b0}</style></defs><image href="tree.webp" x="-56" y="-56" width="1680" height="2664"/>
-  ${BODY(non?'#eec04c':hat==='#ffc93c'?'#eec04c':hat)}
+  ${BODY(non?'':hat==='#ffc93c'?'#eec04c':hat)}
   ${th}
   <g class="${part('c','m')}">${[0,1,2].map(i=>non?'':ring(i,{lit:!end||lit(i),cur:q.i===i,num:end})).join('')}</g>
-  ${end?plate(1040,1800,['Me'],64):''}
-  <g class="${part('g')}">${non?plate(784,240,['The goals of my area'],64):goals.map((g,k)=>{const h=hit(k);return plate(GP[k][0],GP[k][1],g.l,g.l.length>2?58:62,h.length?TC[h[0]]:'')}).join('')}</g>
-  <g class="${part('r')}">${own?wrap(S.own,34).slice(0,3).map((t,j,z)=>`<text x="784" y="${2478+(j-(z.length-1)/2)*56}" font-size="${z.length>2?50:58}" fill="#a8432a">${esc(t)}</text>`).join(''):non?`<text x="784" y="2470" font-size="60" fill="#2c211c">Words that help me</text>`:roots.map((w,k)=>w.l.map((t,j)=>`<text x="${WX[k]}" y="${2445+j*62}" font-size="${S.r===k?60:54}" fill="${S.r===k?'#a8432a':'#5f5146'}">${esc(t)}</text>`).join('')).join('')}</g>
+  ${end?plate(1040,1800,['Me'],64):q.k==='start'?plate(745,1330,['Me,','in my job'],64):''}
+  <g class="${part('g')}">${non?plate(784,300,['Leadership:','the goals of my area'],64):goals.map((g,k)=>{const h=hit(k);return plate(GP[k][0],GP[k][1],g.l,g.l.length>2?58:62,h.length?TC[h[0]]:'')}).join('')}</g>
+  <g class="${part('r')}">${own?wrap(S.own,34).slice(0,3).map((t,j,z)=>`<text x="784" y="${2478+(j-(z.length-1)/2)*56}" font-size="${z.length>2?50:58}" fill="#a8432a">${esc(t)}</text>`).join(''):non?`<text x="784" y="2445" font-size="60" fill="#2c211c">People &amp; Culture:</text><text x="784" y="2510" font-size="60" fill="#2c211c">words that help me</text>`:roots.map((w,k)=>w.l.map((t,j)=>`<text x="${WX[k]}" y="${2445+j*62}" font-size="${S.r===k?60:54}" fill="${S.r===k?'#a8432a':'#5f5146'}">${esc(t)}</text>`).join('')).join('')}</g>
   ${lab}`;
 };
 
@@ -231,13 +245,13 @@ const line=(i,m,ar,t,c,o,g)=>`<div><svg viewBox="0 0 48 48" aria-hidden="true">$
 const panel=()=>{const {goals,roots}=A(),q=Q[S.st],a=S.a[q.i];let h='';
   const head=q.i!=null?`<div class="task">${ico(q.i)}<div><small>In the new LMS, task ${q.i+1} of 3</small>${A().tasks[q.i].t}</div></div>`:'';
   const back='<p><button class="link" id="prev">Back</button></p>';
-  if(q.k==='start')h=`<div><h1>Ask <span>and the tree shall weave it</span></h1></div><p class="sub">A short activity by Miguel</p><p>You work at a factory. Its old LMS is where you take your courses and check your licences. Today a new LMS replaces it, and your tasks move with it. How do you see them from where you are?</p><p>No score. The trainer sees the group, not your name.</p><p class="act"><button class="btn" id="next">Start</button><a class="link" style="display:inline-grid;place-items:center;color:inherit" href="#results">See what people answered</a></p>`;
+  if(q.k==='start')h=`<div><h1>Ask <span>and the tree shall weave it</span></h1></div><p class="sub">Activity 2 of 3, by Miguel</p><p>You work for a company that designs and makes electric bikes. A new LMS, the place for your courses, certificates and manuals, is replacing the old one. Everybody expects something from it. <b>Where do you stand?</b></p><ul class="voices"><li><b>The crown</b> is Leadership, with the goals for your area.</li><li><b>The trunk</b> is you, with the tasks of your job.</li><li><b>The roots</b> are People & Culture, with words that help you grow.</li></ul><p>Take three tasks and see if they connect with those goals. It shows what you need before the change. No score. The trainer sees the group, not your name.</p><p class="act"><button class="btn" id="next">Start</button><a class="link" style="display:inline-grid;place-items:center;color:inherit" href="#results">See what people answered</a></p>`;
   if(q.k==='area')h=`<h2 tabindex="-1">Where do you work?</h2><div class="opts">${areas.map((x,i)=>btn(i,esc(x.n)+`<small>${x.you}</small>`,S.area===i)).join('')}</div>`+back;
   if(q.k==='c')h=head+`<h2 tabindex="-1">How comfortable do you expect to feel doing this in the new LMS?</h2><div><div class="rings">${[1,2,3,4,5].map(n=>btn(n,`<svg viewBox="-48 -48 96 96" aria-hidden="true">${slice(n)}</svg>${n}`,a.c===n)).join('')}</div><p class="ends"><span>Not at all</span><span>Very</span></p></div>`+back;
   if(q.k==='m')h=head+`<h2 tabindex="-1">What would you do first in the new LMS?</h2><div class="opts">${orders[q.i].map(i=>btn(i,esc(A().tasks[q.i].o[i]),a.m===i)).join('')}</div>`+back;
   if(q.k==='g')h=head+`<p class="sub ctx">With the new LMS, leadership has set three goals for your area. They stay the same for every task.</p><h2 tabindex="-1">Which goal does this task help most?</h2><div class="opts">${goals.map((g,i)=>btn(i,g.t,a.g===i)).join('')}${btn(3,'I don’t see the link',a.g===3,'out')}</div>`+back;
-  if(q.k==='r')h=`<h2 tabindex="-1">Which words would make you want to start with the new LMS?</h2><div class="opts">${roots.map((r,i)=>btn(i,r.t,S.r===i)).join('')}${btn(3,'I’d say it my way',S.r===3||S.typing,'out')}</div>${S.typing?`<form class="own"><label for="own">Your words</label><input id="own" maxlength="55" autocomplete="off" value="${esc(S.own)}"><button class="btn">Done</button></form>`:''}`+back;
-  if(q.k==='tree')h=`<h2 tabindex="-1">${(n=>n===3?'Every task is woven to a goal':n?`${['','One task is','Two tasks are'][n]} woven to a goal`:'All three threads are loose')(S.a.filter(a=>a.g<3).length)}</h2><div class="sum">${S.a.map((a,i)=>line(i,moves[a.m].k,A(),A().tasks[i].t,a.c,A().tasks[i].o[a.m],a.g<3?goals[a.g].t:'')).join('')}</div><p class="sub">“${esc(words())}”</p><p class="act"><button class="btn" id="tell">Say what you think</button><button class="link" id="see">See what the trainer sees</button><button class="link" id="prev">Back</button></p>`;
+  if(q.k==='r')h=`<p class="sub ctx">Now the roots. People & Culture looks for words that help you.</p><h2 tabindex="-1">Which words would make you want to start with the new LMS?</h2><div class="opts">${roots.map((r,i)=>btn(i,r.t,S.r===i)).join('')}${btn(3,'I’d say it my way',S.r===3||S.typing,'out')}</div>${S.typing?`<form class="own"><label for="own">Your words</label><input id="own" maxlength="55" autocomplete="off" value="${esc(S.own)}"><button class="btn">Done</button></form>`:''}`+back;
+  if(q.k==='tree')h=`<h2 tabindex="-1">${(n=>n===3?'Every task is woven to a goal':n?`${['','One task is','Two tasks are'][n]} woven to a goal`:'All three threads are loose')(S.a.filter(a=>a.g<3).length)}</h2><div class="sum">${S.a.map((a,i)=>line(i,moves[a.m].k,A(),A().tasks[i].t,a.c,A().tasks[i].o[a.m],a.g<3?goals[a.g].t:'')).join('')}</div><p class="sub">“${esc(words())}”</p><p class="act"><button class="btn" id="tell">Save my tree</button><button class="link" id="see">See what the trainer sees</button><button class="link" id="prev">Back</button></p>`;
   $('panel').innerHTML=h};
 
 const mini=(f,you)=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${LEAF}" fill="${f?'currentColor':'#fff'}" stroke="currentColor" stroke-width="4"/>${you?`<circle cx="24" cy="24" r="27" fill="none" stroke="${K}" stroke-width="5"/>`:''}</svg>`;
@@ -256,7 +270,7 @@ const trainer=()=>{$('back').textContent=grown()?'Back to my tree':'Back to the 
 
 // answers live in Supabase; results.json is the copy shown when it does not answer
 const DB='https://wbppdxvmrsvyetmepnbi.supabase.co/rest/v1/ask_answers',KEY='sb_publishable__xgavMduQdX1p8acf5o5Qg_8PyobapE';
-const row=()=>({version:4,area:S.area,tasks:S.a.map((a,i)=>({t:A().tasks[i].t,c:a.c,m:moves[a.m].k,o:A().tasks[i].o[a.m],g:a.g<3?A().goals[a.g].t:''})),words:words(),own_words:S.r===3,tree:$('tw').value.trim(),right_one:$('ro').value.trim()});
+const row=()=>({version:5,area:S.area,tasks:S.a.map((a,i)=>({t:A().tasks[i].t,c:a.c,m:moves[a.m].k,o:A().tasks[i].o[a.m],g:a.g<3?A().goals[a.g].t:''})),words:words(),own_words:S.r===3,tree:$('tw').value.trim(),right_one:$('ro').value.trim()});
 const load=async()=>{const get=async(u,o)=>{const q=await fetch(u,o);if(!q.ok)throw 0;return q.json()};
   try{return await get(DB+'?select=id,created_at,version,area,tasks,words,own_words,tree,right_one&order=id.asc&limit=1000',{headers:{apikey:KEY}})}catch{}
   try{return await get('results.json',{cache:'no-cache'})}catch{return null}};
@@ -264,8 +278,8 @@ const person=(x,n)=>{try{const ar=areas[x.area];return `<div class="who"><h3>Per
 const results=async()=>{$('rn').textContent='Loading…';const all=await load();
   $('rn').textContent=!all?'The answers could not be loaded. Reload the page to try again.':all.length?`${all.length===1?'One person':all.length+' people'} so far.`:'Nobody has answered yet. You can be the first.';
   $('rl').innerHTML=(all||[]).map((x,i)=>person(x,i+1)).reverse().join('')};
-const heads={trainer:'th',say:'yh',res:'rh'};
-const show=foc=>{const v=S.view;for(const k of ['play','trainer','say','res'])$(k).hidden=k!==v;if(v==='trainer')trainer();else if(v==='res')results();else if(v==='play'){panel();draw()}
+const heads={trainer:'th',say:'yh',res:'rh',after:'nh'};
+const show=foc=>{const v=S.view;for(const k of ['play','trainer','say','res','after'])$(k).hidden=k!==v;if(v==='trainer')trainer();else if(v==='res')results();else if(v==='play'){panel();draw()}
   if(foc){(heads[v]?$(heads[v]):$('panel').querySelector('h2'))?.focus({preventScroll:true});scrollTo(0,0)}};
 const home=()=>{if(location.hash)history.pushState('',document.title,location.pathname)};
 const step=d=>{S.st+=d;if(Q[S.st].k==='tree'){const w=S.a.findIndex(a=>a.g<3);S.sel=Math.max(0,w)}S.typing=false;last=-1;show(1)};
@@ -287,8 +301,8 @@ $('rplay').onclick=()=>{home();S=fresh();last=-1;show(1)};
 $('rtr').onclick=()=>{home();S.view='trainer';seen=S.area??0;show(1)};
 $('send').onclick=async()=>{const b=$('send');b.disabled=true;$('sent').textContent='Sending…';
   try{const q=await fetch(DB,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row())});if(!q.ok)throw 0;
-    $('sent').textContent='';$('tw').value=$('ro').value='';$('onward').hidden=false;location.hash='results'}
-  catch{$('sent').textContent='It was not saved. Check your connection and press Send again.'}
+    $('sent').textContent='';$('tw').value=$('ro').value='';S.view='after';show(1)}
+  catch{$('sent').textContent='It was not saved. Check your connection and press the button again.'}
   b.disabled=false};
 const route=foc=>{if(location.hash==='#results')S.view='res';else if(S.view==='res')S.view='play';show(foc)};
 addEventListener('hashchange',()=>route(1));addEventListener('popstate',()=>route(1));
