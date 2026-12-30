@@ -121,7 +121,7 @@ details{margin-top:18px}details summary{cursor:pointer;min-height:44px;display:f
   <p class="pill">2 of 3 done</p>
   <h1 tabindex="-1" id="nh">Your tree is saved. Thank you!</h1>
   <p class="sub">Now it’s your turn to decide: what should the AI of the new LMS be like?</p>
-  <p style="padding:22px 0"><a class="big" href="../do/short/">Next: Do</a></p>
+  <p style="padding:22px 0"><a class="big todo" href="../do/short/">Next: Do</a></p>
   <p><a class="link" style="color:inherit" href="#results">See what people answered</a></p>
 </div></section>
 <section id="res" hidden><div>
@@ -133,7 +133,7 @@ details{margin-top:18px}details summary{cursor:pointer;min-height:44px;display:f
   <div class="who"><h3>Version 3<small>23 December</small></h3><dl><div><dt>What I heard</dt><dd>I read every task next to the goals of its area. Three tasks said too little to see which goal they serve.</dd></div><div><dt>What I changed</dt><dd>Those tasks now say what they are about: defects, mandatory training, and a session that does not stop the line.</dd></div></dl></div>
   <div class="who"><h3>Version 2<small>23 December</small></h3><dl><div><dt>What I heard</dt><dd>I played it myself and could not see the link between a task and the goals. They sounded like slogans, and nothing said who had set them.</dd></div><div><dt>What I changed</dt><dd>The goals now sound like the ones leadership sets. The page says whose they are, and that they stay the same for every task. The question asks about the task.</dd></div></dl></div>
   </div></details>
-  <p style="padding:22px 0;text-align:center"><a class="big" href="../do/short/">Next: Do</a></p>
+  <p style="padding:22px 0;text-align:center"><a class="big todo" href="../do/short/">Next: Do</a></p>
   <p class="act"><button class="link" id="rplay">Play Ask again</button><button class="link" id="rtr">See what a trainer sees</button></p>
   <p style="font-size:16px">Miguel. The company is invented; the answers are real.</p>
 </div></section>
@@ -279,7 +279,7 @@ const results=async()=>{$('rn').textContent='Loading…';const all=await load();
   $('rn').textContent=!all?'The answers could not be loaded. Reload the page to try again.':all.length?`${all.length===1?'One person':all.length+' people'} so far.`:'Nobody has answered yet. You can be the first.';
   $('rl').innerHTML=(all||[]).map((x,i)=>person(x,i+1)).reverse().join('')};
 const heads={trainer:'th',say:'yh',res:'rh',after:'nh'};
-const show=foc=>{const v=S.view;for(const k of ['play','trainer','say','res','after'])$(k).hidden=k!==v;if(v==='trainer')trainer();else if(v==='res')results();else if(v==='play'){panel();draw()}
+const show=foc=>{const v=S.view;for(const l of document.querySelectorAll('.todo'))l.href='../do/short/'+(S.area==null?'':'?area='+S.area);for(const k of ['play','trainer','say','res','after'])$(k).hidden=k!==v;if(v==='trainer')trainer();else if(v==='res')results();else if(v==='play'){panel();draw()}
   if(foc){(heads[v]?$(heads[v]):$('panel').querySelector('h2'))?.focus({preventScroll:true});scrollTo(0,0)}};
 const home=()=>{if(location.hash)history.pushState('',document.title,location.pathname)};
 const step=d=>{S.st+=d;if(Q[S.st].k==='tree'){const w=S.a.findIndex(a=>a.g<3);S.sel=Math.max(0,w)}S.typing=false;last=-1;show(1)};
