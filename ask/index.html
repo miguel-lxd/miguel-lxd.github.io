@@ -21,6 +21,7 @@ body{margin:0;background:#ffc93c;color:var(--ink);font:18px/1.4 Outfit,system-ui
 h1,h2,h3,p{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--s);outline-offset:3px}h1:focus,h2:focus{outline:0}
 .btn{min-height:52px;padding:8px 28px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:600}
+#res a.btn{display:inline-grid;place-items:center;text-decoration:none;color:#fff}
 .link{background:none;border:0;min-height:44px;padding:4px 10px;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -113,12 +114,13 @@ h1,h2,h3,p{margin:0}button,input,textarea{font:inherit;color:inherit}button{curs
 </div></section>
 <section id="res" hidden><div>
   <h1 tabindex="-1" id="rh">What people answered</h1>
+  <div id="onward" class="who" style="margin-top:14px" hidden><p><b>Your tree is saved.</b> This was the second of three short activities. In the last one, you run a machine.</p><p style="margin-top:12px"><a class="btn" href="../do/short/">Next: Do</a></p></div>
   <p id="rn" role="status"></p><div id="rl" style="display:grid;gap:14px"></div>
   <h2>What I changed</h2><div class="next"><b>Version 5</b><p>It starts with what you tell me.</p></div>
   <div class="who"><h3>Version 4<small>25 December</small></h3><dl><div><dt>What I heard</dt><dd>With three thick threads on the tree it was hard to follow one of them from start to end. And the tree did not look like an ash.</dd></div><div><dt>What I changed</dt><dd>You now follow one thread at a time. The tree is an ash by the sea, an AI-generated illustration. The trainer starts with a table: what people feel comfortable with, where they see a goal, and what to do about it.</dd></div></dl></div>
   <div class="who"><h3>Version 3<small>23 December</small></h3><dl><div><dt>What I heard</dt><dd>I read every task next to the goals of its area. Three tasks said too little to see which goal they serve.</dd></div><div><dt>What I changed</dt><dd>Those tasks now say what they are about: defects, mandatory training, and a session that does not stop the line.</dd></div></dl></div>
   <div class="who"><h3>Version 2<small>23 December</small></h3><dl><div><dt>What I heard</dt><dd>I played it myself and could not see the link between a task and the goals. They sounded like slogans, and nothing said who had set them.</dd></div><div><dt>What I changed</dt><dd>The goals now sound like the ones leadership sets. The page says whose they are, and that they stay the same for every task. The question asks about the task.</dd></div></dl></div>
-  <p class="act"><button class="btn" id="rplay">Play</button><button class="link" id="rtr">See what a trainer sees</button></p>
+  <p class="act"><a class="btn" href="../do/short/">Next: Do</a><button class="link" id="rplay">Play Ask</button><button class="link" id="rtr">See what a trainer sees</button></p>
   <p style="font-size:16px">Miguel. The factory is invented; the answers are real.</p>
 </div></section>
 
@@ -285,7 +287,7 @@ $('rplay').onclick=()=>{home();S=fresh();last=-1;show(1)};
 $('rtr').onclick=()=>{home();S.view='trainer';seen=S.area??0;show(1)};
 $('send').onclick=async()=>{const b=$('send');b.disabled=true;$('sent').textContent='Sending…';
   try{const q=await fetch(DB,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row())});if(!q.ok)throw 0;
-    $('sent').textContent='';$('tw').value=$('ro').value='';location.hash='results'}
+    $('sent').textContent='';$('tw').value=$('ro').value='';$('onward').hidden=false;location.hash='results'}
   catch{$('sent').textContent='It was not saved. Check your connection and press Send again.'}
   b.disabled=false};
 const route=foc=>{if(location.hash==='#results')S.view='res';else if(S.view==='res')S.view='play';show(foc)};

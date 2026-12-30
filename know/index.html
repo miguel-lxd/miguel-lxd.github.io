@@ -78,7 +78,7 @@ h1:focus{outline:0}.end{text-align:center}#pub{margin-top:10px;font-size:16px}a.
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px}.chips button{border:2px solid #fff;background:none;color:#fff;border-radius:999px;min-height:44px;padding:4px 16px;font-weight:600}.chips [aria-pressed=true]{background:#ffc93c;border-color:#ffc93c;color:var(--ink)}
 .ba{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px;justify-content:center}figure{margin:0;text-align:center}figure img{display:block;width:100%;height:auto;border-radius:20px}figcaption{margin-top:6px;font-weight:600}
 .ch.next{background:none;color:var(--ink);border:3px dashed var(--ink)}.ch.next h3{color:var(--ink)}.ch.next p{font-size:1.12rem;margin-top:4px}
-#s4 .end{margin-top:22px}#foot{margin-top:20px;font-size:16px;text-align:center}
+#s4 .end{margin-top:22px}#onward{background:#fff;border-radius:18px;padding:16px 20px;margin:14px 0;display:grid;gap:12px}#onward[hidden]{display:none}#foot{margin-top:20px;font-size:16px;text-align:center}
 @media(max-width:700px){.ch .two{grid-template-columns:minmax(0,1fr)}#qs{grid-template-columns:minmax(0,1fr)}}#sent{margin-top:12px;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -126,6 +126,7 @@ h1:focus{outline:0}.end{text-align:center}#pub{margin-top:10px;font-size:16px}a.
 
 <section id="s4" hidden>
   <h1 id="h5" tabindex="-1">What people answered</h1>
+  <div id="onward" hidden><p><b>Your answers are saved.</b> This was the first of three short activities.</p><p><a class="btn" href="../ask/">Next: Ask</a></p></div>
   <p id="n"></p>
   <div id="qs"></div>
   <p class="key"><svg viewBox="0 0 24 34" aria-hidden="true"><use href="#bl"/></svg> fast for that person <svg class="slow" viewBox="0 0 24 34" aria-hidden="true"><use href="#bl"/></svg> slow for that person</p>
@@ -133,7 +134,7 @@ h1:focus{outline:0}.end{text-align:center}#pub{margin-top:10px;font-size:16px}a.
   <div id="says"></div>
   <h2>What I changed</h2>
   <div id="log"></div>
-  <p class="end"><button class="btn" id="again">Play</button></p>
+  <p class="end"><a class="btn" href="../ask/">Next: Ask</a> <button class="link" id="again">Play Know</button></p>
   <p class="end"><a class="link" href="trainer/">How a trainer reads a whole group</a></p>
   <p id="foot">Miguel. The company and its systems are invented; the answers are real.</p>
 </section>
@@ -203,7 +204,7 @@ const row=()=>{const d={version:5,pace_ms:pace,warmup:prac.filter(p=>p.ok).lengt
   for(const x of run){d[col[x.o]]=x.t;d[col[x.o]+'_ms']=Math.min(x.ms,36e5)}d.pace_ms=Math.min(pace,36e5);d.pause_ms=Math.min(d.pause_ms,36e5);return d};
 $('send').onclick=async()=>{const b=$('send');b.disabled=true;$('sent').textContent='Sending…';
   try{const q=await fetch(DB,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row())});if(!q.ok)throw 0;
-    $('sent').textContent='';$('lost').value=$('chg').value='';for(const x of $('pics').children)x.setAttribute('aria-pressed',false);location.hash='results'}
+    $('sent').textContent='';$('lost').value=$('chg').value='';for(const x of $('pics').children)x.setAttribute('aria-pressed',false);$('onward').hidden=false;location.hash='results'}
   catch{$('sent').textContent='It was not saved. Check your connection and press Send again.'}
   b.disabled=false};
 
